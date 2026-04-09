@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Towards Utopia | Sustainable Cities</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* Top Button */
+      .ct-go-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 100;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        padding: var(--spacing-4) var(--spacing-4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-1);
+        transition: background-color 0.2s ease;
+        line-height: 1.2;
+      }
+
+      .ct-go-top:hover {
+        background-color: var(--primary-container);
+        color: var(--on-surface);
+      }
+
+      .ct-go-top-arrow {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      /* ---- Hero section ---- */
+      .ct-hero {
+        margin-bottom: var(--spacing-16);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .ct-hero-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--primary);
+        flex-shrink: 0;
+      }
+
+      .ct-hero-intro {
+        max-width: 760px;
+        margin-top: var(--spacing-8);
+        color: var(--on-secondary-container);
+        border-left: 3px solid var(--primary);
+        padding-left: var(--spacing-8);
+      }
+
+      .ct-hero-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-8);
+        flex-wrap: wrap;
+      }
+
+      .ct-hero-meta-item {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.8;
+      }
+
+      /* ---- Overall page layout/Side navbar + main ---- */
+      .ct-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: var(--spacing-16);
+        align-items: start;
+      }
+
+      /* ---- Side navbar ---- */
+      .ct-sidenav {
+        position: sticky;
+        top: 6rem;
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-sidenav-title {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-sidenav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+      }
+
+      .ct-sidenav-list li a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        transition:
+          color 0.2s ease,
+          background-color 0.2s ease;
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      .ct-sidenav-list li a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+
+      .ct-sidenav-num {
+        font-family: var(--font-headline);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--primary);
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      /* ---- Main content area ---- */
+      .ct-content {
+        min-width: 0;
+      }
+
+      .ct-section {
+        margin-bottom: var(--spacing-24);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+        scroll-margin-top: 7rem;
+      }
+
+      .ct-section:last-child {
+        border-bottom: none;
+      }
+
+      .ct-section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-section-num {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 0.75rem;
+        color: var(--primary);
+        letter-spacing: 0.05em;
+      }
+
+      .ct-section-line {
+        flex: 1;
+        max-width: 40px;
+        height: 1px;
+        background-color: var(--outline-variant);
+      }
+
+      .ct-body {
+        color: var(--on-secondary-container);
+        line-height: 1.8;
+        margin-bottom: var(--spacing-8);
+        font-size: 1.05rem;
+      }
+
+      .ct-subsection {
+        margin-top: var(--spacing-12);
+        margin-bottom: var(--spacing-4);
+        scroll-margin-top: 7rem;
+      }
+
+      /* ---- Images ---- */
+      .ct-img-full {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-img-half {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border: 1px solid var(--outline-variant);
+      }
+
+      .ct-img-caption {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.7;
+        margin-top: var(--spacing-2);
+        margin-bottom: var(--spacing-8);
+        font-style: italic;
+      }
+
+      .ct-img-text-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-8);
+        align-items: start;
+        margin-top: var(--spacing-8);
+      }
+
+      /* ---- QUOTES ---- */
+      .ct-pull-quote {
+        background-color: var(--surface-container-low);
+        border-left: 4px solid var(--primary);
+        padding: var(--spacing-8) var(--spacing-12);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-pull-quote-text {
+        font-family: var(--font-headline);
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--on-surface);
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-pull-quote-source {
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        color: var(--on-secondary-container);
+        margin-bottom: 0;
+      }
+
+      /* ---- Key facts as grid ---- */
+      .ct-facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-4);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-fact-card {
+        background-color: var(--surface-container-highest);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary-container);
+      }
+
+      .ct-fact-number {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 2.5rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-2);
+      }
+
+      .ct-fact-label {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-secondary-container);
+        line-height: 1.4;
+        margin-bottom: 0;
+      }
+
+      /* ---- Case study section ---- */
+      .ct-case-study {
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-12);
+        margin: var(--spacing-12) 0;
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-case-study-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-case-study-title {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+        color: var(--on-surface);
+      }
+
+      .ct-case-study-body {
+        color: var(--on-secondary-container);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 0;
+      }
+
+      /* ---- Actions list ---- */
+      .ct-action-list {
+        list-style: none;
+        padding: 0;
+        margin: var(--spacing-8) 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .ct-action-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-8);
+        padding: var(--spacing-4) var(--spacing-8);
+        background-color: var(--surface-container-low);
+        border-left: 3px solid var(--primary-container);
+      }
+
+      .ct-action-icon {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--primary);
+        flex-shrink: 0;
+        min-width: 1.5rem;
+        margin-top: 0.1rem;
+      }
+
+      .ct-action-text {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--on-surface);
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 1024px) {
+        .ct-layout {
+          grid-template-columns: 1fr;
+        }
+        .ct-sidenav {
+          position: static;
+        }
+        .ct-facts-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .ct-img-text-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-facts-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-go-top {
+          bottom: 1rem;
+          right: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-background">
+    <!-- Header -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a
+              href="ais.html">Action
+              Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a
+              href="profile.html">User
+              Profile</a>
+            <a
+              href="feedback.html">Feedback</a>
+            <a
+              href="team.html">Team
+              Page</a>
+            <a
+              href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <a
+      href="#top"
+      class="ct-go-top"
+      aria-label="Go back to the top of the page">
+      <span class="ct-go-top-arrow" aria-hidden="true">↑</span>
+      <span>Top</span>
+    </a>
+
+    <!-- Main Content -->
+    <main
+      id="top"
+      style="
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+      ">
+      <!-- PAGE HERO -->
+      <section class="ct-hero" aria-labelledby="ct-page-title">
+        <div class="ct-hero-eyebrow">
+          <div class="ct-hero-line"></div>
+          <span class="label-sm" style="color: var(--primary)">SDG 11 — The Four
+            Pillars</span>
+        </div>
+        <h1 id="ct-page-title">
+          Sustainable<br><span style="color: var(--primary)">Cities.</span>
+        </h1>
+        <p class="ct-hero-intro subtitle">
+          A sustainable city ensures that its ecological footprint remains
+          balanced with its capacity to regenerate. For students and young
+          urbanites, true sustainability starts with daily environmental
+          actions—from reducing single-use plastics to rethinking our modes of
+          transit. This page explores how everyday choices shape the green,
+          inclusive cities of tomorrow.
+        </p>
+        <div class="ct-hero-meta">
+          <span class="ct-hero-meta-item">Written by Anmol Basnet</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">Student 1</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">SDG 11: Sustainable Cities &
+            Communities</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item"><strong
+              style="color: var(--primary)">Sustainable</strong> ·
+            Inclusive · Safe · Resilient</span>
+        </div>
+      </section>
+
+      <div class="ct-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="ct-sidenav" aria-label="Page contents navigation">
+          <p class="ct-sidenav-title">Contents</p>
+          <ul class="ct-sidenav-list">
+            <li>
+              <a href="#single-use-plastics">
+                <span class="ct-sidenav-num">01</span>
+                The Plastic Crisis
+              </a>
+            </li>
+            <li>
+              <a href="#public-transit">
+                <span class="ct-sidenav-num">02</span>
+                Rethinking Transit
+              </a>
+            </li>
+            <li>
+              <a href="#composting">
+                <span class="ct-sidenav-num">03</span>
+                Shared Composting
+              </a>
+            </li>
+            <li>
+              <a href="#recycling">
+                <span class="ct-sidenav-num">04</span>
+                Local Recycling
+              </a>
+            </li>
+            <li>
+              <a href="#energy-efficiency">
+                <span class="ct-sidenav-num">05</span>
+                Energy Efficiency
+              </a>
+            </li>
+            <li>
+              <a href="#what-you-can-do">
+                <span class="ct-sidenav-num">06</span>
+                Student Action
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <article class="ct-content">
+          <h2
+            style="
+              position: absolute;
+              left: -9999px;
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+            ">
+            Main article content
+          </h2>
+          <!-- Section 1 -->
+          <section
+            class="ct-section"
+            id="single-use-plastics"
+            aria-labelledby="h2-plastics">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">01</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-plastics">The Plastic Crisis: Beyond the Bin</h2>
+
+            <p class="ct-body">
+              Single-use plastics—coffee cups, takeaway containers, and grocery
+              bags—constitute one of the most visible forms of urban pollution.
+              For busy students, the convenience of disposable items often
+              overrides the hidden environmental costs. However, our daily
+              reliance on these materials clogs both local waterways and global
+              ecosystems.
+            </p>
+
+            <img
+              class="ct-img-full"
+              src="images/plastic-waste-waterfront.jpg"
+              alt="Plastic waste accumulating in an urban waterfront area"
+              style="height: 420px">
+            <p class="ct-img-caption">
+              Urban waterways often serve as the final destination for
+              single-use plastics.
+            </p>
+
+            <div
+              class="ct-facts-grid"
+              role="region"
+              aria-label="Plastic waste statistics">
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">50%</div>
+                <p class="ct-fact-label">
+                  Of all plastic produced is designed to be used only once.
+                </p>
+              </div>
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">8M</div>
+                <p class="ct-fact-label">
+                  Tons of plastic enter our oceans globally every single year.
+                </p>
+              </div>
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">400</div>
+                <p class="ct-fact-label">
+                  Years it takes for a standard plastic cup to completely
+                  degrade.
+                </p>
+              </div>
+            </div>
+
+            <p class="ct-body">
+              Transitioning away from single-use plastics is the foundational
+              step towards a sustainable urban mindset. Carrying a reusable
+              water bottle, investing in a durable coffee cup, and packing
+              zero-waste lunches dramatically reduce an individual's footprint.
+              The goal is a circular economy where materials are kept in use,
+              rather than immediately discarded.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section
+            class="ct-section"
+            id="public-transit"
+            aria-labelledby="h2-transit">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">02</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-transit">Rethinking Transit: Moving Together</h2>
+
+            <p class="ct-body">
+              A city's sustainability is largely defined by how its residents
+              move. Dependence on personal vehicles generates massive carbon
+              emissions, creates gridlock, and devours public space that could
+              otherwise be used for parks or housing. Embracing public transport
+              is essential for lowering urban carbon footprints.
+            </p>
+
+            <div class="ct-pull-quote" role="complementary">
+              <p class="ct-pull-quote-text">
+                "A developed country is not a place where the poor have cars.
+                It's where the rich use public transportation."
+              </p>
+              <p class="ct-pull-quote-source">
+                Gustavo Petro, former Mayor of Bogotá
+              </p>
+            </div>
+
+            <div class="ct-img-text-grid">
+              <div>
+                <img
+                  class="ct-img-half"
+                  src="images/electric-tram-city.jpg"
+                  alt="Modern electric tram running through a city center"
+                  style="height: 280px; width: 100%">
+                <p class="ct-img-caption">
+                  Efficient public transit networks form the backbone of a
+                  sustainable city.
+                </p>
+              </div>
+              <div>
+                <p class="ct-body" style="margin-top: 0">
+                  For students, relying on buses, trams, and trains is not only
+                  an economical choice, but a powerful environmental statement.
+                  Public transport systems transport dozens or hundreds of
+                  people simultaneously, utilizing a fraction of the energy per
+                  capita compared to individual cars.
+                </p>
+                <p class="ct-body">
+                  Many modern cities are adopting the "15-minute city"
+                  model—ensuring that work, education, and leisure are
+                  accessible within a short walk or bike ride. By integrating
+                  cycling and public transit into our daily routines, we
+                  actively shape cities to be heavily pedestrian-focused and
+                  emission-free.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3 -->
+          <section
+            class="ct-section"
+            id="composting"
+            aria-labelledby="h2-composting">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">03</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-composting">Shared Composting: Closing the Loop</h2>
+
+            <p class="ct-body">
+              In shared student housing, food waste accounts for a significant
+              portion of daily rubbish. When organic matter is sent to
+              landfills, it decomposes anaerobically and releases methane—a
+              greenhouse gas far more potent than carbon dioxide. Composting
+              offers a practical, community-driven alternative.
+            </p>
+
+            <div class="ct-case-study">
+              <p class="ct-case-study-label">Student Setup</p>
+              <h3 class="ct-case-study-title">The Balcony Bin</h3>
+              <p class="ct-case-study-body">
+                Composting doesn't require a sprawling backyard. Many student
+                flats utilize compact, sealed vermicomposting (worm) bins or
+                Bokashi systems that fit comfortably on a small balcony or under
+                the sink. By pooling vegetable scraps, coffee grounds, and
+                eggshells, flatmates can collaboratively reduce their combined
+                waste output by up to 30%, generating nutrient-rich soil that
+                can be used for houseplants or donated to local community
+                gardens.
+              </p>
+            </div>
+
+            <img
+              class="ct-img-full"
+              src="images/compost-soil-closeup.jpg"
+              alt="Close up of healthy compost soil with vegetable scraps"
+              style="height: 380px">
+            <p class="ct-img-caption">
+              Organic waste is a valuable resource, not garbage.
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section
+            class="ct-section"
+            id="recycling"
+            aria-labelledby="h2-recycling">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">04</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-recycling">Local Recycling: Mapping the Network</h2>
+
+            <p class="ct-body">
+              While reducing and reusing must always come first, effective
+              recycling ensures that the materials we do consume are properly
+              re-integrated into the production cycle. Unfortunately,
+              "wishcycling"—tossing unrecyclable items into the bin and hoping
+              they'll be sorted out—often contaminates entire batches of viable
+              recyclables.
+            </p>
+
+            <p class="ct-body">
+              Taking the time to map out local recycling centers is a highly
+              impactful endeavor. Different facilities process different
+              materials. Knowing where to properly dispose of e-waste (like old
+              charging cables or broken laptops), glass, soft plastics, and
+              textiles prevents these items from leaching toxic chemicals into
+              the soil. Many universities have specialized drop-off points for
+              batteries and electronics right on campus.
+            </p>
+          </section>
+
+          <!-- Section 5 -->
+          <section
+            class="ct-section"
+            id="energy-efficiency"
+            aria-labelledby="h2-energy">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">05</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-energy">Energy Efficiency: Powering Down</h2>
+
+            <p class="ct-body">
+              Urban energy consumption accounts for a significant portion of
+              global greenhouse gas emissions. Transitioning to renewable energy
+              sources is a critical step, but improving energy efficiency within
+              existing infrastructures offers immediate benefits. By reducing
+              demand, we lessen the strain on the grid and reduce reliance on
+              fossil fuels.
+            </p>
+
+            <img
+              src="images/energy-efficient-lighting.jpg"
+              alt="Close-up of smart thermostat and energy-efficient lighting"
+              class="ct-img-full">
+            <p class="ct-img-caption">
+              Smart technologies play a crucial role in modern urban energy
+              conservation.
+            </p>
+
+            <p class="ct-body">
+              For individuals, this translates to adopting smarter habits such
+              as unplugging devices when not in use, switching to LED lighting,
+              and utilizing natural light whenever possible. In shared housing,
+              even minor adjustments can generate major improvements to your
+              collective environmental footprint. Keep an eye on energy ratings
+              when buying appliances and advocate for energy audits in your
+              student accommodation.
+            </p>
+          </section>
+
+          <!-- Section 6 -->
+          <section
+            class="ct-section"
+            id="what-you-can-do"
+            aria-labelledby="h2-action">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">06</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-action">Student Action</h2>
+
+            <p class="ct-body">
+              Sustainability isn't an abstract concept—it's a series of
+              practical, everyday decisions. Here is how you can integrate
+              sustainable practices into your student life immediately:
+            </p>
+
+            <ul class="ct-action-list" aria-label="Daily environmental actions">
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Ditch the Disposables.</strong> Keep a reusable tote
+                  bag, coffee cup, and water bottle in your backpack at all
+                  times. Say no to single-use plastics and plastic cutlery when
+                  ordering takeout.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Commit to Public Transport.</strong> Swap car or
+                  ride-share journeys for the bus, train, or cycling.
+                  Familiarize yourself with local transit routes to make
+                  sustainable travel your default option.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Start a Flat Compost.</strong> Organize a simple
+                  compost bin in your shared housing. Even a small countertop
+                  bin makes a massive dent in your collective methane emissions.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Map Your Recycling Hubs.</strong> Identify where you
+                  can safely discard e-waste, batteries, and soft plastics near
+                  your campus or home, and set up a proper sorting system in
+                  your kitchen.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Conserve Energy.</strong> Make a habit of turning off
+                  lights, unplugging electronics, and relying on natural light
+                  and ventilation when feasible in your dorm or apartment.
+                </p>
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <h3
+      style="
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      ">Footer Support Section</h3>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>
+            Student Details: Anmol Basnet (Student 1) - Web Design &amp;
+            Development
+          </p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+            <li><a href="validation_ST1.html">Validation</a></li>
+            <li>
+              <a href="pageEditor_ST1.html#accessibility">Accessibility /
+                Compliance</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

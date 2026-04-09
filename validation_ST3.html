@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validator Page Student - Arnav Shrestha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css"> <!-- External CSS link -->
+    <style>
+        
+    .stud {
+        text-align: center;
+        line-height: 0;
+        background-color: var(--on-primary);
+        color: var(--on-primary);
+        margin-top: 8px;
+        padding-top:4rem;
+    }
+        aside h3 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--on-secondary-container);
+            margin-bottom: var(--spacing-8);
+            padding-bottom: var(--spacing-4);
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+            flex-direction: column;/**Putting them vertically**/
+            gap: var(--spacing-2);
+        }
+
+        aside ul a {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            color: var(--on-surface);
+            text-decoration: none;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-4);
+            padding: var(--spacing-2) var(--spacing-4);
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        aside ul a:hover {
+            color: var(--primary);
+            background-color: var(--surface-container);
+            opacity: 1;
+        }
+        section ul{
+            margin-left:1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-main">
+        <nav class="nav-bar">
+            <div class="nav-container w-full">
+            <div class="nav-brand">Towards Utopia</div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="ais.html">Action Impact Simulator</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="profile.html">User Profile</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="team.html">Team Page</a>
+                <a href="sitemap.html">Sitemap</a>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="stud">
+        <h2>Arnav Shrestha, sdg11, Feedback and Team</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <section>
+                <h2 id="feedback">Feedback Page validation report</h2>
+                    <p>The validation for feedback page was quite easy. There were couple of warnings like <code>/></code> was being extra in the img tags, but they were fixed easily. I did find one error which said these should be a role attribute in the element if aria-labelledby attribute was being used. So I fixed it and there were no errors.</p> 
+                    <img src="images/validation_feedback.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST3.html#feedback">Click here to go to the corresponding section of the Page Editor.</a></p>
+            </section>
+
+            <section>
+                <h2 id="team">Team Page validation report</h2>
+                <p>The validation for team page was somewhat challenging. It again showed me the warnings regarding <code>/></code> which I fixed, but I did come across with one error which was the hierarchical headings uses. For formatting purposes, I had used heading <code>h3</code> after heading <code>h1</code> and skipping heading <code>h2</code>. I tackled this error by putting the heading <code>h2</code> in the code and visually hiding it using css. This way the HTML parses it but isn't visually hidden. </p>
+                    <img src="images/validation_team.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST3.html#team">Click here to go to the corresponding section of the Page Editor.</a></p>
+            </section></a></p>
+
+            <section>
+                <h2 id="content_ST3">Content Page validation report</h2>
+                <p>The validation for content page was somewhat challenging too. It again showed me the warnings regarding <code>/></code> which I fixed, but I came across with the same error which I had with team page validation too, it was the hierarchical headings uses. Again, I tackled this error by putting the heading <code>h2</code> in the code and visually hiding it using css. This way the HTML parses it but isn't visually hidden again.</p>
+                    <img src="images/validation_content_ST3.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST3.html#content_ST3">Click here to go to the corresponding section of the Page Editor.</a></p>
+            </section></a></p>
+            <p class="top"><a href="#top">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->               
+                <li>Student 3</li>
+                    <ul>
+                        <li><a href="#feedback">Feedback</a> </li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#content_ST3">Content</a></li>
+                    </ul>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-left">
+            <div class="footer-logo">Towards Utopia</div>
+            <div class="footer-text">
+            <p>Student Details: Arnav Shrestha (Student 3) - Web Design &amp; Development</p>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+                <li><a href="validation_ST3.html">Validation</a></li>
+                <li><a href="pageEditor_ST3.html#compliance">Accessibility / Compliance</a></li>
+            </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

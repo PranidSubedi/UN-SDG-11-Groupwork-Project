@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - Arnav Shrestha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css"> <!-- External CSS link -->
+    <style>
+        
+    .stud {
+        text-align: center;
+        line-height: 0;
+        background-color: var(--on-primary);
+        color: var(--on-primary);
+        margin-top: 8px;
+        padding-top:4rem;
+    }
+        aside h3 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--on-secondary-container);
+            margin-bottom: var(--spacing-8);
+            padding-bottom: var(--spacing-4);
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+            flex-direction: column;/**Putting them vertically**/
+            gap: var(--spacing-2);
+        }
+
+        aside ul a {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            color: var(--on-surface);
+            text-decoration: none;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-4);
+            padding: var(--spacing-2) var(--spacing-4);
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        aside ul a:hover {
+            color: var(--primary);
+            background-color: var(--surface-container);
+            opacity: 1;
+        }
+        section ul{
+            margin-left:1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-main">
+        <nav class="nav-bar">
+            <div class="nav-container w-full">
+            <div class="nav-brand">Towards Utopia</div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="ais.html">Action Impact Simulator</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="profile.html">User Profile</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="team.html">Team Page</a>
+                <a href="sitemap.html">Sitemap</a>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="stud">
+        <h2>Arnav Shrestha, sdg11, Feedback and Team</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section>
+                <h2 id="feedback">Feedback & Program Directory page</h2>
+                    <h3>Brief Overview:</h3>
+                    <p>Programme Directory and Feedback page includes scrollable active programmes which are targeted towards the SDG Goal 11 with reviews about the initiatives along with a feedback submitting mechanism.</p>
+                    <h3>Technical Description</h3>
+                        <h4>HTML Section</h4>
+                        <p>
+                            The header and footer are the same for all the html. The body section in feedback.html has a main tag. Inside it, there are 4 main sections, hero, scrollable programmes directory, reviews and feedback form. Semantic tags were used for the main purpose of improving accessibility like screen navigation and readability.
+                        </p>
+                        <p>
+                            <code>section</code> tags are used to separate content into informational
+                            blocks for easy navigation for the screen readers and users. Each programme is wrapped inside
+                            an <code>article</code> tag for separate contents, while <code>div</code> elements
+                            are used for grouping and layout purposes.
+                        </p>
+                        <p>
+                            Headings from <code>h1</code> to <code>h4</code> are used in hierarchical order where <code>h1</code> for the main title,
+                            <code>h2</code> for section titles, and <code>h3</code> for programme and review titles are used for content structure and better accessibility.
+                        </p>
+                        <p>
+                            <code>img</code> tag with descriptive <code>alt</code>
+                            attributes are used to support users using screen readers. The feedback form uses
+                            <code>form</code>, <code>fieldset</code>, and <code>legend</code> elements to group inputs. Numerous input types such as <code>text</code>, <code>email</code>,
+                            <code>tel</code>, <code>date</code>, and <code>datetime-local</code> are used for appropriate type of data collection.
+                        </p>
+                        <p>
+                            The <code>textarea</code> element is used to get user's detailed feedback, while
+                            <code>select</code> and <code>option</code> are used for displaying a dropdown with respective options. The
+                            <code>required</code> attribute is applied to make the inputs compulsory for form validation, and ARIA attributes
+                            like <code>aria-label</code> and <code>aria-describedby</code> are used for enhancing accessibility
+                            for the appropriate people.
+                        </p>
+                        <h4>CSS Section</h4>
+                        <p>
+                            CSS is used to design the layout, add styling and improve the  appearance of the page.
+                            A maximum width is applied to the main container and centered using margins,
+                            which keeps the content readable on large screens.
+                        </p>
+                        <p>
+                            Flexbox and grid are used to arrange elements, such as programme cards,
+                            review sections, and form input sections. This makes everything aligned and is responsive for different screen devices.
+                        </p>
+                        <p>
+                            The programme directory is made scrollable by using a fixed height and using
+                            <code>overflow-y: scroll</code>. This allows users to view multiple programmes
+                            in the same scrollable section.
+                        </p>
+                        <p>
+                            Card-like design is used for programmes and reviews with margins, borders, paddings and
+                            background colours. This makes each section visually clear and easy to read.
+                        </p>
+                        <p>
+                            CSS variables are used for colors, fonts, and spacing to keep the design
+                            same within pages. This also makes it easier to update the design later and improves reusability.
+                        </p>
+                        <p>
+                            The form is styled with spacings and focus effects so users can
+                            interact with inputs easily. Error styles and character counters are also included to
+                            improve user experience.
+                        </p>
+                        <h4>JavaScript Section</h4>
+                        <p>
+                            JavaScript is used to make the page more interactive and responsive. All the JavaScript used in this page are used for form validation purposes, which include character counter, form validator to show and remove errors dynamically and a confirmation after the form is submitted with no errors.
+                        </p>
+                        <p>
+                            A character counter is made using an <code>input</code> event listener,
+                            which updates in real-time as the user types in the <code>textarea</code>. This is used to show how many
+                            characters are remaining and visually warn the user how many characters they have left.
+                        </p>
+                        <p>
+                            Form validation is made possible using JavaScript along with HTML attributes
+                            like <code>required</code> and input types. Event listeners are used on input
+                            fields to immediately remove error messages once the user
+                            corrects their input. This provides instant feedback instead of waiting for the
+                            form to be submitted.
+                        </p>
+                        <p>
+                            When the form is submitted, a validation function gets called to check if all required fields
+                            are correctly filled by the user. If there are errors, shows a visual error showing where they went wrong. If the form is valid, the submit button gets hidden and a
+                            submitted message is displayed, which is useful for user feedback.
+                        </p>
+                    <h3 id="accessibility1">Accessibility</h3>
+                        <p>Accessibility was greatly considered while developing the page. Readable descriptions for images, ARIA attributes and keyboard navigation functions were made for the key purpose of accessibility.</p>
+                        <p>HTML structure had semantic tags, such as <code>main</code> and <code>section</code> to make it visually readable and navigable.</p>
+                        <p>Images were used with <code>alt</code> tag for the alternative text of the image for the visually-impaired. It is used to provide a detailed description about the image and also a backup text if the image fails to load.</p>
+                        <p>Sequential Navigation is made possible using the tab key index. After each tab key press, relevant sections such as header, each programme card, each feedback input section and footer elements are highlighted in a sequential manner, making it more accessible for screen navigation and people with need.</p>
+                    <h3>Link to the validation page</h3>
+                        <p><a href="validation_ST3.html#feedback" target="_blank">Click here to go to the validation page</a></p>
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121938.users.ecs.westminster.ac.uk/sdg11/feedback.html" target="_blank">Click here to go to the actual page</a></p>
+            </section>
+
+            <section>
+                <h2 id="team">Team Page</h2>
+                    <h3>Brief Overview:</h3>
+                    <p>Team page includes an expandable card like section of each individual team members. It contains thumbnail image, name, role in the normal section and all the features implemented by the students are displayed when the card is hovered or focused.</p>
+                    <h3>Technical Description</h3>
+                        <h4>HTML Section</h4>
+                        <p>The header and footer are the same for all the html. The body section in team.html has a main tag. The main tag contains the page title header, brief description paragraph about the team members, an information block which guides user how to interact with the team cards and the main team cards which includes each team members' student number, name, role and the features implemented. All of these sections were put under a div for making CSS more easy.</p>
+                        <p>
+                            Each team member is separated using an <code>article</code> tag to represent
+                            their own content. Inside each card, an <code>img</code> tag is used for the respective member’s photo with an <code>alt</code> attribute for accessibility.
+                        </p>
+                        <p>
+                            The name and role are displayed there using headings and text elements, where
+                            additional details such as contributions and pages built are grouped inside
+                            a separate section within the card.
+                        </p>
+                        <p>
+                            A <code>div</code> is used for separating each part and making a logical layout. The <code>tabindex</code> attribute is added to each team members' cards so it can be focused/readable using a keyboard, improving accessibility.
+                        </p>
+                        <h4>CSS Section</h4>
+                        <p>
+                            CSS is used to create a clean and responsive card-based layout. Grid layout
+                            is used for arranging team members, and adjusts automatically for different
+                            screen sizes using media queries.
+                        </p>
+                        <p>
+                            Each team member is displayed as a card with borders, spacing, and background
+                            colours to separate content clearly. Hover and focus effects are used to
+                            slightly move the card and reveal additional details from the below, which improves user interaction.
+                        </p>
+                        <p>
+                            Images are styled using <code>object-fit</code> and filters. A grayscale effect is applied
+                            by default and removed on hover to create a visual effect.
+                        </p>
+                        <p>
+                            CSS transitions are used to make animations smooth when cards are expanded or when
+                            users hover over them. This improves the overall user experience.
+                        </p>
+                        <p>
+                            CSS variables are used for colors and spacing to maintain consistent styling across
+                            the pages, which improves reusability.
+                        </p>
+                        <h4>JavaScript Section</h4>
+                        <p>JavaScript was not implemented in this page.</p>
+
+                    <h3 id="accessibility2">Accessibility</h3>
+                        <p>
+                            Accessibility is incorporated by using semantic HTML elements like
+                            <code>main</code> and <code>article</code> to structure the content.
+                        </p>
+                        <p>
+                            Images use descriptive <code>alt</code> text to support screen readers.
+                            The use of <code>tabindex</code> allows users to navigate and interact with
+                            team cards using a the tab key from the keyboard.
+                        </p>
+                        <p>
+                            Focus styles are applied, mainly in the feedback form, so that users can clearly see which card is being selected.
+                            A hidden heading is also included for screen readers to describe the team
+                            section properly.
+                        </p>
+                        <p>
+                            Both hover and focus interactions are supported, ensuring that the page is
+                            usable for both mouse and keyboard users.
+                        </p>
+                    <h3>Link to the validation page</h3>
+                        <p><a href="validation_ST3.html#team" target="_blank">Click here to go to the validation page</a></p>
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121938.users.ecs.westminster.ac.uk/sdg11/team.html" target="_blank">Click here to go to the actual page</a></p>
+            </section>
+
+            <section>
+                <h2 id="content_ST3">Content Page</h2>
+                    <h3>Brief Description</h3>
+                    <p>
+                        Content page includes revelant information about the four pillars of SDG 11, where one of the pillars, resilience is being talked about in this page with a side navigation menu, go to top button and main contents. 
+                    </p>
+                    <h3>Technical Description</h3>
+                        <h4>HTML Section</h4>
+                        <p>
+                            The header and footer are the same for all the html. The body section in content page has a main tag. Inside that main content, there are multiple sections like the hero, two-column design which consists of a sideba using <code>aside</code> and the main contents with individual sections inside it. There also consists a button when lets you get to the top of the page when clicked.
+                        </p>
+                        <p>
+                            The navigation menu uses anchor links to allow users to jump to different sections of the page. Each section is created using <code>section</code> tags with unique IDs for navigation. Headings follow a clear hierarchy using <code>h1</code> for the title, <code>h2</code> for main section titles, and <code>h3</code> for subsections.
+                        </p>
+                        <p>
+                            Images are added using the <code>img</code> tag with proper alt attributes for accessibility. Different layouts like full-width images and side-by-side image-text sections are used. Additional elements like lists, quotes, and case studies are created using <code>ul</code>, <code>div</code>, and <code>p</code> tags to structure the content clearly.
+                        </p>
+                        <p>A "Top" Button is added to the bottom right of the page using an anchor link to get to the top of the page anytime.</p>
+
+                        <h4>CSS Section</h4>
+                        <p>
+                            CSS is used to create a clean and structured layout. A grid layout is used to divide the page into a sidebar and main content area.
+                        </p>
+                        <p>
+                            The hero section is styled with spacing, borders, and font styles to make it visually strong. The sidebar uses <code>position: sticky</code> so it stays visible while scrolling, which improves navigation.
+                        </p>
+                        <p>Sections are separated using margins and borders for better readability. Images are styled to be responsive and adapt to different screen sizes. Grid layouts are used for image and text combinations and fact cards.
+                        </p>
+                        <p>
+                            Font styles, spacing, and color variables are used consistently to maintain the same design. Media queries are used to make the layout responsive across all devices by adjusting grids into a single column layout.
+                        </p>
+                        <p>
+                            Hover effects and transitions are also used slightly to improve user experience.
+                        </p>
+                        <h4>JavaScript Section</h4>
+                        <p>
+                            JavaScript was not implemented in this page.
+                        </p>
+                    <h3 id="accessibility3">Accessibility</h3>
+                    <p>
+                        Semantic HTML tags like <code>main</code>, <code>aside</code>, <code>section</code>, and <code>article</code> are used to improve structure and screen navigation.
+                    </p>
+                    <p>
+                        All images have <code>alt</code> text so that the visually impaired users can understand the content. The sidebar navigation uses anchor links which also help keyboard users navigate easily.
+                    </p>
+
+                    <h3>Link to the validation page</h3>
+                        <p><a href="validation_ST3.html#content" target="_blank">Click here to go to the validation page</a>
+                            
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121938.users.ecs.westminster.ac.uk/sdg11/content_ST3.html" target="_blank">Click here to go to the actual page</a></p>
+            </section>
+
+            <section>
+                <h2 id="challenge"> Challenges and Lessons Learned</h2>
+                    <h3>Challenges faced</h3>
+                    <ul>
+                        <li>One major challenge was managing large layouts with multiple sections and keeping everything in alignment.</li><br>
+                        <li>Making the page responsive for different screen sizes was challenging, especially for grid layouts and images.</li><br>
+                        <li>Another challenge was ensuring proper navigation using anchor links without breaking the layout.</li><br>
+                        <li>For the feedback page, handling form validation and dynamic error messages using JavaScript wasn't properly being updated.</li><br>
+                        <li>For the team page, the all team cards were expanding even if only one card was on focus/hover.</li>
+                    </ul>
+                    <h3>Solution</h3>
+                    <ul>
+                        <li>The fix was easy. CSS Grid and Flexbox were used to organise layouts more clearly.</li><br>
+                        <li>Applied media queries to adjust screen layouts for smaller screens.</li><br>
+                        <li>Used proper section IDs and anchor links to fix navigational issues.</li><br>
+                        <li>Made smaller functions in JavaScript like validation and error handling to make it easier for managing.</li><br>
+                        <li>The CSS property <code>align-items:start</code> was used to make sure items were properly aligning only from the first.</li>
+                    </ul>
+                    <h3>Reflection</h3>
+                    <ul>
+                        <li>Learned how important semantic HTML is for both structure and accessibility.</li><br>
+                        <li>Improved my understanding of responsive design with the help of CSS.</li><br>
+                        <li>Understood how planning layout before coding helps avoid major issues later.</li><br>
+                        <li>Learned about form validation and user input using JavaScript.</li><br>
+                        <li>Learned about align-items positioning, including center and start.</li>
+                    </ul>
+            </section>
+
+            <section>
+                <h2 id="compliance"> Compliance</h2>
+                <p>The pages that were made strictly follow the JANET regulations. All content used are appropriate, educational and properly relevant to the SDG goal 11. No inappropriate and harmful resources are included.</p>
+                <p>
+                    All images and resources from external sites are used responsibly and proper referencing are given to credit the used resource in the references section if needed.
+                </p>
+                <p>
+                    Personal data is not collected from the website. The feedback form inputs basic information and doesn't store it anywhere or misuse it. 
+                </p>
+                <p>
+                    Accessibility guidelines based on WCAG 2.1 are followed. Semantic HTML tags, alt text for images, keyboard navigation, and readable color contrast are implemented to make sure the website is accessible by every user.
+                </p>
+                <p>The whole website is created using ethical and simple coding practices. It has no harmful scripts or malicious code which harm the user's safety. Overall, the website has shown responsible practices being applied and has academic integrity.</p>
+            </section>
+
+            <section>
+                <h2 id="group"> Group Meetings and Individual Contribution Log</h2>
+                    <p>Include a Group Meetings and Contribution Log that documents your engagement with group work.</p> 
+                    Requirements:
+                        <ul> 
+                            <li>A minimum of six (6) group meetings must be recorded.</li>
+                            <li>Each student must provide their own account of the meetings.</li>
+                            <li>The log must focus on individual contribution, not just group activity.</li>
+                        </ul>
+                        <p>Feel free to follow the example table structure below:</p>
+
+                        <table >
+    
+                            <thead>
+                                <tr>
+                                    <th colspan="6">Group Meetings and Contribution Log</th>
+                                </tr>
+                                <tr>
+                                    <th>Meeting</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Format</th>
+                                    <th>Objective</th>
+                                    <th>Attended</th>
+                                    <th>Your Individual Contribution</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>23 March 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>Agree SDG and assign roles</td>
+                                    <td>Yes</td>
+                                    <td>I agreed to take responsibility for the Feedback and Team page.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>2</td>
+                                    <td>25 March 2026</td>
+                                    <td>Online</td>
+                                    <td>Finalized overall website look and template</td>
+                                    <td>Yes</td>
+                                    <td>I searched and gave my team members many color palettes to choose from.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>3</td>
+                                    <td>26 Mar 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>Progress review</td>
+                                    <td>No</td>
+                                    <td>-</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>4</td>
+                                    <td>27 March 2026</td>
+                                    <td>Online</td>
+                                    <td>Contract Signing</td>
+                                    <td>Yes</td>
+                                    <td>Signed the contract with everyone.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>5</td>
+                                    <td>28 March 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>Progress Check</td>
+                                    <td>Yes</td>
+                                    <td>I, along with my team members checked on what the progress of our coursework.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>6</td>
+                                    <td>2 April 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>Finalizing</td>
+                                    <td>Yes</td>
+                                    <td>We finalized the design and functionality of our website and showed it to each other.</td>
+                                </tr>
+                        
+                            </tbody>
+                        
+                        </table>
+                    
+            </section>
+
+            <section>
+                <h2 id="ref">References</h2>
+                    <ul class="ref">
+                        <li>Ghimire, P. (2024). Bagmati Cleanup Mega Campaign: A massive effort of volunteerism. <i>The Annapurna Express</i>, 16 May. Available from <a href="https://theannapurnaexpress.com/story/48893/">https://theannapurnaexpress.com/story/48893/</a> [Accessed 1 April 2026].</li>
+                        <li>Kandel, Y. K. (2016). Cleanup of Kathmandu's Bagmati River makes strides with help from volunteers. <i>Global Press Journal</i>, 11 August. Available from <a href="https://globalpressjournal.com/asia/nepal/cleanup-kathmandus-bagmati-river-makes-strides-help-volunteers/">https://globalpressjournal.com/asia/nepal/cleanup-kathmandus-bagmati-river-makes-strides-help-volunteers/</a> [Accessed 1 April 2026].</li>
+                        <li>Clean Up Nepal (no date). Clean Up Nepal: Waste management and WASH solutions for Nepal. <i>Clean Up Nepal</i>. Available from <a href="https://cleanupnepal.org.np">https://cleanupnepal.org.np</a> [Accessed 27 March 2026].</li>
+                        <li>Lumanti Support Group for Shelter (no date). Lumanti: Support group for shelter. <i>Lumanti Support Group for Shelter</i>. Available from <a href="https://lumanti.org.np">https://lumanti.org.np</a> [Accessed 20 March 2026].</li>
+                        <li>Nepal Electric Vehicle Industry Research and Innovation Pvt. Ltd. (no date). NEVI: Transforming public transportation with eco-friendly solutions. <i>NEVI</i>. Available from <a href="https://nepalelectricvehicle.com">https://nepalelectricvehicle.com</a> [Accessed 21 March 2026].</li>
+                        <li>Asian Development Bank (no date). Sustainable Urban E-mobility Project (Nepal): Project 58217-001. <i>Asian Development Bank</i>. Available from <a href="https://www.adb.org/projects/58217-001/main">https://www.adb.org/projects/58217-001/main</a> [Accessed 21 March 2026].</li>
+                        <li>United Nations Environment Programme (no date). Driving an electric future in Nepal. <i>Young Champions of the Earth</i>. Available from <a href="https://www.unep.org/youngchampions/index.php/news/story/driving-electric-future-nepal">https://www.unep.org/youngchampions/index.php/news/story/driving-electric-future-nepal</a> [Accessed 4 March 2026].</li>
+                        <li>myRepublica (2018). <i>Bagmati River cleanup campaign — volunteers cleaning the riverbank.</i> [image]. Available from <a href="https://myrepublica.nagariknetwork.com/news/bagmati-clean-up-campaign-completes-five-years">https://myrepublica.nagariknetwork.com/news/bagmati-clean-up-campaign-completes-five-years</a> [Accessed 25 March 2026].</li>
+                        <li>Pexels (no date). <i>A woman sitting on a step</i>. [image]. Available from <a href="https://www.pexels.com/photo/a-woman-sitting-on-a-step-13958085/">https://www.pexels.com/photo/a-woman-sitting-on-a-step-13958085/</a> [Accessed 27 March 2026].</li>
+                        <li>myRepublica (no date). <i>Safa Tempo electric three-wheelers on the streets of Kathmandu</i>. [image]. Available from <a href="https://myrepublica.nagariknetwork.com/news/safa-tempo/">https://myrepublica.nagariknetwork.com/news/safa-tempo/</a> [Accessed 21 March 2026].</li>
+                        <li>Alisjahbana, A. S. (2022). <i>Sustainable transport is key to achieving Asia-Pacific region's development ambitions</i>. [image]. Available from <a href="https://earth.org/sustainable-transport-is-key-to-achieving-asia-pacific-regions-development-ambitions/">https://earth.org/sustainable-transport-is-key-to-achieving-asia-pacific-regions-development-ambitions/</a> [Accessed 27 March 2026].</li>
+                    </ul>
+            </section>
+
+            <p class="top"><a href="#top">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <li>Student 3</li>
+                    <ul>
+                        <li><a href="#feedback">Feedback</a> </li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#content_ST3">Content</a></li>
+                    </ul>
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-left">
+            <div class="footer-logo">Towards Utopia</div>
+            <div class="footer-text">
+            <p>Student Details: Arnav Shrestha (Student 3) - Web Design &amp; Development</p>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+                <li><a href="validation_ST3.html">Validation</a></li>
+                <li><a href="pageEditor_ST3.html#compliance">Accessibility / Compliance</a></li>
+            </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

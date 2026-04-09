@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Page Editor — Amogh Bajracharya (Student 4)</title>
+
+      <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css">
+    
+     <!-- External CSS link -->
+      <style>
+    
+   .stud {
+    text-align: center;
+    line-height: 0;
+    background-color: var(--on-primary);
+    color: var(--on-primary);
+    margin-top: 8px;
+    padding-top:4rem;
+}
+      aside h3 {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      aside ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+        flex-direction: column;/**Putting them vertically**/
+        gap: var(--spacing-2);
+      }
+
+      aside ul a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      aside ul a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+      section ul{
+        margin-left:1rem;
+      }
+      </style>
+   </head>
+   <body>
+      <!-- Update the header and the footer to be consistent with the rest of the pages you implemented -->
+    <header id="top" class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html" >Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+            
+          </div>
+        </div>
+      </nav>
+    </header>
+
+      <section class="stud">
+         <h2>
+            Amogh Bajracharya, sdg11, Student 4 - User Profile, Sitemap
+            &amp; Content Page
+         </h2>
+      </section>
+
+      <div class="container">
+         <!-- Main content area -->
+         <main>
+            <!-- User Profile Section -->
+            <section>
+               <h2 id="profile">User Profile</h2>
+               <h3>Technical Description</h3>
+               <p>
+                  The User Profile page (<code>profile.html</code>) is built
+                  around a three-step guided profile builder that collects user
+                  information through browser <code>prompt()</code> dialogs and
+                  renders it live into a profile card on the same page.
+               </p>
+               <p>
+                  <strong>Key HTML tags and their purpose:</strong>
+               </p>
+               <p>
+                  The page uses <code>&lt;header&gt;</code> and
+                  <code>&lt;nav&gt;</code> for the shared site navigation,
+                  giving screen readers and browsers a clear landmark for the
+                  navigation area. The <code>&lt;main&gt;</code> element wraps
+                  all interactive content, identifying the primary page content.
+                  Each step panel uses an <code>&lt;h2&gt;</code> for its title,
+                  maintaining a strict two-level heading hierarchy below the
+                  page <code>&lt;h1&gt;</code> header. Questions within each
+                  step are marked up as <code>&lt;ul&gt;</code> /
+                  <code>&lt;li&gt;</code> lists, conveying that the items are a
+                  related group. All interactive controls - Start, Skip, and
+                  Back are native <code>&lt;button&gt;</code> elements rather
+                  than styled <code>&lt;div&gt;</code> elements, so they are
+                  natively keyboard-focusable and carry the correct implicit
+                  ARIA role. The profile card fields use paired
+                  <code>&lt;div class="field-key"&gt;</code> and
+                  <code>&lt;div class="field-val"&gt;</code> containers with
+                  unique IDs that JavaScript targets to show or hide each field
+                  as the user completes steps.
+               </p>
+               <p>
+                  <strong>Key CSS techniques:</strong>
+               </p>
+               <p>
+                  The two-column layout placing the prompt panel beside the
+                  profile card uses <strong>CSS Grid</strong> with
+                  <code>grid-template-columns: 1fr 1fr</code>. A media query at
+                  <code>max-width: 800px</code> collapses this to a single
+                  column for mobile screens. The progress bar is built from two
+                  nested <code>&lt;div&gt;</code>s: the outer track uses
+                  <code>overflow: hidden</code> to clip the inner fill, and the
+                  fill applies a <code>linear-gradient</code> from the primary
+                  to the primary-container colour with a
+                  <code>transition: width 0.5s ease</code> so the bar animates
+                  smoothly as answers are submitted. Step pills use
+                  <strong>Flexbox</strong> with four state classes —
+                  <code>.idle</code>, <code>.active</code>, <code>.done</code>,
+                  and <code>.skipped</code> — each changing border colour,
+                  background, and text colour to reflect step status. Completed
+                  profile sections use a
+                  <code>@keyframes fadeUp</code> animation (opacity 0 to 1,
+                  translateY 12px to 0) for a smooth reveal effect rather than
+                  an abrupt show. All colours reference the shared design
+                  system's CSS custom properties (e.g.
+                  <code>var(--primary)</code>,
+                  <code>var(--surface-container-highest)</code>), ensuring
+                  visual consistency with the rest of the site.
+               </p>
+               <p>
+                  <strong>JavaScript logic:</strong>
+               </p>
+               <p>
+                  A plain JavaScript object (<code>profile</code>) stores all
+                  ten user answers as key-value pairs. A
+                  <code>stepStatus</code> array of three entries (<code
+                     >null</code
+                  >
+                  = untouched, <code>true</code> = completed,
+                  <code>false</code> = skipped) acts as the single source of
+                  truth for the wizard state. The
+                  <code>runStep()</code> function iterates through each step's
+                  questions using <code>prompt()</code>, breaks early if the
+                  user cancels, and saves only non-empty answers. The
+                  <code>advanceFromStep()</code> function scans the status array
+                  for the next untouched step, enabling non-linear navigation.
+                  The <code>renderProfile()</code> function re-renders the
+                  entire profile card on every state change, and
+                  <code>updateProgress()</code> recalculates and updates the
+                  progress bar percentage and label.
+               </p>
+
+               <h3>Accessibility</h3>
+               <p>
+                  All interactive controls are native
+                  <code>&lt;button&gt;</code> elements, making them reachable
+                  and operable via the keyboard Tab and Enter keys without
+                  additional scripting. The page follows a strict heading
+                  hierarchy (<code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code>)
+                  so screen reader users can navigate by headings. The "Go to
+                  Top" fixed button uses
+                  <code>aria-label="Go back to the top of the page"</code> to
+                  provide a meaningful accessible name, and the decorative arrow
+                  character is wrapped in <code>aria-hidden="true"</code> to
+                  prevent it from being announced redundantly. A
+                  <code>.visually-hidden</code> utility class (using
+                  <code
+                     >position: absolute; width: 1px; height: 1px; overflow:
+                     hidden</code
+                  >) hides structural placeholder headings from sighted users
+                  while keeping them available to screen readers. All text
+                  colours were selected from the shared design system to
+                  maintain sufficient contrast against their backgrounds: white
+                  text on primary green backgrounds, and dark on-surface text on
+                  all light surfaces.
+               </p>
+
+               <h3>Link to the validation page</h3>
+               <p>
+                  <a href="validation_ST4.html#profile"
+                     >View the HTML validation results for the User Profile
+                     page.</a
+                  >
+               </p>
+
+               <h3>Link to the page</h3>
+               <p><a href="profile.html">User Profile</a></p>
+            </section>
+
+            <!-- Sitemap Section -->
+            <section>
+               <h2 id="sitemap">Sitemap</h2>
+               <h3>Technical Description</h3>
+               <p>
+                  The Sitemap page (<code>sitemap.html</code>) presents the full
+                  hierarchical structure of Towards Utopia website as a visual
+                  diagram built entirely from an inline SVG element, without any
+                  external charting libraries.
+               </p>
+               <p>
+                  <strong>Key HTML tags and their purpose:</strong>
+               </p>
+               <p>
+                  The <code>&lt;main&gt;</code> element wraps the sitemap
+                  content and provides an accessible landmark. The core of the
+                  page is an inline <code>&lt;svg&gt;</code> element rather than
+                  an <code>&lt;img&gt;</code>, which allows its internal
+                  elements to receive CSS classes, hover effects, keyboard focus
+                  via <code>tabindex</code>, and accessible text through nested
+                  <code>&lt;title&gt;</code> elements. Each node in the diagram
+                  is a <code>&lt;g&gt;</code> (SVG group) element with a unique
+                  <code>id</code> attribute, grouping the node's rectangle and
+                  text labels as a single interactive unit. Every
+                  <code>&lt;g&gt;</code> contains a
+                  <code>&lt;title&gt;</code> child element that provides the
+                  accessible name announced by screen readers when the node is
+                  focused. SVG primitives <code>&lt;rect&gt;</code> for node
+                  boxes, <code>&lt;line&gt;</code> for connectors, and
+                  <code>&lt;text&gt;</code> for labels, are used throughout
+                  with no external dependencies.
+               </p>
+               <p>
+                  <strong>Key CSS techniques:</strong>
+               </p>
+               <p>
+                  Five node type classes are defined, each mapped to a colour
+                  from the shared design system:
+                  <code>.node-home-rect</code> uses
+                  <code>fill: #496800</code> (brand primary green) for the
+                  homepage root node; <code>.node-nav-rect</code> uses
+                  <code>fill: #84a93e</code> (primary-container) for
+                  navigation-level pages; <code>.node-sub-rect</code> uses
+                  <code>fill: #e1e4d7</code> (surface-container-highest) for
+                  sub-pages; <code>.node-task-rect</code> uses
+                  <code>fill: #ecefe2</code> for shared task nodes such as the
+                  Page Editor and Validation pages; and
+                  <code>.node-splash-rect</code> uses a light surface fill with
+                  a primary-coloured border. CSS transitions (<code
+                     >transition: opacity 0.2s ease, stroke-width 0.2s
+                     ease</code
+                  >) applied to the <code>rect</code> inside each interactive
+                  group provide hover feedback — opacity reduces and
+                  stroke-width increases — without any JavaScript. SVG text
+                  elements use <code>text-anchor: middle</code> for horizontal
+                  centring and <code>dominant-baseline: central</code> for
+                  vertical centring within each node rectangle. The SVG wrapper
+                  is set to <code>max-width: 960px; width: 100%</code> and the
+                  SVG itself uses <code>height: auto</code>, making the diagram
+                  scale proportionally on smaller screens.
+               </p>
+
+               <h3>Accessibility</h3>
+               <p>
+                  Every interactive SVG node group includes
+                  <code>tabindex="0"</code>, making all nodes reachable via the
+                  keyboard Tab key. Each group's nested
+                  <code>&lt;title&gt;</code> element provides the accessible
+                  name that screen readers announce when the node receives focus
+                  , for example, <em>"User Profile Page"</em> or
+                  <em>"Sitemap Page — Student 4"</em>. The colour coding of node
+                  types is supplemented by both a text legend within the SVG and
+                  by the textual <code>&lt;title&gt;</code> labels, ensuring
+                  node type and page name are communicated in text and not
+                  through colour alone. The page heading and subtitle use
+                  semantic <code>&lt;h1&gt;</code> /
+                  <code>&lt;p&gt;</code> elements so the page has a meaningful
+                  heading structure outside the SVG.
+               </p>
+
+               <h3>Link to the validation page</h3>
+               <p>
+                  <a href="validation_ST4.html#sitemap"
+                     >View the HTML validation results for the Sitemap page.</a
+                  >
+               </p>
+
+               <h3>Link to the page</h3>
+               <p><a href="sitemap.html">Sitemap</a></p>
+            </section>
+
+            <!-- Content Page Section -->
+            <section>
+               <h2 id="content">Content Page</h2>
+               <h3>Technical Description</h3>
+               <p>
+                  The Content page (<code>content_ST4.html</code>) is an
+                  informational article on the theme of Safe Cities, covering
+                  road safety, structural and disaster resilience, safe public
+                  spaces, and environmental health.
+               </p>
+               <p>
+                  <strong>Key HTML tags and their purpose:</strong>
+               </p>
+               <p>
+                  The shared <code>&lt;header&gt;</code> and
+                  <code>&lt;nav&gt;</code> elements are reproduced from the
+                  group template to maintain site-wide consistency. The
+                  <code>&lt;main&gt;</code> element wraps all article content.
+                  Each thematic topic: the hero introduction, Urban
+                  Unsafe-ness, Structural Safety, Road Safety, Safe Public
+                  Spaces, Air and Water Safety, and Conclusion is wrapped in
+                  its own <code>&lt;section&gt;</code> element, giving each
+                  topic a discrete semantic boundary. The page title "Safe
+                  Cities" uses an <code>&lt;h1&gt;</code> and every content
+                  section heading uses an <code>&lt;h2&gt;</code>, maintaining a
+                  strict two-level hierarchy. All body content is wrapped in
+                  <code>&lt;p&gt;</code> elements. A fixed-position back-to-top
+                  link uses an <code>&lt;a href="#top"&gt;</code> element
+                  because it performs navigation to an anchor, which is the
+                  semantically correct choice over a
+                  <code>&lt;button&gt;</code> for anchor-based navigation. The
+                  word "Safe" in the hero heading is wrapped in a
+                  <code>&lt;span class="emphasis"&gt;</code> to apply styling
+                  without introducing new block structure.
+               </p>
+               <p>
+                  <strong>Key CSS techniques:</strong>
+               </p>
+               <p>
+                  The hero section uses <code>background-image</code> with
+                  <code>background-size: cover</code> and
+                  <code>background-position: center</code> to fill the full
+                  viewport width with a photograph, and
+                  <code>min-height: 100vh</code> ensures it always occupies the
+                  full screen height. A <code>padding-top: 120px</code> offset
+                  accounts for the fixed navigation bar so the heading is not
+                  hidden behind it. Content sections alternate between
+                  <code>.container-elevated</code> and
+                  <code>.container-base</code> classes from the shared global
+                  stylesheet, creating a subtle visual rhythm that helps readers
+                  distinguish where one topic ends and the next begins. The
+                  <code>.emphasis</code> class applies
+                  <code>color: var(--primary-container)</code> and
+                  <code>font-style: italic</code> to draw attention to the key
+                  thematic word "Safe" while remaining within the design
+                  system's colour palette. The back-to-top button uses
+                  <code
+                     >position: fixed; bottom: 2rem; right: 2rem; z-index:
+                     100</code
+                  >
+                  to remain visible during scrolling, with an internal
+                  <strong>Flexbox</strong> column layout (<code
+                     >flex-direction: column; align-items: center</code
+                  >) stacking the arrow and label text vertically.
+               </p>
+
+               <h3>Accessibility</h3>
+               <p>
+                  The page uses semantic HTML throughout —
+                  <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+                  <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and
+                  <code>&lt;footer&gt;</code> — providing clear landmarks for
+                  screen reader navigation. The two-level heading hierarchy
+                  (<code>&lt;h1&gt;</code> for the page title,
+                  <code>&lt;h2&gt;</code> for each section) allows screen reader
+                  users to jump between topics using heading navigation
+                  shortcuts. The back-to-top anchor link includes
+                  <code>aria-label="Go back to the top of the page"</code> to
+                  provide a meaningful description beyond the visible "↑ Top"
+                  text, and the decorative arrow is marked
+                  <code>aria-hidden="true"</code> so it is not read aloud. The
+                  hero text uses <code>color: #ffffff</code> against a dark
+                  photographic background, providing strong contrast. All other
+                  text colours are drawn from the shared design system's
+                  on-surface tokens, which were selected with contrast in mind.
+               </p>
+
+               <h3>Link to the validation page</h3>
+               <p>
+                  <a href="validation_ST4.html#content"
+                     >View the HTML validation results for the Content page.</a
+                  >
+               </p>
+
+               <h3>Link to the page</h3>
+               <p>
+                  <a href="content_ST4.html"
+                     >Content page</a
+                  >
+               </p>
+            </section>
+
+            <!-- Challenges Section -->
+            <section>
+               <h2 id="challenge">Challenges and Lessons Learned</h2>
+
+               <p>
+                  <strong
+                     >Challenge 1 — Managing JavaScript State Without a
+                     Framework</strong
+                  >
+               </p>
+               <p>
+                  The biggest technical challenge on the User Profile page was
+                  coordinating the three-step wizard state with the live profile
+                  card, progress bar, and step pills — all without a framework.
+                  Early versions had bugs where skipping a step did not reliably
+                  advance to the correct next step. This was resolved by
+                  introducing a <code>stepStatus</code> array as a single source
+                  of truth and writing the
+                  <code>advanceFromStep()</code> function to scan the array for
+                  the next untouched entry rather than assuming sequential flow.
+                  The lesson learned was that centralising state into one data
+                  structure and re-rendering all UI elements from that single
+                  source makes the logic predictable and much easier to debug.
+               </p>
+
+               <p>
+                  <strong
+                     >Challenge 2 — Building the Sitemap in Hand-Coded
+                     SVG</strong
+                  >
+               </p>
+               <p>
+                  Positioning every node rectangle and connector line using
+                  absolute SVG x/y coordinates was labour-intensive, and a
+                  single coordinate error would misalign an entire row. This was
+                  resolved by sketching the layout on paper first, defining a
+                  consistent grid of column x-positions and row y-positions, and
+                  then translating that grid systematically into SVG
+                  coordinates. Once the first row was correct, subsequent rows
+                  followed the same spacing logic. The lesson was that planning
+                  an SVG layout visually before coding — rather than positioning
+                  elements ad hoc — saves significant time and keeps the diagram
+                  easy to maintain.
+               </p>
+
+               <p>
+                  <strong
+                     >Challenge 3 — Hero Section Offset with a Fixed Navigation
+                     Bar</strong
+                  >
+               </p>
+               <p>
+                  The hero heading on the Content page was initially hidden
+                  behind the fixed navigation bar on smaller screens. The
+                  correct <code>padding-top</code> value of 120px was found
+                  through testing at multiple screen widths. The lesson was that
+                  fixed-positioned elements always require compensating offsets
+                  in full-viewport sections, and testing responsiveness early —
+                  rather than only at the end of development — surfaces these
+                  layout conflicts before they become difficult to untangle.
+               </p>
+            </section>
+
+            <!-- Compliance Section -->
+            <section>
+               <h2 id="compliance">Compliance</h2>
+               <p>
+                  JANET (Joint Academic Network) requires that websites
+                  published through its infrastructure are lawful, ethical,
+                  academically honest, and respectful of third-party rights. The
+                  following explains how the pages I built comply with these
+                  requirements.
+               </p>
+               <p>
+                  <strong>Appropriate and ethical content:</strong> All content
+                  on the Safe Cities Content page is factual, informational, and
+                  directly relevant to the academic theme of SDG 11. No harmful,
+                  offensive, or discriminatory material is present. Real-world
+                  city examples such as Oslo, Kobe, Medellín, Istanbul, and
+                  Kathmandu are discussed objectively and evidence-based,
+                  appropriate for an educational website.
+               </p>
+               <p>
+                  <strong>Responsible use of external resources:</strong> The
+                  hero background image is sourced from Pexels, which provides
+                  images under a free licence permitting use without attribution
+                  requirements. No other third-party images, fonts, or media are
+                  embedded in my pages without appropriate rights. The shared
+                  global stylesheet referenced via
+                  <code>global_style.css</code> was produced by the team as a
+                  common resource for the group project.
+               </p>
+               <p>
+                  <strong>No personal data transmitted:</strong> The User
+                  Profile page collects user input through browser
+                  <code>prompt()</code> dialogs and stores it exclusively in an
+                  in-memory JavaScript variable for the duration of the browser
+                  session. No data is sent to any server, written to a database,
+                  or persisted beyond closing the tab. The page therefore does
+                  not constitute a data processing operation requiring a privacy
+                  notice under UK GDPR for the purposes of this coursework
+                  submission.
+               </p>
+               <p>
+                  <strong>Academic integrity:</strong> All HTML, CSS, and
+                  JavaScript in my three pages was written independently by me.
+                  No code was reproduced wholesale from external sources without
+                  understanding and adaptation. The shared navigation and footer
+                  template elements were used as provided by the group as a
+                  common scaffold, consistent with the collaborative nature of
+                  the project.
+               </p>
+               <p>
+                  <strong>Professional identification:</strong> Every page
+                  clearly identifies its authorship in the footer — "Student
+                  Details: Amogh Bajracharya (Student 4) — Web Design &amp;
+                  Development" — and the site is presented as a student
+                  coursework project without misrepresenting any organisation or
+                  making commercial claims.
+               </p>
+            </section>
+
+            <!-- Group Meetings Section -->
+            <section>
+               <h2 id="group">
+                  Group Meetings and Individual Contribution Log
+               </h2>
+               <p>
+                  The table below documents my attendance and individual
+                  contributions across the group's recorded meetings throughout
+                  the project.
+               </p>
+
+               <table>
+                  <thead>
+                     <tr>
+                        <th colspan="6">Group Meetings and Contribution Log</th>
+                     </tr>
+                     <tr>
+                        <th>Meeting</th>
+                        <th>Date &amp; Time</th>
+                        <th>Format</th>
+                        <th>Objective</th>
+                        <th>Attended</th>
+                        <th>Your Individual Contribution</th>
+                     </tr>
+                  </thead>
+
+                  <tbody>
+                     <tr>
+                        <td>1</td>
+                        <td>23 March 2026</td>
+                        <td>Face-to-face</td>
+                        <td>Agree SDG and assign roles</td>
+                        <td>Yes</td>
+                        <td>
+                           I agreed to take responsibility for the User Profile
+                           page, Sitemap, and the Student 4 Content page.
+                        </td>
+                     </tr>
+
+                     <tr>
+                        <td>2</td>
+                        <td>25 March 2026</td>
+                        <td>Online</td>
+                        <td>Finalized overall website look and template</td>
+                        <td>Yes</td>
+                        <td>
+                           I agreed on the shared navigation bar structure and
+                           colour scheme.
+                        </td>
+                     </tr>
+
+                     <tr>
+                        <td>3</td>
+                        <td>26 March 2026</td>
+                        <td>Face-to-face</td>
+                        <td>Progress review</td>
+                        <td>No</td>
+                        <td>-</td>
+                     </tr>
+
+                     <tr>
+                        <td>4</td>
+                        <td>27 March 2026</td>
+                        <td>Online</td>
+                        <td>Contract Signing</td>
+                        <td>Yes</td>
+                        <td>
+                           I signed the group coursework contract with the team
+                        </td>
+                     </tr>
+
+                     <tr>
+                        <td>5</td>
+                        <td>28 March 2026</td>
+                        <td>Face-to-face</td>
+                        <td>Progress Check</td>
+                        <td>Yes</td>
+                        <td>
+                           I gave my progress update on the User Profile and
+                           Sitemap pages, and shared my initial content outline
+                           for the Content page.
+                        </td>
+                     </tr>
+
+                     <tr>
+                        <td>6</td>
+                        <td>2 April 2026</td>
+                        <td>Face-to-face</td>
+                        <td>Finalizing</td>
+                        <td>Yes</td>
+                        <td>
+                           I presented the completed User Profile and Sitemap
+                           pages to the group, and shared the near-final draft
+                           of the Content page for feedback.
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+
+            <!-- References Section -->
+            <section>
+               <h2 id="ref">References</h2>
+               <p>
+                  The following resources were consulted or used during the
+                  development of my pages:
+               </p>
+               <ul class="ref">
+                  <li>
+                     Pexels (2025) <i>Free Stock Photos.</i> Available at:
+                     <a href="https://www.pexels.com" target="_blank"
+                        >https://www.pexels.com</a
+                     >
+                     (Last accessed: 28 March 2026).
+                  </li>
+                  <li>
+                     World Health Organization (2022)
+                     <i>Ambient (outdoor) air pollution.</i> Available at:
+                     <a
+                        href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
+                        target="_blank"
+                        >https://www.who.int</a
+                     >
+                     (Last accessed: 28 March 2026). [Referenced for 4.2 million
+                     premature deaths statistic]
+                  </li>
+                  <li>
+                     Vision Zero Network (2024)
+                     <i>What is Vision Zero?</i> Available at:
+                     <a
+                        href="https://visionzeronetwork.org/about/what-is-vision-zero/"
+                        target="_blank"
+                        >https://visionzeronetwork.org</a
+                     >
+                     (Last accessed: 30 March 2026). [Referenced for the Vision
+                     Zero road safety movement]
+                  </li>
+               </ul>
+            </section>
+
+            <p class="top"><a href="#top">Go top</a></p>
+         </main>
+
+         <!-- Sidebar area -->
+         <aside>
+            <h3>Core pages developed:</h3>
+
+            <ul class="top-level-ul">
+               <li>Student 4 — Amogh Bajracharya</li>
+               <ul>
+                  <li><a href="#profile">User Profile</a></li>
+                  <li><a href="#sitemap">Sitemap</a></li>
+                  <li><a href="#content">Content Page (Safe Cities)</a></li>
+               </ul>
+               <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+               <li><a href="#compliance">Compliance</a></li>
+               <li><a href="#group">Group Meetings and Contribution Log</a></li>
+               <li><a href="#ref">References</a></li>
+            </ul>
+         </aside>
+      </div>
+
+      <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Amogh Bajracharya (Student 4) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+           <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+            <li><a href="validation_ST2.html">Validation</a></li>
+            <li><a href="pageEditor_ST2.html">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+   </body>
+</html>

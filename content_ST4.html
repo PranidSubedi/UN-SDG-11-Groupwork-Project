@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title>Towards Utopia | Resilient Cities</title>
+    <link rel="stylesheet" href="style.css" >
+    <style>
+
+      /* Top Button */
+      /* Uses CSS, no JS */
+      .ct-top-button {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 100;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        padding: var(--spacing-4) var(--spacing-4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-1);
+        transition: background-color 0.2s ease;
+        line-height: 1.2;
+      }
+
+      .ct-top-button:hover {
+        background-color: var(--primary-container);
+        color: var(--on-surface);
+      }
+
+      .ct-top-button-arrow {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      /* ---- Hero section ---- */
+      .ct-hero {
+        margin-bottom: var(--spacing-16);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .ct-hero-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--primary);
+        flex-shrink: 0;
+      }
+
+      .ct-hero-intro {
+        max-width: 760px;
+        margin-top: var(--spacing-8);
+        color: var(--on-secondary-container);
+        border-left: 3px solid var(--primary);
+        padding-left: var(--spacing-8);
+      }
+
+      .ct-hero-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-8);
+        flex-wrap: wrap;
+      }
+
+      .ct-hero-meta-item {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.8;
+      }
+
+      .ct-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: var(--spacing-16);
+        align-items: start;
+      }
+
+      /* ---- Side navbar ---- */
+      /* Internal navigation menu */
+      .ct-sidenav {
+        position: sticky;
+        top: 6rem;
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-sidenav-title {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-sidenav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+      }
+
+      .ct-sidenav-list li a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        transition: color 0.2s ease, background-color 0.2s ease;
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      .ct-sidenav-list li a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+
+      .ct-sidenav-num {
+        font-family: var(--font-headline);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--primary);
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      /* Main content area */
+      .ct-content {
+        min-width: 0;
+      }
+
+      /* Content sections */
+      .ct-section {
+        margin-bottom: var(--spacing-24);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+        scroll-margin-top: 7rem;
+      }
+
+      .ct-section:last-child {
+        border-bottom: none;
+      }
+
+      .ct-section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-section-num {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 0.75rem;
+        color: var(--primary);
+        letter-spacing: 0.05em;
+      }
+
+      .ct-section-line {
+        flex: 1;
+        max-width: 40px;
+        height: 1px;
+        background-color: var(--outline-variant);
+      }
+
+      /* Section body text */
+      .ct-body {
+        color: var(--on-secondary-container);
+        line-height: 1.8;
+        margin-bottom: var(--spacing-8);
+        font-size: 1.05rem;
+      }
+
+      /* Subsection h3 */
+      .ct-subsection {
+        margin-top: var(--spacing-12);
+        margin-bottom: var(--spacing-4);
+        scroll-margin-top: 7rem;
+      }
+
+      /* Images */
+      /* at least 4 images, with alt text, margins, borders, responsive design */
+      .ct-img-full {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-img-half {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border: 1px solid var(--outline-variant);
+      }
+
+      .ct-img-caption {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.7;
+        margin-top: var(--spacing-2);
+        margin-bottom: var(--spacing-8);
+        font-style: italic;
+      }
+
+      .ct-img-text-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-8);
+        align-items: start;
+        margin-top: var(--spacing-8);
+      }
+
+      /* Quotes */
+      .ct-pull-quote {
+        background-color: var(--surface-container-low);
+        border-left: 4px solid var(--primary);
+        padding: var(--spacing-8) var(--spacing-12);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-pull-quote-text {
+        font-family: var(--font-headline);
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--on-surface);
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-pull-quote-source {
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        color: var(--on-secondary-container);
+        margin-bottom: 0;
+      }
+
+      /* Key facts as grid */
+      .ct-facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-4);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-fact-card {
+        background-color: var(--surface-container-highest);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary-container);
+      }
+
+      .ct-fact-number {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 2.5rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-2);
+      }
+
+      .ct-fact-label {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-secondary-container);
+        line-height: 1.4;
+        margin-bottom: 0;
+      }
+
+      /* Case study section */
+      .ct-case-study {
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-12);
+        margin: var(--spacing-12) 0;
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-case-study-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-case-study-title {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+        color: var(--on-surface);
+      }
+
+      .ct-case-study-body {
+        color: var(--on-secondary-container);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 0;
+      }
+
+      /* Actions list */
+      .ct-action-list {
+        list-style: none;
+        padding: 0;
+        margin: var(--spacing-8) 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .ct-action-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-8);
+        padding: var(--spacing-4) var(--spacing-8);
+        background-color: var(--surface-container-low);
+        border-left: 3px solid var(--primary-container);
+      }
+
+      .ct-action-icon {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--primary);
+        flex-shrink: 0;
+        min-width: 1.5rem;
+        margin-top: 0.1rem;
+      }
+
+      .ct-action-text {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--on-surface);
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      /* Media queries for responsiveness */
+      @media (max-width: 1024px) {
+        .ct-layout {
+          grid-template-columns: 1fr;
+        }
+        .ct-sidenav {
+          position: static;
+        }
+        .ct-facts-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .ct-img-text-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-facts-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-top-button {
+          bottom: 1rem;
+          right: 1rem;
+        }
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="bg-background">
+
+    <!-- ========== HEADER & NAVIGATION (DO NOT EDIT STRUCTURE) ========== -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html">Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Top Page Button -->
+    <!-- Uses id="top" on body -->
+    <a href="#top" class="ct-top-button" aria-label="Go back to the top of the page">
+      <span class="ct-top-button-arrow" aria-hidden="true">↑</span>
+      <span>Top</span>
+    </a>
+
+    <!-- Main Content -->
+    <main
+      id="top"
+      style="
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+      "
+    >
+
+      <!-- PAGE HERO -->
+      <section class="ct-hero" aria-labelledby="ct-page-title">
+        <div class="ct-hero-eyebrow">
+          <div class="ct-hero-line"></div>
+          <span class="label-sm" style="color: var(--primary);">SDG 11 — The Four Pillars</span>
+        </div>
+        <h1 id="ct-page-title"><span style="color: var(--primary);">Safe</span><br>Cities.</h1>
+        <p class="ct-hero-intro subtitle">
+          Safety in cities is not just about crime. It includes disaster
+          preparedness, road safety, environmental health, and safe
+          public spaces for everyone.
+        </p>
+        <div class="ct-hero-meta">
+          <span class="ct-hero-meta-item">Written by Amogh Bajracharya</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">Student 4</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">SDG 11: Safe Cities</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">Inclusive · <strong style="color: var(--primary);">Safe</strong> · Resilient · Sustainable</span>
+        </div>
+      </section>
+
+
+      <!-- Two Column Layout Design -->
+      <div class="ct-layout">
+        <!-- Internal Sidebar/Side Nav Bar -->
+        <aside class="ct-sidenav" aria-label="Page contents navigation">
+          <p class="ct-sidenav-title">Contents</p>
+          <ul class="ct-sidenav-list">
+            <li>
+              <a href="#urban-unsafeness">
+                <span class="ct-sidenav-num">01</span>
+                The Scale of Urban Unsafe-ness
+              </a>
+            </li>
+            <li>
+              <a href="#structural-safety">
+                <span class="ct-sidenav-num">02</span>
+                Structural and Disaster Safety
+              </a>
+            </li>
+            <li>
+              <a href="#road-safety">
+                <span class="ct-sidenav-num">03</span>
+                Road Safety as a Design Problem
+              </a>
+            </li>
+            <li>
+              <a href="#public-spaces">
+                <span class="ct-sidenav-num">04</span>
+                Safe Public Spaces
+              </a>
+            </li>
+            <li>
+              <a href="#air-water">
+                <span class="ct-sidenav-num">05</span>
+                Air and Water Safety
+              </a>
+            </li>
+            <li>
+              <a href="#conclusion">
+                <span class="ct-sidenav-num">06</span>
+                Conclusion
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="ct-content">
+          <h2 class="visually-hidden">Safe Cities Content</h2>
+
+          <!-- SECTION 1 -->
+          <section class="ct-section" id="urban-unsafeness" aria-labelledby="h2-unsafe">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">01</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-unsafe">The Scale of Urban Unsafe-ness</h2>
+            <img src="https://images.pexels.com/photos/374827/pexels-photo-374827.jpeg" alt="Urban unsafe-ness" class="ct-img-full" />
+            <p class="ct-body">
+               A lot of people are affected by safety problems in cities. Every
+               year more than 1.2 million people die in car accidents. Most of
+               these accidents happen in cities where there are many cars, bad
+               planning and not enough enforcement.
+            </p>
+            <p class="ct-body">
+               At the same time, dirty air from cars and factories is making
+               people sick. The World Health Organization says that air
+               pollution causes about 4.2 million premature deaths every year.
+            </p>
+            <p class="ct-body">
+               Some cities are also at risk from disasters like earthquakes.
+               Cities like Istanbul, Jakarta and Kathmandu are located in
+               earthquake-prone areas. Many people live in buildings that may
+               not be safe during a major earthquake. This shows that cities are
+               not doing enough to protect people.
+            </p>
+          </section>
+
+          <!-- SECTION 2 -->
+          <section class="ct-section" id="structural-safety" aria-labelledby="h2-structural">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">02</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-structural">Structural and Disaster Safety</h2>
+            <img src="https://images.pexels.com/photos/16105750/pexels-photo-16105750.jpeg" alt="Structural and Disaster Safety" class="ct-img-full" />
+            <p class="ct-body">
+               One important responsibility of cities is preparing for
+               disasters. The city of Kobe in Japan is a good example. After a
+               major earthquake in 1995, Japan improved its building regulations
+               and ensured that new buildings were safer. Today, Kobe is seen as
+               a model for disaster-resilient construction.
+            </p>
+            <p class="ct-body">
+               Taiwan has also invested in earthquake early warning systems.
+               These systems detect earthquakes and warn people before the
+               shaking begins, giving them time to take safety measures and
+               reducing injuries.
+            </p>
+            <p class="ct-body">
+               However, in many cities the problem is not the lack of rules but
+               the failure to enforce them. Corruption and rapid urban growth
+               often lead to unsafe construction, making disasters more
+               dangerous.
+            </p>
+          </section>
+
+          <!-- SECTION 3 -->
+          <section class="ct-section" id="road-safety" aria-labelledby="h2-road">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">03</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-road">Road Safety as a Design Problem</h2>
+            <img src="https://images.pexels.com/photos/39943/pexels-photo-39943.jpeg" alt="Road Safety" class="ct-img-full" />
+            <p class="ct-body">
+               Many people think road safety depends only on drivers being
+               careful, but cities play a major role. The Vision Zero movement
+               started in Sweden in 1997 and introduced the idea that no loss of
+               life on the road is acceptable.
+            </p>
+            <p class="ct-body">
+               Roads should be designed to prevent accidents. For example, Oslo
+               recorded zero pedestrian and cyclist deaths in 2019. This was
+               achieved by lowering speed limits, narrowing roads, and improving
+               pedestrian crossings.
+            </p>
+          </section>
+
+          <!-- SECTION 4 -->
+          <section class="ct-section" id="public-spaces" aria-labelledby="h2-public">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">04</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-public">Safe Public Spaces</h2>
+            <img src="https://images.pexels.com/photos/32543167/pexels-photo-32543167.jpeg" alt="Safe Public Spaces" class="ct-img-full" />
+            <p class="ct-body">
+               Safety also depends on how public spaces are designed. Jane
+               Jacobs introduced the idea of "eyes on the street," meaning that
+               areas with more people, shops, and activity are naturally safer.
+            </p>
+            <p class="ct-body">
+               Poorly designed areas such as dark streets, empty underpasses,
+               and isolated spaces can increase the risk of crime. These spaces
+               often affect women, children, and vulnerable groups the most.
+            </p>
+          </section>
+
+          <!-- SECTION 5 -->
+          <section class="ct-section" id="air-water" aria-labelledby="h2-airwater">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">05</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-airwater">Air and Water Safety</h2>
+            <img src="https://images.pexels.com/photos/2480807/pexels-photo-2480807.jpeg" alt="Air and Water Safety" class="ct-img-full" />
+            <p class="ct-body">
+               Environmental safety is also important. In London, the Ultra Low
+               Emission Zone has reduced air pollution in the city center. This
+               shows how policy decisions can improve public health.
+            </p>
+            <p class="ct-body">
+               Medellín is another example. It was once one of the most
+               dangerous cities in the world, but through investment in public
+               transport, education, and community programs, it has become a
+               model of urban safety.
+            </p>
+          </section>
+
+          <!-- SECTION 6 -->
+          <section class="ct-section" id="conclusion" aria-labelledby="h2-conclusion">
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">06</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-conclusion">Conclusion</h2>
+            <p class="ct-body">
+               Safe cities do not happen by accident. They require planning,
+               strong governance, and fairness. From disaster preparedness to
+               road design and environmental policies, safety must be included
+               in every part of urban life.
+            </p>
+            <p class="ct-body">
+               While some cities have improved, there is still a lot of work to
+               do. Ensuring safety for all people is not just a technical
+               challenge but a moral responsibility.
+            </p>
+
+            <ul class="ct-action-list" aria-label="Actions you can take to build urban safety">
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Explore the other pillars.</strong> Resilience isn't alone.
+                  Read about
+                  <a href="content_ST1.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">inclusive cities</a>,
+                  <a href="content_ST2.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">safe cities</a>, and
+                  <a href="content_ST3.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">sustainable cities</a>
+                  to see how the four pillars of SDG 11 connect.
+                </p>
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+    <h3 class="visually-hidden">Footer Content</h3>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>Student Details: Amogh Bajracharya (Student 4) - Web Design &amp; Development</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+            <li><a href="validation_ST4.html">Validation</a></li>
+            <li><a href="pageEditor_ST4.html#compliance">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

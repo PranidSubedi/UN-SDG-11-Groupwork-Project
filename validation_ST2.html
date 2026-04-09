@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validator Page Student - Pranid Subedi</title>
+     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css"> <!-- External CSS link -->
+ <style>
+    
+   .stud {
+    text-align: center;
+    line-height: 0;
+    background-color: var(--on-primary);
+    color: var(--on-primary);
+    margin-top: 8px;
+    padding-top:4rem;
+}
+aside h3 {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      aside ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+        flex-direction: column;/**Putting them vertically**/
+        gap: var(--spacing-2);
+      }
+
+      aside ul a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      aside ul a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+      
+</style>
+</head>
+<body>
+    
+    <!-- Update the header and the footer to be consistent with the rest of the pages you implemented -->
+
+     <header id="top" class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html" >Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+            
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="stud">
+        <h2>Pranid Subedi, sdg11,  Student 2</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update the content of the following sections with the information that corresponds to the pages you implemented  -->
+
+            <section>
+                <h2 id="splashVal">Splash Screen Page validation report</h2>
+                    <p>On reflecting on the validation report for the Splash Screen page, I learned that a <code>section</code> element is expected to include a heading for proper semantic structure. Since my section(clock animation element) did not require a heading, I replaced it with a <code>div</code> element. After making this change, the validation report showed no further warnings or errors. This process helped me understand when to use semantic elements appropriately.</p> 
+                    <img src="images/validator_splash.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST2.html#splash">Include a link back to the corresponding section of the Page Editor.</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section>
+
+            <section>
+                <h2 id="aisVal">Action Impact Simulator validation report</h2>
+                <p>On reflecting on the validation report for the Action Impact Simulator page, I learned the importance of using proper heading structure. The validator showed me a warning that I skipped to h4, missing h2 and h3 tags. I learned skipping it can affect accessibility and semantic meaning. I added a h2 and a h3 element to rectify the issue. This helped me better understand how headings contribute to a well-organized and accessible webpage.</p>
+                    <img src="images/validator_ais.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST2.html#ais">Include a link back to the corresponding section of the Page Editor.</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section></a></p>
+
+            <section>
+                <h2 id="contentst2Val">Content Page validation report</h2>
+                <p>On reflecting on the validation report for the Content page, I learned the importance of using proper heading structure. The validator again showed me a warning that I skipped to h4, missing h3 tag. I added a h3 element to rectify the issue. Having learned importance of headings from the validator report of AIS, I applied what I learned and fixed the issue. WIth this occuring twice, my knowledge of the appropriate use of headings has been solidified. </p>
+                    <img src="images/validator_contentst2.png">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST2.html#contentst2 ">Include a link back to the corresponding section of the Page Editor.</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section></a></p>
+
+
+            <p class="top"><a href="#">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+               
+                <li>Student 2</li>
+                <ul> 
+                    <li><a href="#splashVal">Splash Screen</a></li>
+                    <li><a href="#aisVal">Action Impact Simulator</a></li>
+                    <li><a href="#contentst2Val">Content</a></li>
+                </ul>
+                    
+               
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Pranid Subedi (Student 2) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+            <li><a href="validation_ST2.html">Validation</a></li>
+            <li><a href="pageEditor_ST2.html#compliance">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

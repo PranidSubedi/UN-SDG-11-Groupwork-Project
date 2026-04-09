@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title>Towards Utopia  | Programme Directory & Feedback</title>
+    <link rel="stylesheet" href="style.css" >
+    <style>
+
+      /* Hero section at top */
+      .feedback_hero {
+        margin-bottom: var(--spacing-16);
+      }
+
+      .feedback_hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .feedback_hero-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--primary);
+      }
+
+      .feedback_hero-desc {
+        max-width: 680px;
+        color: var(--on-secondary-container);
+        margin-top: var(--spacing-8);
+        border-left: 3px solid var(--primary);
+        padding-left: var(--spacing-8);
+      }
+
+      .feedback_section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: var(--spacing-8);
+        flex-wrap: wrap;
+        gap: var(--spacing-8);
+      }
+
+      /*  Programme Directory */
+      .feedback_directory-section {
+        margin-bottom: var(--spacing-24);
+      }
+
+      .feedback_sort-control {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        background-color: var(--surface-container);
+        padding: var(--spacing-2) var(--spacing-4);
+      }
+
+      .feedback_sort-control select {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-surface);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: var(--spacing-2) var(--spacing-2);
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23496800'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        padding-right: 1.5rem;
+      }
+
+      /* Scrollable container */
+      .feedback_scroll-wrapper {
+        background-color: var(--surface-container-low);
+        border: 1px solid var(--outline-variant);
+        height: 500px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary-container) var(--surface-container);
+      }
+
+      .feedback_scroll-wrapper::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .feedback_scroll-wrapper::-webkit-scrollbar-track {
+        background: var(--surface-container);
+      }
+
+      .feedback_scroll-wrapper::-webkit-scrollbar-thumb {
+        background-color: var(--primary-container);
+      }
+
+      .feedback_scroll-hint {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-top: var(--spacing-4);
+        color: var(--on-secondary-container);
+      }
+
+      .feedback_scroll-hint-line {
+        flex: 1;
+        height: 1px;
+        background-color: var(--outline-variant);
+      }
+
+      /* Programme cards */
+      .feedback_programme-card {
+        display: grid;
+        grid-template-columns: 180px 1fr auto;
+        background-color: var(--surface-container-highest);
+        border-bottom: 1px solid var(--outline-variant);
+        transition: background-color 0.3s ease;
+      }
+
+      .feedback_programme-card:last-child {
+        border-bottom: none;
+      }
+
+      .feedback_programme-card:hover {
+        background-color: var(--surface-container-low);
+      }
+
+      .feedback_programme-card-img {
+        width: 180px;
+        min-height: 160px;
+        object-fit: cover;
+        display: block;
+        filter: grayscale(30%);
+        transition: filter 0.4s ease;
+        background-color: var(--surface-variant);
+      }
+
+      .feedback_programme-card:hover .feedback_programme-card-img {
+        filter: grayscale(0%);
+      }
+
+      .feedback_programme-card-body {
+        padding: var(--spacing-8);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_programme-card-top {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_programme-card-title {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--on-surface);
+        margin-bottom: 0;
+      }
+
+      .feedback_programme-card-desc {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: var(--on-secondary-container);
+        margin-bottom: 0;
+      }
+
+      .feedback_programme-card-meta {
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        color: var(--on-secondary-container);
+        opacity: 0.7;
+        letter-spacing: 0.03em;
+        margin-bottom: 0;
+      }
+
+      .feedback_programme-card-action {
+        border-left: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-8);
+        min-width: 140px;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_programme-card-action-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+      }
+
+      .feedback_programme-card-action a {
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        padding: var(--spacing-2) var(--spacing-8);
+        display: block;
+        width: 100%;
+        text-align: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .feedback_programme-card-action a:hover {
+        background-color: var(--primary-container);
+        color: var(--on-surface);
+      }
+
+      /* Reviews and Ratings */
+      .feedback_ratings-section {
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-16);
+        margin-bottom: var(--spacing-24);
+        border-top: 3px solid var(--primary);
+      }
+
+      .feedback_ratings-overview {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        border: 1px solid var(--outline-variant);
+        margin-bottom: var(--spacing-12);
+        background-color: var(--surface-container-highest);
+      }
+
+      .feedback_score-block {
+        background-color: var(--primary);
+        color: var(--on-primary);
+        padding: var(--spacing-12);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .feedback_big-number {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 5rem;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .feedback_big-denom {
+        font-size: 2rem;
+        font-weight: 400;
+        opacity: 0.7;
+      }
+
+      .feedback_score-label {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-top: var(--spacing-2);
+        letter-spacing: -0.02em;
+      }
+
+      .feedback_score-total {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        margin-top: var(--spacing-2);
+        opacity: 0.75;
+        margin-bottom: 0;
+        letter-spacing: 0.03em;
+      }
+
+      .feedback_rating-bars {
+        padding: var(--spacing-8) var(--spacing-12);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_rating-bars-title {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .feedback_bar-row {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_bar-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--on-secondary-container);
+        width: 56px;
+        flex-shrink: 0;
+      }
+
+      .feedback_bar-track {
+        flex: 1;
+        height: 10px;
+        background-color: var(--surface-variant);
+      }
+
+      .feedback_bar-fill {
+        height: 100%;
+        background-color: var(--primary);
+      }
+
+      .feedback_bar-count {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        color: var(--on-secondary-container);
+        width: 32px;
+        text-align: right;
+        opacity: 0.7;
+      }
+
+      .feedback_reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-8);
+      }
+
+      .feedback_review-card {
+        background-color: var(--surface-container-highest);
+        padding: var(--spacing-8);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        border-top: 2px solid var(--primary-container);
+      }
+
+      .feedback_review-score {
+        display: inline-block;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 1.1rem;
+        padding: var(--spacing-1) var(--spacing-4);
+        letter-spacing: -0.02em;
+        align-self: flex-start;
+      }
+
+      .feedback_review-heading {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: var(--on-surface);
+        margin-bottom: 0;
+      }
+
+      .feedback_review-text {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--on-secondary-container);
+        flex: 1;
+        margin-bottom: 0;
+      }
+
+      .feedback_review-see-more {
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 0.25rem;
+        font-weight: 600;
+      }
+
+      .feedback_review-meta {
+        padding-top: var(--spacing-4);
+        border-top: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-1);
+      }
+
+      .feedback_review-author {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-surface);
+      }
+
+      .feedback_review-date {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        color: var(--on-secondary-container);
+        opacity: 0.7;
+      }
+
+      /* Feedback form section */
+      .feedback_form-section {
+        margin-bottom: var(--spacing-24);
+      }
+
+      .feedback_form-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        border: 1px solid var(--outline-variant);
+        background-color: var(--surface-container-highest);
+      }
+
+      .feedback_form-left {
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-12);
+        border-right: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-8);
+      }
+
+      .feedback_form-left-desc {
+        color: var(--on-secondary-container);
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+      }
+
+      .feedback_intro-stat {
+        padding-top: var(--spacing-8);
+        border-top: 2px solid var(--primary);
+      }
+
+      .feedback_intro-stat-number {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 3.5rem;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: var(--primary);
+      }
+
+      .feedback_intro-stat-label {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-secondary-container);
+        line-height: 1.5;
+        margin-top: var(--spacing-2);
+        margin-bottom: 0;
+      }
+
+      .feedback_form-right {
+        padding: var(--spacing-12);
+      }
+
+      .feedback_fieldset {
+        border: 1px solid var(--outline-variant);
+        padding: var(--spacing-8);
+        margin-bottom: var(--spacing-8);
+        background-color: var(--surface);
+      }
+
+      .feedback_fieldset legend {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-primary);
+        background-color: var(--primary);
+        padding: var(--spacing-1) var(--spacing-4);
+      }
+
+      .feedback_form-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .feedback_form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .feedback_form-group label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-surface);
+      }
+
+      .feedback_form-group input,
+      .feedback_form-group select,
+      .feedback_form-group textarea {
+        width: 100%;
+        background-color: var(--surface-container-highest);
+        border: none;
+        border-bottom: 1px solid var(--outline-variant);
+        padding: var(--spacing-4);
+        font-family: var(--font-body);
+        color: var(--on-surface);
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .feedback_form-group select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23496800'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-color: var(--surface-container-highest);
+        padding-right: 2.5rem;
+      }
+
+      .feedback_form-group textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      .feedback_form-group input:focus,
+      .feedback_form-group select:focus,
+      .feedback_form-group textarea:focus {
+        border-bottom: 2px solid var(--primary);
+        background-color: var(--surface-container-low);
+      }
+
+      .feedback_form-group input.feedback_input-error,
+      .feedback_form-group select.feedback_input-error,
+      .feedback_form-group textarea.feedback_input-error {
+        border-bottom: 2px solid #b91c1c;
+        background-color: #fff8f8;
+      }
+
+      .feedback_form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-8);
+      }
+
+      .feedback_error {
+        display: none;
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #b91c1c;
+        letter-spacing: 0.02em;
+        margin-top: var(--spacing-1);
+      }
+
+      .feedback_error.feedback_error-visible {
+        display: block;
+      }
+
+      .feedback_char-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: var(--spacing-2);
+      }
+
+      .feedback_char-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+      }
+
+      .feedback_char-count {
+        font-family: var(--font-headline);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--on-surface);
+        background-color: var(--surface-container);
+        padding: var(--spacing-1) var(--spacing-4);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .feedback_char-count.feedback_char-warning {
+        background-color: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .feedback_form-group select[multiple] {
+        background-image: none;
+        padding-right: var(--spacing-4);
+        min-height: 100px;
+      }
+
+      .feedback_submit-area {
+        margin-top: var(--spacing-12);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_btn-submit {
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        padding: var(--spacing-4) var(--spacing-12);
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-4);
+      }
+
+      .feedback_btn-submit:hover {
+        background-color: var(--primary-container);
+        color: var(--on-surface);
+      }
+
+      .feedback_confirmation {
+        display: none;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        padding: var(--spacing-8) var(--spacing-12);
+        margin-top: var(--spacing-8);
+        text-align: center;
+      }
+
+      .feedback_confirmation.feedback_confirmation-visible {
+        display: block;
+      }
+
+      .feedback_confirmation-title {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-2);
+      }
+
+      .feedback_confirmation-sub {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        opacity: 0.85;
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      .feedback_label-hints {
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--on-secondary-container);
+        font-size: 0.75rem;
+      }
+
+      @media (max-width: 900px) {
+        .feedback_form-layout {
+          grid-template-columns: 1fr;
+        }
+        .feedback_form-left {
+          border-right: none;
+          border-bottom: 1px solid var(--outline-variant);
+        }
+        .feedback_ratings-overview {
+          grid-template-columns: 1fr;
+        }
+        .feedback_reviews-grid {
+          grid-template-columns: 1fr;
+        }
+        .feedback_programme-card {
+          grid-template-columns: 1fr;
+        }
+        .feedback_programme-card-img {
+          width: 100%;
+          height: 200px;
+          border-right: none;
+          border-bottom: 1px solid var(--outline-variant);
+        }
+        .feedback_programme-card-action {
+          border-left: none;
+          border-top: 1px solid var(--outline-variant);
+          flex-direction: row;
+          min-width: auto;
+        }
+        .feedback_form-row-2 {
+          grid-template-columns: 1fr;
+        }
+        .feedback_reviews-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-background">
+
+    <!-- ========== HEADER & NAVIGATION (DO NOT EDIT STRUCTURE) ========== -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia </div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html">Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html" class="active">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main
+      style="
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+      "
+    >
+
+      <!-- Hero section at top -->
+      <section class="feedback_hero" aria-labelledby="feedback_page-title">
+        <div class="feedback_hero-eyebrow">
+          <div class="feedback_hero-line"></div>
+          <span class="label-sm" style="color: var(--primary);">SDG 11 — Sustainable Cities & Communities</span>
+        </div>
+        <h1 id="feedback_page-title">Programme Directory<br><span style="color: var(--primary);">& Feedback</span></h1>
+        <p class="feedback_hero-desc subtitle">
+          Explore real initiatives driving sustainable urban change across Nepal and beyond.
+          Browse what others are doing, find your path to action, and share your experience below.
+        </p>
+      </section>
+
+      <!-- Programme Directory (scrollable) -->
+      <section class="feedback_directory-section" aria-labelledby="dir-heading">
+        <div class="feedback_section-header">
+          <div>
+            <span class="chip">Section 01</span>
+            <h2 id="dir-heading" style="margin-top: var(--spacing-4); margin-bottom: 0;">Active Programmes</h2>
+          </div>
+
+          <div class="feedback_sort-control">
+            <label class="label-sm" for="feedback_sort-select" style="color: var(--on-secondary-container);">Sort by</label>
+            <select id="feedback_sort-select" aria-label="Sort programmes by category">
+              <option>Most Popular</option>
+              <option>Student-Friendly</option>
+              <option>Nearest to Lalitpur</option>
+              <option>Recently Added</option>
+              <option>High Impact</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fixed-height scrollable container -->
+        <div class="feedback_scroll-wrapper" role="region" aria-label="Scrollable list of SDG 11 programmes">
+          <!-- First Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="images/Bagmati.jpg"
+              alt="Volunteers cleaning the Bagmati River banks in Kathmandu, Nepal"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Volunteering · Kathmandu</span>
+                <h3 class="feedback_programme-card-title">Bagmati Cleanup Mega Campaign</h3>
+                <p class="feedback_programme-card-desc">
+                  Every Saturday since 2013, thousands of volunteers gather at the Bagmati River for two
+                  hours of cleanup. From 30 founding partner organisations it has grown to over 2,000 —
+                  with more than 1.5 million volunteers and 20,000 metric tons of garbage removed to date.
+                  No leaders, no bank account — just citizens who care about their river and city.
+                  Open to anyone, every week, from 7:30am.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">Every Saturday · 7:30am · Bagmati Bridge, Kathmandu · Free to join</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Join now</span>
+              <a href="https://cleanupnepal.org.np" target="_blank" rel="noopener noreferrer">Get Involved</a>
+            </div>
+          </article>
+
+          <!-- Second Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=500&q=80"
+              alt="Students participating in a zero-waste school programme in Nepal"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Education · Nationwide</span>
+                <h3 class="feedback_programme-card-title">Zero Waste at School (ZWAS)</h3>
+                <p class="feedback_programme-card-desc">
+                  Launched in 2017 by Clean Up Nepal, ZWAS trains students, teachers, and staff to manage
+                  waste at the source through segregation, composting, and reducing single-use plastics.
+                  Implemented across Kathmandu Valley schools and now available as a virtual platform with
+                  downloadable course materials. A natural starting point for university students who want
+                  to champion waste awareness on their own campus.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">Ongoing · Multiple schools across Nepal · Free registration</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Learn more</span>
+              <a href="https://education.cleanupnepal.org.np" target="_blank" rel="noopener noreferrer">Learn More</a>
+            </div>
+          </article>
+
+          <!-- Third Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="images/homeshelter.jpg"
+              alt="Community housing project supported by Lumanti in Lalitpur, Nepal"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Housing · Lalitpur</span>
+                <h3 class="feedback_programme-card-title">Lumanti Support Group for Shelter</h3>
+                <p class="feedback_programme-card-desc">
+                  Based in Lalitpur Metropolitan City (Ward No. 23), Lumanti has since 1994 helped
+                  low-income communities access safe, secure, and affordable housing. Their work spans
+                  slum upgrading, community finance, water and sanitation, and post-earthquake disaster
+                  resilience — covering 29 urban centres across 5 provinces. Winner of the Transformative
+                  Cities People's Choice Award 2021–2022.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">Permanent · Lalitpur Metropolitan City · Open partnerships</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Partner</span>
+              <a href="https://lumanti.org.np" target="_blank" rel="noopener noreferrer">Learn More</a>
+            </div>
+          </article>
+
+          <!-- Fourth Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="images/Safa-tempo.jpg"
+              alt="Electric safa tempo vehicles on the streets of Kathmandu, Nepal"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Transport · Kathmandu Valley</span>
+                <h3 class="feedback_programme-card-title">Safa Tempo & Nepal EV Initiative</h3>
+                <p class="feedback_programme-card-desc">
+                  Nepal pioneered electric public transport in South Asia with the Safa Tempo in 1993.
+                  Bagmati Province has mandated all new taxis to be electric from 2024, with pilot electric
+                  bus routes already running in Kathmandu and Lalitpur. Choosing a Safa Tempo or electric
+                  microbus over a private petrol vehicle is one of the most direct daily actions a
+                  Kathmandu Valley student can take for SDG 11's sustainable transport targets.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">Active daily · Kathmandu & Lalitpur routes · Use it now</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Explore</span>
+              <a href="https://nepalelectricvehicle.com" target="_blank" rel="noopener noreferrer">Learn More</a>
+            </div>
+          </article>
+
+          <!-- Fifth Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="images/adb.jpg"
+              alt="Electric bus project in the Kathmandu Valley"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Infrastructure · Valley-wide</span>
+                <h3 class="feedback_programme-card-title">ADB Sustainable Urban E-Mobility</h3>
+                <p class="feedback_programme-card-desc">
+                  The Asian Development Bank's E-Mobility Project is transforming public transport in the
+                  Kathmandu and Pokhara Valleys — deploying electric bus fleets, installing intelligent
+                  traffic management, and building digital ticketing for commuters. Kathmandu's 3.1 million
+                  residents have seen a 40% drop in public transport use and a 26% rise in private vehicles
+                  in recent years. This programme directly targets that urban crisis at scale.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">In progress · Kathmandu & Pokhara · ADB-funded</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Read more</span>
+              <a href="https://www.adb.org" target="_blank" rel="noopener noreferrer">Learn More</a>
+            </div>
+          </article>
+
+          <!-- Sixth Card/Programme -->
+          <article class="feedback_programme-card">
+            <img
+              class="feedback_programme-card-img"
+              src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&q=80"
+              alt="Youth-led green energy mobility initiative in Kathmandu"
+            >
+            <div class="feedback_programme-card-body">
+              <div class="feedback_programme-card-top">
+                <span class="chip">Youth-Led · Kathmandu</span>
+                <h3 class="feedback_programme-card-title">Green Energy Mobility</h3>
+                <p class="feedback_programme-card-desc">
+                  Founded by Sonika Manandhar — a Kathmandu software engineer turned urban activist —
+                  Green Energy Mobility is a micro-impact platform built to accelerate EV adoption in
+                  Nepal while empowering female Safa Tempo drivers. Recognised by the UN Environment
+                  Programme's Young Champions of the Earth Prize, this initiative shows that one motivated
+                  young person from Kathmandu can genuinely reshape a city's transport future.
+                </p>
+              </div>
+              <p class="feedback_programme-card-meta">Youth-led · Kathmandu · UNEP-recognised</p>
+            </div>
+            <div class="feedback_programme-card-action">
+              <span class="feedback_programme-card-action-label">Inspire</span>
+              <a href="https://www.unep.org/youngchampions/index.php/news/story/driving-electric-future-nepal" target="_blank" rel="noopener noreferrer">Learn More</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="feedback_scroll-hint" aria-hidden="true">
+          <div class="feedback_scroll-hint-line"></div>
+          <span class="label-sm" style="color: var(--on-secondary-container);">Scroll to explore all 6 programmes</span>
+          <div class="feedback_scroll-hint-line"></div>
+        </div>
+
+      </section>
+
+      <!-- Reviews and ratings -->
+      <section class="feedback_ratings-section" aria-labelledby="feedback_ratings-heading">
+        <span class="chip">Section 02</span>
+        <h2 id="feedback_ratings-heading" style="margin-top: var(--spacing-4);">What People Are Saying</h2>
+        <div class="feedback_ratings-overview" role="region" aria-label="Overall programme rating summary">
+          <div class="feedback_score-block">
+            <div class="feedback_big-number">8.6<span class="feedback_big-denom">/10</span></div>
+            <div class="feedback_score-label">Excellent</div>
+            <p class="feedback_score-total">Based on 142 participant reviews</p>
+          </div>
+          <div class="feedback_rating-bars">
+            <p class="feedback_rating-bars-title">Rating breakdown</p>
+            <div class="feedback_bar-row">
+              <span class="feedback_bar-label">10 / 10</span>
+              <div class="feedback_bar-track"><div class="feedback_bar-fill" style="width: 60%;"></div></div>
+              <span class="feedback_bar-count">86</span>
+            </div>
+            <div class="feedback_bar-row">
+              <span class="feedback_bar-label">8 – 9</span>
+              <div class="feedback_bar-track"><div class="feedback_bar-fill" style="width: 25%;"></div></div>
+              <span class="feedback_bar-count">36</span>
+            </div>
+            <div class="feedback_bar-row">
+              <span class="feedback_bar-label">6 – 7</span>
+              <div class="feedback_bar-track"><div class="feedback_bar-fill" style="width: 10%;"></div></div>
+              <span class="feedback_bar-count">14</span>
+            </div>
+            <div class="feedback_bar-row">
+              <span class="feedback_bar-label">Below 6</span>
+              <div class="feedback_bar-track"><div class="feedback_bar-fill" style="width: 4%;"></div></div>
+              <span class="feedback_bar-count">6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 review cards -->
+        <div class="feedback_reviews-grid">
+          <article class="feedback_review-card">
+            <div class="feedback_review-score" role="img" aria-label="Rating 9 out of 10">9/10</div>
+            <h3 class="feedback_review-heading">"Life-changing Saturday mornings"</h3>
+            <p class="feedback_review-text">
+              I joined the Bagmati cleanup expecting to pick up litter for an hour. Three months later
+              I bring five friends every week. Watching the river slowly clear is something no classroom
+              can teach. <a href="#" class="feedback_review-see-more">See more</a>
+            </p>
+            <div class="feedback_review-meta">
+              <span class="feedback_review-author">Aarav Sharma</span>
+              <span class="feedback_review-date">12 January 2025</span>
+            </div>
+          </article>
+
+          <article class="feedback_review-card">
+            <div class="feedback_review-score" role="img" aria-label="Rating 8 out of 10">8/10</div>
+            <h3 class="feedback_review-heading">"ZWAS changed our school culture"</h3>
+            <p class="feedback_review-text">
+              After Zero Waste at School, our canteen cut single-use plastic by 70% in two months.
+              It started with one committed teacher and spread everywhere.
+              Strongly recommended for any institution. <a href="#" class="feedback_review-see-more">See more</a>
+            </p>
+            <div class="feedback_review-meta">
+              <span class="feedback_review-author">Priya Thapa</span>
+              <span class="feedback_review-date">3 February 2025</span>
+            </div>
+          </article>
+
+          <article class="feedback_review-card">
+            <div class="feedback_review-score" role="img" aria-label="Rating 9 out of 10">9/10</div>
+            <h3 class="feedback_review-heading">"Lumanti rebuilt our community"</h3>
+            <p class="feedback_review-text">
+              After 2015, our neighbourhood in Lalitpur was left with cracked walls and uncertainty.
+              Lumanti's community finance team helped us organise, plan, and rebuild — not just houses,
+              but trust. <a href="#" class="feedback_review-see-more">See more</a>
+            </p>
+            <div class="feedback_review-meta">
+              <span class="feedback_review-author">Sita Karki</span>
+              <span class="feedback_review-date">28 February 2025</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Feedback using form -->
+      <section class="feedback_form-section" aria-labelledby="feedback_form-heading">
+        <span class="chip">Section 03</span>
+        <h2 id="feedback_form-heading" style="margin-top: var(--spacing-4);">Leave Your Feedback</h2>
+        <div class="feedback_form-layout">
+
+          <!-- Left section -->
+          <div class="feedback_form-left">
+            <div>
+              <h3>Why your voice matters</h3>
+              <p class="feedback_form-left-desc">
+                Every review helps other students and citizens find programmes worth their time — and
+                helps organisations improve. Share your experience, suggest a programme we missed, or
+                tell us how Towards Utopia  can do better.
+              </p>
+              <p class="feedback_form-left-desc">
+                Your feedback is not sent to any server. It stays in your browser session and is
+                entirely anonymous unless you choose to include contact details.
+              </p>
+            </div>
+            <div class="feedback_intro-stat">
+              <div class="feedback_intro-stat-number">142</div>
+              <p class="feedback_intro-stat-label">participants have already reviewed<br>programmes on this platform.</p>
+            </div>
+            <div class="feedback_intro-stat">
+              <div class="feedback_intro-stat-number">6</div>
+              <p class="feedback_intro-stat-label">active Nepal-based SDG 11<br>programmes listed and growing.</p>
+            </div>
+          </div>
+
+          <!-- Right section -->
+          <div class="feedback_form-right">
+            <form id="feedback_form" novalidate>
+              <!-- Personal Details -->
+              <fieldset class="feedback_fieldset">
+                <legend>Personal Details</legend>
+                <div class="feedback_form-row-2">
+                  <div class="feedback_form-group">
+                    <label for="feedback_name">Full Name *</label>
+                    <input type="text" id="feedback_name" name="feedback_name" placeholder="e.g. Aarav Sharma" required aria-describedby="err-name">
+                    <span class="feedback_error" id="err-name" role="alert">Please enter your full name.</span>
+                  </div>
+                  <div class="feedback_form-group">
+                    <label for="feedback_email">Email Address *</label>
+                    <input type="email" id="feedback_email" name="feedback_email" placeholder="you@example.com" required aria-describedby="err-email">
+                    <span class="feedback_error" id="err-email" role="alert">Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="feedback_form-row-2">
+                  <div class="feedback_form-group">
+                    <label for="feedback_tel">Telephone Number</label>
+                    <input type="tel" id="feedback_tel" name="feedback_tel" placeholder="+977 98XXXXXXX">
+                  </div>
+                  <div class="feedback_form-group">
+                    <label for="feedback_address">Address / Location</label>
+                    <textarea id="feedback_address" name="feedback_address" rows="3" placeholder="Ward, Municipality, District"></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Feedback Details -->
+              <fieldset class="feedback_fieldset">
+                <legend>Feedback Details</legend>
+                <div class="feedback_form-row-2">
+                  <div class="feedback_form-group">
+                    <label for="feedback_programme">Programme you visited *</label>
+                    <select id="feedback_programme" name="feedback_programme" required aria-describedby="err-programme">
+                      <option value="">— Select a programme —</option>
+                      <option value="bagmati">Bagmati Cleanup Campaign</option>
+                      <option value="zwas">Zero Waste at School (ZWAS)</option>
+                      <option value="lumanti">Lumanti Shelter Support</option>
+                      <option value="safa">Safa Tempo / NEVI</option>
+                      <option value="adb">ADB E-Mobility Project</option>
+                      <option value="gem">Green Energy Mobility</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <span class="feedback_error" id="err-programme" role="alert">Please select a programme.</span>
+                  </div>
+                  <div class="feedback_form-group">
+                    <label for="feedback_role">Your Role / Context</label>
+                    <input type="text" id="feedback_role" name="feedback_role" list="feedback_role-list" placeholder="Type or choose...">
+                    <datalist id="feedback_role-list">
+                      <option value="Student">
+                      <option value="Teacher / Lecturer">
+                      <option value="Volunteer">
+                      <option value="Community Member">
+                      <option value="NGO Worker">
+                      <option value="Journalist">
+                      <option value="Government Staff">
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="feedback_form-row-2">
+                  <div class="feedback_form-group">
+                    <label for="feedback_date">Date of Visit</label>
+                    <input type="date" id="feedback_date" name="feedback_date" >
+                  </div>
+                  <!-- Datetime-local — required by spec -->
+                  <div class="feedback_form-group">
+                    <label for="feedback_datetime">Preferred Contact Time</label>
+                    <input type="datetime-local" id="feedback_datetime" name="feedback_datetime" >
+                  </div>
+                </div>
+
+                <!-- Message textarea with live character counter — required by spec -->
+                <div class="feedback_form-group">
+                  <label for="feedback_message">
+                    Your Comment / Message *
+                    <span class="feedback_label-hints">(max 300 characters)</span>
+                  </label>
+                  <textarea id="feedback_message" name="feedback_message" rows="5" maxlength="300" placeholder="Share your experience, suggestions, or feedback about the programme..." required aria-describedby="feedback_char-display err-message"></textarea>
+                  <div class="feedback_char-bar">
+                    <span class="feedback_char-label">Characters remaining</span>
+                    <span class="feedback_char-count" id="feedback_char-display" aria-live="polite">300</span>
+                  </div>
+                  <span class="feedback_error" id="err-message" role="alert">Please write a comment before submitting.</span>
+                </div>
+
+                <!-- Multi-selecting list -->
+                <div class="feedback_form-group">
+                  <label for="feedback_interests">
+                    Areas you care about
+                    <span class="feedback_label-hints">(hold Ctrl / Cmd to select multiple)</span>
+                  </label>
+                  <select id="feedback_interests" name="feedback_interests" multiple size="4" aria-label="Select one or more areas of interest, hold Ctrl or Command for multiple">
+                    <option value="waste">Waste Management</option>
+                    <option value="transport">Sustainable Transport</option>
+                    <option value="housing">Affordable Housing</option>
+                    <option value="heritage">Heritage Preservation</option>
+                    <option value="airquality">Air Quality</option>
+                    <option value="water">Water & Sanitation</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <!-- Submit section-->
+              <div class="feedback_submit-area">
+                <button type="submit" id="feedback_submit-btn" class="feedback_btn-submit">
+                  Submit Feedback
+                  <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 18px;">→</span>
+                </button>
+              </div>
+
+              <!-- Form confirmation using JS -->
+              <div class="feedback_confirmation" id="feedback_confirmation" role="alert" aria-live="polite" aria-atomic="true">
+                <p class="feedback_confirmation-title">Thank you for your feedback!</p>
+                <p class="feedback_confirmation-sub">
+                  Your submission has been recorded. We appreciate you taking the time
+                  to help improve SDG 11 programmes in Nepal.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER (Student 3 details) ========== -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>Student Details: Arnav Shrestha (Student 3) - Web Design &amp; Development</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <!-- Update to actual hosted server URLs before submission -->
+            <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+            <li><a href="validation_ST3.html">Validation</a></li>
+            <li><a href="pageEditor_ST3.html#accessibility1">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+      // Simple character counter function which shows how many characters are left to type. 
+      // Color changes visually to warn the user when 40 characters are left to type.
+
+      const current_message = document.getElementById('feedback_message');
+      const charDisplay = document.getElementById('feedback_char-display');
+      const MAX_CHARS = 300;
+
+      current_message.addEventListener('input', function () {
+        const remaining = MAX_CHARS - current_message.value.length;
+        charDisplay.textContent = remaining;
+        if (remaining <= 40) {
+          charDisplay.classList.add('feedback_char-warning');
+        } else {
+          charDisplay.classList.remove('feedback_char-warning');
+        }
+      });
+
+
+      // Form validator function which checks required field while submitting, shows error if not submitted properly
+      // uses HTML required and type attributes too
+      const form = document.getElementById('feedback_form');
+      function showError(fieldId, errorId) {
+        const field = document.getElementById(fieldId);
+        const err = document.getElementById(errorId);
+        if (field) field.classList.add('feedback_input-error');
+        if (err) err.classList.add('feedback_error-visible');
+      }
+
+      function clearError(fieldId, errorId) {
+        const field = document.getElementById(fieldId);
+        const err = document.getElementById(errorId);
+        if (field) field.classList.remove('feedback_input-error');
+        if (err) err.classList.remove('feedback_error-visible');
+      }
+
+      // Clearing error messages as user inputs it live 
+      document.getElementById('feedback_name').addEventListener('input', function () {
+        if (this.value.trim() !== '') clearError('feedback_name', 'err-name');
+      });
+
+      document.getElementById('feedback_email').addEventListener('input', function () {
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (pattern.test(this.value.trim())) clearError('feedback_email', 'err-email');
+      });
+
+      document.getElementById('feedback_programme').addEventListener('change', function () {
+        if (this.value !== '') clearError('feedback_programme', 'err-programme');
+      });
+
+      current_message.addEventListener('input', function () {
+        if (this.value.trim() !== '') clearError('feedback_message', 'err-message');
+      });
+
+      function validateForm() {
+        let valid = true;
+        const nameValue = document.getElementById('feedback_name').value.trim();
+        if (nameValue === '') { showError('feedback_name', 'err-name'); valid = false; }
+        else { clearError('feedback_name', 'err-name'); }
+
+        const emailValue = document.getElementById('feedback_email').value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailValue)) { showError('feedback_email', 'err-email'); valid = false; }
+        else { clearError('feedback_email', 'err-email'); }
+
+        const programmeValue = document.getElementById('feedback_programme').value;
+        if (programmeValue === '') { showError('feedback_programme', 'err-programme'); valid = false; }
+        else { clearError('feedback_programme', 'err-programme'); }
+
+        const messageValue = current_message.value.trim();
+        if (messageValue === '') { showError('feedback_message', 'err-message'); valid = false; }
+        else { clearError('feedback_message', 'err-message'); }
+
+        return valid;
+      }
+
+
+      //Function for confirmation after submission
+      //Removes/hides submit button and shows confirmation message
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const isValid = validateForm();
+
+        if (isValid) {
+          document.getElementById('feedback_submit-btn').style.display = 'none';
+          const confirmation = document.getElementById('feedback_confirmation');
+          confirmation.classList.add('feedback_confirmation-visible');
+          confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          const firstError = form.querySelector('.feedback_error.feedback_error-visible');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validator Page Student - provide your student name</title>
+
+     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css"> <!-- External CSS link -->
+ <style>
+    
+   .stud {
+    text-align: center;
+    line-height: 0;
+    background-color: var(--on-primary);
+    color: var(--on-primary);
+    margin-top: 8px;
+    padding-top:4rem;
+}
+aside h3 {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      aside ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+        flex-direction: column;/**Putting them vertically**/
+        gap: var(--spacing-2);
+      }
+
+      aside ul a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      aside ul a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+      
+</style>
+</head>
+<body>
+    
+    <!-- Update the header and the footer to be consistent with the rest of the pages you implemented -->
+
+     <header id="top" class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+                  <a href="home.html">Home</a>
+                  <a href="ais.html">Action Impact Simulator</a>
+                  <a href="gallery.html">Gallery</a>
+                  <a href="profile.html">User Profile</a>
+                  <a href="feedback.html">Feedback</a>
+                  <a href="team.html">Team Page</a>
+                  <a href="sitemap.html">Sitemap</a>
+               </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="stud">
+        <h2>
+            Amogh Bajracharya, sdg11, Student 4 - User Profile, Sitemap
+            &amp; Content Page
+         </h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update the content of the following sections with the information that corresponds to the pages you implemented  -->
+
+            <section>
+                <h2 id="profile">User Profile validation report</h2>
+                    <p>Upon reflection of creating the User Profile page, The biggest learning curve was understanding
+                     DOM manipulation. I knew how to build a static layout, but making profile sections appear only after
+                     a user completes a step, and having a progress bar update in real time, required me to think
+                     differently about how a webpage behaves as a living thing rather than a fixed document.
+                     Functions like renderProfile() and updateProgress() taught me how to separate concerns,
+                     keeping data in one place and letting the display react to it.</p> 
+                    <img src="images/profile_val.png" alt="User Profile Validation">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST4.html#profile">User Profile</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section>
+
+            <section>
+                <h2 id="sitemap">Sitemap validation report</h2>
+                <p>Upon reflection of creating the sitemap, adding semantic groups with <code>&lt;g id="..."&gt;</code>
+                 and writing comments above every element made a huge difference because it meant the file was easier to
+                 maintain and edit. </p>
+                    <img src="images/sitemap_val.png" alt="Sitemap Validation">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST4.html#sitemap">Sitemap</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section></a></p>
+
+            <section>
+                <h2 id="content">Content Page validation report</h2>
+                <p>Upon reflection of creating the content page, Using background-image in CSS to create a
+                 full-screen header with the city photograph felt immediately impactful.
+                 I also learned that full-bleed background images introduce challenges
+                 I had not considered, such as making sure text remains readable over the image.</p>
+                    <img src="images/content_ST4_val.png" alt="Content Page Validation">
+                                    
+                <h3>Back to Page Editor page</h3>
+                    <p><a href="pageEditor_ST4.html#content">Content</a></p>
+                <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+            </section></a></p>
+
+
+            <p class="top"><a href="#top">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <li>Student 4</li>
+                    <ul>
+                        <li><a href="#profile">User Profile </a></li>
+                        <li><a href="#sitemap">Sitemap</a></li>
+                        <li><a href="#content">Content</a></li>
+                    </ul>
+            </ul>
+        </aside>
+    </div>
+
+   <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Amogh Bajracharya (Student 4) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+            <li><a href="validation_ST2.html">Validation</a></li>
+            <li><a href="pageEditor_ST2.html">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

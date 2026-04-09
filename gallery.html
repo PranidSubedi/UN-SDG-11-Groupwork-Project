@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Towards Utopia | The Gallery of Action</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* Page-specific styling for the interactive gallery. Does not conflict with style.css */
+      .gallery-wrapper {
+        padding: 4rem 2rem 8rem 2rem;
+        max-width: 1440px;
+        margin-inline: auto;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 3rem 2rem; /* Asymmetrical gap: larger vertical */
+      }
+
+      .gallery-item {
+        position: relative;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        outline: none; /* remove default focus outline for custom */
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 4px;
+      }
+
+      .gallery-img-container {
+        aspect-ratio: 4/5; /* Portrait orientation for digital curator look */
+        overflow: hidden;
+        position: relative;
+        background: var(--surface-container-highest);
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        filter: grayscale(80%) contrast(1.1); /* Curated editorial look */
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(25, 29, 21, 0.4); /* --on-surface with opacity */
+        opacity: 1;
+        transition: opacity 0.4s ease;
+      }
+
+      .gallery-label {
+        padding-top: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .gallery-label-category {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .gallery-label h3 {
+        margin: 0;
+        font-family: var(--font-headline);
+        font-size: 1.5rem;
+        color: var(--on-surface);
+        line-height: 1.2;
+        transition: color 0.3s ease;
+      }
+
+      /* Hover states driven by JS event listener .js-hovered */
+      .gallery-item.js-hovered .gallery-img {
+        transform: scale(1.05);
+        filter: grayscale(0%) contrast(1.05);
+      }
+      .gallery-item.js-hovered .gallery-overlay {
+        opacity: 0;
+      }
+      .gallery-item.js-hovered .gallery-label h3 {
+        color: var(--primary);
+      }
+
+      /* Subtle lift effect on hover */
+      .gallery-item.js-hovered {
+        transform: translateY(-8px);
+      }
+
+      /* ========================================================
+         Extended View (Modal) 
+         ======================================================== */
+      .gallery-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(25, 29, 21, 0.85); /* Use on-surface for scrim */
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .gallery-modal-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .gallery-modal-content {
+        background: var(--surface);
+        border: 1px solid var(--outline-variant);
+        max-width: 1100px;
+        width: 100%;
+        max-height: 90vh;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        position: relative;
+        overflow-y: auto; /* handle small screens */
+        color: var(--on-surface);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      @media (max-width: 900px) {
+        .gallery-modal-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .modal-image-wrapper {
+        position: relative;
+        background: var(--surface-container-highest);
+      }
+
+      .modal-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        min-height: 400px;
+      }
+
+      .modal-info-wrapper {
+        padding: 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface); /* Fallback */
+      }
+
+      .modal-close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 3rem;
+        height: 3rem;
+        background: var(--surface-container-highest);
+        color: var(--on-surface);
+        border: none;
+        font-family: var(--font-body);
+        font-weight: 500;
+        font-size: 1.25rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        line-height: 1;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .modal-close-btn:hover {
+        background: var(--on-surface);
+        color: var(--surface);
+      }
+
+      /* Modal Typography overrides */
+      #modalTitle {
+        font-family: var(--font-headline);
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+        color: var(--on-surface);
+      }
+
+      #modalCategory {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: 2rem;
+        display: block;
+      }
+
+      #modalDesc {
+        font-family: var(--font-body);
+        line-height: 1.6;
+        margin-bottom: 3rem;
+        font-size: 1.125rem;
+        color: var(--on-secondary-container);
+      }
+
+      /* Customization Section */
+      .modal-customization {
+        margin-top: auto;
+        padding-top: 2rem;
+        border-top: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .modal-customization-title {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-surface);
+        margin: 0;
+      }
+
+      .custom-select-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .custom-label {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+      }
+
+      .custom-select {
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--outline-variant);
+        background: var(--surface-container-lowest);
+        font-family: var(--font-body);
+        color: var(--on-surface);
+        font-size: 0.95rem;
+        cursor: pointer;
+        width: 100%;
+        appearance: none;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23191d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+      }
+
+      .custom-select:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+      }
+
+      /* --------------------------------------------------------
+         Modal Custom Active States (Toggled via JS)
+         We scope these uniquely to `.gallery-modal-content`
+         -------------------------------------------------------- */
+
+      /* Theme: Dark */
+      .gallery-modal-content.theme-dark {
+        background-color: var(--on-surface) !important;
+        color: var(--surface) !important;
+        border-color: var(--on-surface) !important;
+      }
+      .gallery-modal-content.theme-dark .modal-info-wrapper {
+        background: var(--on-surface) !important;
+      }
+      .gallery-modal-content.theme-dark #modalTitle {
+        color: var(--surface) !important;
+      }
+      .gallery-modal-content.theme-dark #modalCategory {
+        color: var(--surface-variant) !important;
+      }
+      .gallery-modal-content.theme-dark #modalDesc {
+        color: var(--surface-container-high) !important;
+      }
+      .gallery-modal-content.theme-dark .modal-customization {
+        border-color: rgba(255, 255, 255, 0.2) !important;
+      }
+      .gallery-modal-content.theme-dark .modal-customization-title {
+        color: var(--surface) !important;
+      }
+      .gallery-modal-content.theme-dark .custom-label {
+        color: var(--surface-container-high) !important;
+      }
+      .gallery-modal-content.theme-dark .custom-select {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: var(--surface) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        /* White chevron icon */
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+      }
+      .gallery-modal-content.theme-dark .custom-select option {
+        background-color: var(--on-surface);
+        color: var(--surface);
+      }
+      .gallery-modal-content.theme-dark .modal-close-btn {
+        background: var(--surface);
+        color: var(--on-surface);
+      }
+      .gallery-modal-content.theme-dark .modal-close-btn:hover {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+
+      /* Theme: High Contrast */
+      .gallery-modal-content.theme-hc {
+        background-color: #000000 !important;
+        color: #00ff00 !important;
+        border-color: #00ff00 !important;
+      }
+      .gallery-modal-content.theme-hc .modal-info-wrapper {
+        background: #000000 !important;
+      }
+      .gallery-modal-content.theme-hc #modalTitle,
+      .gallery-modal-content.theme-hc #modalCategory,
+      .gallery-modal-content.theme-hc #modalDesc,
+      .gallery-modal-content.theme-hc .modal-customization-title,
+      .gallery-modal-content.theme-hc .custom-label {
+        color: #00ff00 !important;
+      }
+      .gallery-modal-content.theme-hc .custom-select {
+        background-color: #000000 !important;
+        color: #00ff00 !important;
+        border-color: #00ff00 !important;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2300ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+      }
+      .gallery-modal-content.theme-hc .modal-customization {
+        border-color: #00ff00 !important;
+      }
+      .gallery-modal-content.theme-hc .modal-close-btn {
+        background: #00ff00;
+        color: #000000;
+      }
+      .gallery-modal-content.theme-hc .modal-close-btn:hover {
+        background: #ffffff;
+      }
+
+      /* Fonts */
+      .gallery-modal-content.font-serif,
+      .gallery-modal-content.font-serif #modalTitle,
+      .gallery-modal-content.font-serif #modalCategory,
+      .gallery-modal-content.font-serif #modalDesc,
+      .gallery-modal-content.font-serif .custom-select,
+      .gallery-modal-content.font-serif .custom-label,
+      .gallery-modal-content.font-serif .modal-customization-title {
+        font-family: "Times New Roman", Times, serif !important;
+      }
+
+      .gallery-modal-content.font-mono,
+      .gallery-modal-content.font-mono #modalTitle,
+      .gallery-modal-content.font-mono #modalCategory,
+      .gallery-modal-content.font-mono #modalDesc,
+      .gallery-modal-content.font-mono .custom-select,
+      .gallery-modal-content.font-mono .custom-label,
+      .gallery-modal-content.font-mono .modal-customization-title {
+        font-family: "Courier New", Courier, monospace !important;
+      }
+    </style>
+  </head>
+  <body class="bg-background">
+    <!-- Header and Navigation -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a
+              href="ais.html">Action
+              Impact Simulator</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a
+              href="profile.html">User
+              Profile</a>
+            <a
+              href="feedback.html">Feedback</a>
+            <a
+              href="team.html">Team
+              Page</a>
+            <a
+              href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main style="padding-top: 10rem">
+      <section
+        style="
+          padding: 0 2rem;
+          margin-bottom: 2rem;
+          max-width: 1440px;
+          margin-inline: auto;
+        ">
+        <div style="border-left: 2px solid var(--primary); padding-left: 2rem">
+          <div
+            style="
+              display: inline-block;
+              background: var(--surface-container-high);
+              color: var(--on-surface);
+              padding: 0.25rem 1rem;
+              margin-bottom: 1.5rem;
+              font-family: var(--font-body);
+              font-size: 0.75rem;
+              font-weight: 600;
+              text-transform: uppercase;
+            ">
+            SDG 11 Interactive Showcase
+          </div>
+          <h1 class="display-md" style="margin-bottom: 1.5rem">
+            Gallery of <span style="color: var(--primary)">Impact.</span>
+          </h1>
+          <p
+            class="body-lg"
+            style="max-width: 48rem; color: var(--on-secondary-container)">
+            Explore tangible examples of sustainable cities worldwide. Hover
+            over an image to reveal its vibrant colors, and click to view full
+            project details in our customizable extended viewer.
+          </p>
+        </div>
+      </section>
+
+      <section class="gallery-wrapper">
+        <h2 class="display-md" style="margin-bottom: 2rem">
+          Featured Projects
+        </h2>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Gallery Item 1 -->
+          <article
+            class="gallery-item"
+            tabindex="0"
+            data-index="0"
+            aria-label="Emission-Free Transit">
+            <div class="gallery-img-container">
+              <img
+                class="gallery-img"
+                src="images/electric-tram-city.jpg"
+                alt="Electric light rail tram in city">
+              <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-label">
+              <div class="gallery-label-category">Mobility</div>
+              <h3>Emission-Free Transit</h3>
+            </div>
+          </article>
+
+          <!-- Gallery Item 2 -->
+          <article
+            class="gallery-item"
+            tabindex="0"
+            data-index="1"
+            aria-label="Active Micro-Mobility">
+            <div class="gallery-img-container">
+              <img
+                class="gallery-img"
+                src="images/public-bike-share.jpg"
+                alt="Public bike share stations and modular transit">
+              <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-label">
+              <div class="gallery-label-category">Infrastructure</div>
+              <h3>Active Micro-Mobility</h3>
+            </div>
+          </article>
+
+          <!-- Gallery Item 3 -->
+          <article
+            class="gallery-item"
+            tabindex="0"
+            data-index="2"
+            aria-label="Vertical Forest Design">
+            <div class="gallery-img-container">
+              <img
+                class="gallery-img"
+                src="images/vertical-forest-building.jpg"
+                alt="High architectural building merged with trees">
+              <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-label">
+              <div class="gallery-label-category">Architecture</div>
+              <h3>Vertical Forest Design</h3>
+            </div>
+          </article>
+
+          <!-- Gallery Item 4 -->
+          <article
+            class="gallery-item"
+            tabindex="0"
+            data-index="3"
+            aria-label="Circular Resource Webs">
+            <div class="gallery-img-container">
+              <img
+                class="gallery-img"
+                src="images/public-recycling-bins.jpg"
+                alt="Recycling bins correctly sorted in public park">
+              <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-label">
+              <div class="gallery-label-category">Systems</div>
+              <h3>Circular Resource Webs</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- The Extended View Modal -->
+    <div
+      class="gallery-modal-overlay"
+      id="galleryModalOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle">
+      <div class="gallery-modal-content" id="galleryModalContent">
+        <button
+          class="modal-close-btn"
+          id="modalCloseBtn"
+          aria-label="Close modal">
+          ✕
+        </button>
+
+        <div class="modal-image-wrapper">
+          <img
+            class="modal-img"
+            id="modalImg"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            alt="Selected project image">
+        </div>
+
+        <div class="modal-info-wrapper">
+          <span id="modalCategory"></span>
+          <h2 id="modalTitle">Project details</h2>
+          <p id="modalDesc"></p>
+
+          <div class="modal-customization">
+            <p class="modal-customization-title">Reader Customization</p>
+
+            <div class="custom-select-wrapper">
+              <label for="themeSelect" class="custom-label">Color Theme</label>
+              <select id="themeSelect" class="custom-select">
+                <option value="light">Standard Light (Default)</option>
+                <option value="dark">Immersive Dark</option>
+                <option value="hc">High Contrast (Terminal)</option>
+              </select>
+            </div>
+
+            <div class="custom-select-wrapper">
+              <label for="fontSelect" class="custom-label">Typography</label>
+              <select id="fontSelect" class="custom-select">
+                <option value="sans">Modern Sans-Serif (Default)</option>
+                <option value="serif">Editorial Serif</option>
+                <option value="mono">Technical Monospace</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3
+      style="
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      ">Footer Support Section</h3>
+
+    <!-- Master Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>
+            Student Details: Anmol Basnet (Student 1) - Web Design &amp;
+            Development
+          </p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+            <li><a href="validation_ST1.html">Validation</a></li>
+            <li>
+              <a href="pageEditor_ST1.html#accessibility">Accessibility /
+                Compliance</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Logic via JS -->
+    <script>
+      // Gallery Data Array
+      const galleryData = [
+        {
+          title: "Emission-Free Transit",
+          category: "Mobility",
+          image: "images/electric-tram-city.jpg",
+          alt: "Electric light rail tram in city",
+          desc: "Light rail systems and zero-emission trams significantly decrease carbon emissions by pulling citizens out of cars and into vastly more efficient public transport modules. Fast, affordable, and accessible, they form the backbone of Sustainable City infrastructure.",
+        },
+        {
+          title: "Active Micro-Mobility",
+          category: "Infrastructure",
+          image: "images/public-bike-share.jpg",
+          alt: "Public bike share stations and modular transit",
+          desc: "Embracing the 15-minute city movement involves transitioning street space away from cars and towards bicycles, e-scooters, and pedestrians. Bike shares reduce congestion entirely block by block while promoting individual health.",
+        },
+        {
+          title: "Vertical Forest Design",
+          category: "Architecture",
+          image: "images/vertical-forest-building.jpg",
+          alt: "High architectural building merged with trees",
+          desc: "Urban heat clusters are cooled drastically when architecture incorporates biodiversity. Vertical forests manage stormwater runoff naturally, capture airborne carbon automatically, and reduce surrounding ground temperatures.",
+        },
+        {
+          title: "Circular Resource Webs",
+          category: "Systems",
+          image: "images/public-recycling-bins.jpg",
+          alt: "Recycling bins correctly sorted in public park",
+          desc: "Eliminating single-use plastics from public spaces and implementing aggressive local recycling matrices keeps non-biodegradables out of essential waterways. Turning linear trash pipelines into circular value webs is central to sustainable consumption.",
+        },
+      ];
+
+      // DOM Elements
+      const galleryItems = document.querySelectorAll(".gallery-item");
+      const overlay = document.getElementById("galleryModalOverlay");
+      const modalContent = document.getElementById("galleryModalContent");
+      const closeBtn = document.getElementById("modalCloseBtn");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalCategory = document.getElementById("modalCategory");
+
+      const themeSelect = document.getElementById("themeSelect");
+      const fontSelect = document.getElementById("fontSelect");
+
+      // 1. Implement Hover Logic purely using JS event listeners (No :hover in CSS)
+      galleryItems.forEach((item, index) => {
+        // Mouse enter/leave events for hover
+        item.addEventListener("mouseenter", () => {
+          item.classList.add("js-hovered");
+        });
+        item.addEventListener("mouseleave", () => {
+          item.classList.remove("js-hovered");
+        });
+
+        // 2. Click-to-Expand Logic
+        item.addEventListener("click", () => {
+          openGalleryModal(index);
+        });
+
+        // Keyboard accessibility
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openGalleryModal(index);
+          }
+        });
+      });
+
+      function openGalleryModal(index) {
+        const data = galleryData[index];
+        modalImg.src = data.image;
+        modalImg.alt = data.alt;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        modalCategory.textContent = data.category;
+
+        // Show modal
+        overlay.classList.add("active");
+        closeBtn.focus();
+
+        // Disable body scroll
+        document.body.style.overflow = "hidden";
+      }
+
+      // 3. Close/Collapse Logic
+      function closeModal() {
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      closeBtn.addEventListener("click", closeModal);
+      overlay.addEventListener("click", (e) => {
+        // Close if click is outside modal content
+        if (e.target === overlay) {
+          closeModal();
+        }
+      });
+      // Escape key closes modal
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay.classList.contains("active")) {
+          closeModal();
+        }
+      });
+
+      // 4. User Customization features in extended view
+      themeSelect.addEventListener("change", (e) => {
+        const theme = e.target.value;
+        // Clean out specific theme classes
+        modalContent.classList.remove("theme-dark", "theme-hc");
+
+        if (theme === "dark") {
+          modalContent.classList.add("theme-dark");
+        } else if (theme === "hc") {
+          modalContent.classList.add("theme-hc");
+        }
+        // 'light' is default so no class needed
+      });
+
+      fontSelect.addEventListener("change", (e) => {
+        const font = e.target.value;
+        // Clean out existing font classes
+        modalContent.classList.remove("font-serif", "font-mono");
+
+        if (font === "serif") {
+          modalContent.classList.add("font-serif");
+        } else if (font === "mono") {
+          modalContent.classList.add("font-mono");
+        }
+        // 'sans' is default
+      });
+    </script>
+  </body>
+</html>

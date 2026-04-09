@@ -1,0 +1,375 @@
+/* =========================================
+   CITYRISE DESIGN SYSTEM: "The Digital Curator"
+   Organic Brutalism - 0px Roundedness
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  /* Color Tokens */
+  --primary: #496800;
+  --primary-container: #84a93e;
+
+  --surface: #f8fbed;
+  --on-surface: #191d15;
+
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f5e7;
+  --surface-container: #ecefe2;
+  --surface-container-high: #e6eadc;
+  --surface-container-highest: #e1e4d7;
+
+  --surface-variant: #e1e4d7;
+  --outline-variant: #c4c9b4;
+  --secondary-container: #e0e4d7;
+  --on-secondary-container: #61665c;
+  --on-primary: #ffffff;
+
+  /* Typography */
+  --font-headline: "Epilogue", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-4: 1rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* 0px absolute rule */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Hierarchy */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.headline,
+.display {
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+}
+
+h1,
+.display-lg {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-8);
+}
+h2,
+.display-md {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-8);
+}
+h3,
+.headline-lg {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--spacing-4);
+}
+
+p,
+.body-md {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  margin-bottom: var(--spacing-4);
+}
+.subtitle,
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--on-surface);
+}
+.label-md {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Components */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4) var(--spacing-8);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-container);
+  color: var(--on-surface);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-variant);
+}
+
+.btn-tertiary {
+  background-color: transparent;
+  color: var(--primary);
+  padding: var(--spacing-2) 0;
+  text-decoration: underline;
+  text-underline-offset: 0.35rem; /* spacing.1 */
+}
+
+/* Inputs */
+.input-field {
+  width: 100%;
+  background-color: var(--surface-container-highest);
+  border: none;
+  border-bottom: 1px solid rgba(196, 201, 180, 0.15); /* Ghost border */
+  padding: var(--spacing-4);
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.input-field:focus {
+  border-bottom: 2px solid var(--primary);
+}
+
+/* ========================================
+   Navigation Bar (Glassmorphism)
+   ======================================== */
+.header-main {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.nav-bar {
+  background-color: rgba(248, 251, 237, 0.85); /* surface with 85% opacity */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-bottom: 0px solid transparent; /* No line rule */
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.nav-brand {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.nav-links a {
+  font-family: var(--font-headline);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+  padding-bottom: var(--spacing-1);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown .dropbtn {
+  border-bottom: 2px solid transparent;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--surface-container-highest);
+  min-width: 200px;
+  box-shadow: 0 10px 40px rgba(45, 49, 40, 0.04);
+  z-index: 100;
+  padding: var(--spacing-4) 0;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  color: var(--on-surface);
+  padding: var(--spacing-2) var(--spacing-4);
+  display: block;
+  text-transform: none;
+  font-family: var(--font-body);
+  border-bottom: none !important;
+  opacity: 1;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--surface-container-low);
+  color: var(--primary);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+footer {
+  background-color: var(--surface-container-highest);
+  color: var(--on-surface);
+  padding: var(--spacing-16) var(--spacing-12);
+  margin-top: var(--spacing-24);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+}
+
+.footer-left {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.footer-logo {
+  font-family: var(--font-headline);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-4);
+  color: var(--primary);
+  text-transform: capitalize;
+}
+
+.footer-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  margin-bottom: var(--spacing-8);
+  color: var(--on-surface);
+  opacity: 0.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-24);
+  flex: 2;
+  flex-wrap: wrap; /* responsive */
+}
+
+.footer-links > div {
+  text-align: left;
+  min-width: 150px;
+}
+
+.footer-links h4 {
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-4);
+  color: var(--on-surface);
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: var(--spacing-2);
+}
+
+.footer-links a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  text-decoration: none;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  color: var(--primary);
+}

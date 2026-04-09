@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title>Towards Utopia | Resilient Cities</title>
+    <link rel="stylesheet" href="style.css" >
+    <style>
+
+      /* Top Button */
+      /* Uses CSS, no JS */
+      .ct-top-button {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 100;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        padding: var(--spacing-4) var(--spacing-4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-1);
+        transition: background-color 0.2s ease;
+        line-height: 1.2;
+      }
+
+      .ct-top-button:hover {
+        background-color: var(--primary-container);
+        color: var(--on-surface);
+      }
+
+      .ct-top-button-arrow {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      /* ---- Hero section ---- */
+      .ct-hero {
+        margin-bottom: var(--spacing-16);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .ct-hero-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--primary);
+        flex-shrink: 0;
+      }
+
+      .ct-hero-intro {
+        max-width: 760px;
+        margin-top: var(--spacing-8);
+        color: var(--on-secondary-container);
+        border-left: 3px solid var(--primary);
+        padding-left: var(--spacing-8);
+      }
+
+      .ct-hero-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-8);
+        flex-wrap: wrap;
+      }
+
+      .ct-hero-meta-item {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.8;
+      }
+
+      .ct-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: var(--spacing-16);
+        align-items: start;
+      }
+
+      /* ---- Side navbar ---- */
+      /* Internal navigation menu */
+      .ct-sidenav {
+        position: sticky;
+        top: 6rem;
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-sidenav-title {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .ct-sidenav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+      }
+
+      .ct-sidenav-list li a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        transition: color 0.2s ease, background-color 0.2s ease;
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      .ct-sidenav-list li a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+
+      .ct-sidenav-num {
+        font-family: var(--font-headline);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--primary);
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      /* Main content area */
+      .ct-content {
+        min-width: 0;
+      }
+
+      /* Content sections */
+      .ct-section {
+        margin-bottom: var(--spacing-24);
+        padding-bottom: var(--spacing-16);
+        border-bottom: 1px solid var(--outline-variant);
+        scroll-margin-top: 7rem;
+      }
+
+      .ct-section:last-child {
+        border-bottom: none;
+      }
+
+      .ct-section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-section-num {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 0.75rem;
+        color: var(--primary);
+        letter-spacing: 0.05em;
+      }
+
+      .ct-section-line {
+        flex: 1;
+        max-width: 40px;
+        height: 1px;
+        background-color: var(--outline-variant);
+      }
+
+      /* Section body text */
+      .ct-body {
+        color: var(--on-secondary-container);
+        line-height: 1.8;
+        margin-bottom: var(--spacing-8);
+        font-size: 1.05rem;
+      }
+
+      /* Subsection h3 */
+      .ct-subsection {
+        margin-top: var(--spacing-12);
+        margin-bottom: var(--spacing-4);
+        scroll-margin-top: 7rem;
+      }
+
+      /* Images */
+      /* at least 4 images, with alt text, margins, borders, responsive design */
+      .ct-img-full {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-img-half {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+        margin-top: var(--spacing-8);
+        margin-bottom: var(--spacing-4);
+        border: 1px solid var(--outline-variant);
+      }
+
+      .ct-img-caption {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--on-secondary-container);
+        opacity: 0.7;
+        margin-top: var(--spacing-2);
+        margin-bottom: var(--spacing-8);
+        font-style: italic;
+      }
+
+      .ct-img-text-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-8);
+        align-items: start;
+        margin-top: var(--spacing-8);
+      }
+
+      /* Quotes */
+      .ct-pull-quote {
+        background-color: var(--surface-container-low);
+        border-left: 4px solid var(--primary);
+        padding: var(--spacing-8) var(--spacing-12);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-pull-quote-text {
+        font-family: var(--font-headline);
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--on-surface);
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-pull-quote-source {
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        color: var(--on-secondary-container);
+        margin-bottom: 0;
+      }
+
+      /* Key facts as grid */
+      .ct-facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-4);
+        margin: var(--spacing-12) 0;
+      }
+
+      .ct-fact-card {
+        background-color: var(--surface-container-highest);
+        padding: var(--spacing-8);
+        border-top: 3px solid var(--primary-container);
+      }
+
+      .ct-fact-number {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 2.5rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-2);
+      }
+
+      .ct-fact-label {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-secondary-container);
+        line-height: 1.4;
+        margin-bottom: 0;
+      }
+
+      /* Case study section */
+      .ct-case-study {
+        background-color: var(--surface-container-low);
+        padding: var(--spacing-12);
+        margin: var(--spacing-12) 0;
+        border-top: 3px solid var(--primary);
+      }
+
+      .ct-case-study-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: var(--spacing-4);
+      }
+
+      .ct-case-study-title {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin-bottom: var(--spacing-4);
+        color: var(--on-surface);
+      }
+
+      .ct-case-study-body {
+        color: var(--on-secondary-container);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 0;
+      }
+
+      /* Actions list */
+      .ct-action-list {
+        list-style: none;
+        padding: 0;
+        margin: var(--spacing-8) 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .ct-action-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-8);
+        padding: var(--spacing-4) var(--spacing-8);
+        background-color: var(--surface-container-low);
+        border-left: 3px solid var(--primary-container);
+      }
+
+      .ct-action-icon {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--primary);
+        flex-shrink: 0;
+        min-width: 1.5rem;
+        margin-top: 0.1rem;
+      }
+
+      .ct-action-text {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--on-surface);
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      /* Media queries for responsiveness */
+      @media (max-width: 1024px) {
+        .ct-layout {
+          grid-template-columns: 1fr;
+        }
+        .ct-sidenav {
+          position: static;
+        }
+        .ct-facts-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .ct-img-text-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-facts-grid {
+          grid-template-columns: 1fr;
+        }
+        .ct-top-button {
+          bottom: 1rem;
+          right: 1rem;
+        }
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="bg-background">
+
+    <!-- ========== HEADER & NAVIGATION (DO NOT EDIT STRUCTURE) ========== -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html">Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Top Page Button -->
+    <!-- Uses id="top" on body -->
+    <a href="#top" class="ct-top-button" aria-label="Go back to the top of the page">
+      <span class="ct-top-button-arrow" aria-hidden="true">↑</span>
+      <span>Top</span>
+    </a>
+
+    <!-- Main Content -->
+    <main
+      id="top"
+      style="
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+      "
+    >
+
+      <!-- PAGE HERO -->
+      <section class="ct-hero" aria-labelledby="ct-page-title">
+        <div class="ct-hero-eyebrow">
+          <div class="ct-hero-line"></div>
+          <span class="label-sm" style="color: var(--primary);">SDG 11 — The Four Pillars</span>
+        </div>
+        <h1 id="ct-page-title">Resilient<br><span style="color: var(--primary);">Cities.</span></h1>
+        <p class="ct-hero-intro subtitle">
+          A resilient city is not a city where nothing goes wrong, it is one where when unexpected situations occur,
+          the systems holding people's lives together do not collapse. This page explores what urban
+          resilience means, why it matters and how cities around the world are building
+          the capacity to recover from crises.
+        </p>
+        <div class="ct-hero-meta">
+          <span class="ct-hero-meta-item">Written by Arnav Shrestha</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">Student 3</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">SDG 11: Sustainable Cities & Communities</span>
+          <span class="ct-hero-meta-item">·</span>
+          <span class="ct-hero-meta-item">Part 3 of 4: Inclusive · Safe · <strong style="color: var(--primary);">Resilient</strong> · Sustainable</span>
+        </div>
+      </section>
+
+
+      <!-- Two Column Layout Design -->
+      <div class="ct-layout">
+        <!-- Internal Sidebar/Side Nav Bar -->
+        <aside class="ct-sidenav" aria-label="Page contents navigation">
+          <p class="ct-sidenav-title">Contents</p>
+          <ul class="ct-sidenav-list">
+            <li>
+              <a href="#what-is-resilience">
+                <span class="ct-sidenav-num">01</span>
+                What is urban resilience?
+              </a>
+            </li>
+            <li>
+              <a href="#climate-resilience">
+                <span class="ct-sidenav-num">02</span>
+                Climate resilience
+              </a>
+            </li>
+            <li>
+              <a href="#disaster-resilience">
+                <span class="ct-sidenav-num">03</span>
+                Disaster resilience
+              </a>
+            </li>
+            <li>
+              <a href="#social-resilience">
+                <span class="ct-sidenav-num">04</span>
+                Social resilience
+              </a>
+            </li>
+            <li>
+              <a href="#economic-resilience">
+                <span class="ct-sidenav-num">05</span>
+                Economic resilience
+              </a>
+            </li>
+            <li>
+              <a href="#what-you-can-do">
+                <span class="ct-sidenav-num">06</span>
+                What you can do
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="ct-content">
+          <h2 class="visually-hidden">Resilient Cities Content</h2>
+
+          <!-- SECTION 1 -->
+          <section class="ct-section" id="what-is-resilience" aria-labelledby="h2-resilience">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">01</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-resilience">What is urban resilience?</h2>
+
+            <p class="ct-body">
+              Urban resilience is about how cities can handle tough situations. It's the ability of people, communities, institutions, businesses and systems in a city to survive, adapt and grow even when things get really tough. Sudden disasters like earthquakes, floods or pandemics can hit a city. It can be slow and ongoing problems like poverty, bad air, crumbling roads or sea levels rising.
+            </p>
+
+            <p class="ct-body">
+              The term resilience actually comes from the Latin word resilire. In cities, resilience is not about going back to normal after something bad happens. If a city rebuilds itself in the same way after every flood, that's not resilience. Its just repeating the same thing. True resilience is about learning from what happened adapting and coming out stronger and better organised than before. Urban resilience is key. Cities need to focus on it. Resilience helps cities deal with challenges.
+            </p>
+
+            <!-- Image 1 -->
+            <img
+              class="ct-img-full"
+              src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=80"
+              alt="Aerial view of a dense city skyline at dusk showing complex urban infrastructure and layered systems"
+              style="height: 420px;"
+            >
+            <p class="ct-img-caption">Urban systems are interconnected — a failure in one often cascades through others.</p>
+
+            <p class="ct-body">
+              The Rockefeller Foundation's 100 Resilient Cities programme in 2013, identified
+              four qualities that define a resilient city: it is reflectiveness, the ability to use past experience to
+              inform decisions, resourceful, the ability to identify alternative ways to use resources when under
+              stress, robustness, the ability to have well-conceived systems that withstand pressure, and redundancy, which is, the ability to
+              have spare capacity so that failure in one component does not bring the whole system down.
+            </p>
+
+            <!-- Key facts/Optional -->
+            <div class="ct-facts-grid" role="region" aria-label="Key resilience statistics">
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">1B+</div>
+                <p class="ct-fact-label">People live in areas highly exposed to climate-related urban hazards globally</p>
+              </div>
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">70%</div>
+                <p class="ct-fact-label">Of global disaster losses occur in cities and urban areas</p>
+              </div>
+              <div class="ct-fact-card">
+                <div class="ct-fact-number">2050</div>
+                <p class="ct-fact-label">By this year, two thirds of the world's population will live in cities</p>
+              </div>
+            </div>
+
+            <h3 class="ct-subsection" id="resilience-vs-vulnerability">Resilience and vulnerability are not opposites</h3>
+
+            <p class="ct-body">
+              A lot of people think that making a city strong means getting rid of all the risks. That's not really possible and its not even the point. Being resilient is about dealing with risks in a way. The cities that are experienced at this know that things can go wrong, they figure out who is at risk and they make sure to protect those people first. That is why being resilient and being fair go hand in hand. If only rich people can bounce back from a disaster, then the city isn't really resilient. It's just unfair.
+            </p>
+          </section>
+          <!-- SECTION 2 -->
+          <section class="ct-section" id="climate-resilience" aria-labelledby="h2-climate">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">02</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-climate">Climate resilience</h2>
+
+            <p class="ct-body">
+              Climate change is the number one problem for cities in the current timeline.
+              It does not establish new problems but intensifies the current ones — making
+              floods more powerful, heatwaves and droughts longer and storms
+              more chaotic. Cities, with their concentration of people, infrastructure, and economic
+              activity, are both primary contributors to climate change and primary victims of it.
+            </p>
+
+            <!-- Pull quote -->
+            <div class="ct-pull-quote" role="complementary" aria-label="Key insight">
+              <p class="ct-pull-quote-text">
+                "Cities occupy just 3% of the Earth's land but account for 70% of global carbon
+                emissions and over 60% of resource use. They are also where the solutions will be found."
+              </p>
+              <p class="ct-pull-quote-source">United Nations Human Settlements Programme (UN-Habitat)</p>
+            </div>
+
+            <h3 class="ct-subsection" id="urban-heat">The urban heat island effect</h3>
+
+            <p class="ct-body">
+              Urban environments are much warmer than the rural landscape that surrounds them. This is because dark roads take up more heat energy, buildings act as traps for the heat, and the absence of trees means that there is no natural air-cooling process through transpiration. Urban heat island effects increase with rising global temperatures. During the 2003 European heat wave, urban deaths were much higher than rural deaths.
+            </p>
+
+            <div class="ct-img-text-grid">
+              <!-- Image 2 -->
+              <div>
+                <img
+                  class="ct-img-half"
+                  src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80"
+                  alt="Green urban park with trees providing shade in a dense city environment, demonstrating green infrastructure"
+                  style="height: 280px; width: 100%;"
+                >
+                <p class="ct-img-caption">Green infrastructure cools cities and absorbs stormwater simultaneously.</p>
+              </div>
+              <div>
+                <p class="ct-body" style="margin-top: 0;">
+                  The solution implemented by climate-resistant cities is to see plants not as beautification, but as infrastructure. The “City in a Garden” concept of Singapore calls for green spaces in all buildings and infrastructure. In Vienna, trees have been planted on roads specially chosen for their ability to withstand the heat. Medellin, Colombia, built “green corridors,” where 30 streets had tree cover, and lowered temperatures in these places by up to 3°C, which used to be areas where people died due to heat.
+
+                </p>
+                <p class="ct-body">
+                  A cool roof, which is simply a roof that is painted or covered so as not to absorb light, but to reflect it, is required in the construction codes in certain parts of India and the United States. It is enough to use only one cool roof to lower the temperature indoors by several degrees without any power.
+                </p>
+              </div>
+            </div>
+
+            <!-- Case study/Optional -->
+            <div class="ct-case-study">
+              <p class="ct-case-study-label">Case Study</p>
+              <h3 class="ct-case-study-title">Rotterdam: Designing with water, not against it</h3>
+              <p class="ct-case-study-body">
+                The city of Rotterdam is situated at sea level. Instead of trying the impossible feat of holding all the water back, the city has reimagined its entire relationship with water. For example, the Benthemplein Water Square, which serves as an ordinary public square when the weather is dry, is able to function as a reservoir during heavy rains, storing all the excess water that would normally end up flooding adjacent streets. All green roofs in the city can store several million liters of rainwater. Cisterns underground are used to store additional water that might be needed during dry spells.
+              </p>
+            </div>
+          </section>
+
+          <!-- SECTION 3 -->
+          <section class="ct-section" id="disaster-resilience" aria-labelledby="h2-disaster">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">03</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-disaster">Disaster resilience</h2>
+
+            <p class="ct-body">
+              Natural disasters have no care about rich and poor cities, but their consequences
+              differ. The 2010 Haiti earthquake and the 2011 Christchurch earthquake in New Zealand were
+              both devastating. Haiti lost over 160,000 people and took more than a decade to
+              almost recover, while 185 people lost their lives in Christchurch and was rebuilt within years.
+              The difference was not the intensity of the earthquake but  was the resilience of the
+              people and the strength of the organizations responding to it.
+            </p>
+
+            <!-- Image 3 -->
+            <img
+              class="ct-img-full"
+              src="https://images.unsplash.com/photo-1598520106830-8c45c2035460?w=1200&q=80"
+              alt="Construction workers building new resilient infrastructure in an urban environment"
+              style="height: 380px;"
+            >
+            <p class="ct-img-caption">Resilient construction is not more expensive — it is better investment. The cost of rebuilding always exceeds the cost of building right the first time.</p>
+
+            <h3 class="ct-subsection" id="building-codes">Building codes as the first line of defence</h3>
+
+            <p class="ct-body">
+              Without a doubt, the most effective strategy for earthquake-prone cities is strict compliance with building codes. In Japan, the current building code, which was established after the 1995 Kobe earthquake, stipulates that any building should be able to survive without collapsing in a 6 magnitude earthquake and without failing completely in a 7 magnitude earthquake. After the massive 2011 Tōhoku earthquake, buildings built according to post-1981 code were much better off compared to the pre-1981 buildings.
+            </p>
+
+            <p class="ct-body">
+              However, the main problem with building codes in many cities around the world is a difference between theoretical codes on paper and real life regulations. Informal constructions take place without any permits, inspection or following building codes in numerous South Asian, Latin American, and sub-Saharan African cities. Thus, during natural disasters, those people who live in poor quality buildings in unsafe areas die in higher numbers.
+            </p>
+          </section>
+
+          <!-- SECTION 4 -->
+          <section class="ct-section" id="social-resilience" aria-labelledby="h2-social">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">04</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-social">Social resilience</h2>
+
+            <p class="ct-body">
+              While infrastructure is important, it does not necessarily determine resilience on its own. In the aftermath of the Christchurch earthquake of 2011, when academics examined the reconstruction process, they discovered an anomaly – communities that had strong community organizations, sports teams, religious institutions, and social events recovered much faster than communities where people did not know one another but experienced the same level of structural damage. If individuals knew each other, they could take care of each other.
+            </p>
+
+            <!-- Quote/Optional -->
+            <div class="ct-pull-quote" role="complementary" aria-label="Key insight on social resilience">
+              <p class="ct-pull-quote-text">
+                "When disaster strikes, the question is not just whether the buildings are standing.
+                It is whether the communities inside them are strong enough to hold each other up."
+              </p>
+              <p class="ct-pull-quote-source">UNDRR — Making Cities Resilient 2030 Report</p>
+            </div>
+
+            <div class="ct-img-text-grid">
+              <!-- Image 4 -->
+              <div>
+                <img
+                  class="ct-img-half"
+                  src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80"
+                  alt="Diverse group of people in a community meeting, representing social cohesion and collective urban resilience"
+                  style="height: 300px; width: 100%;"
+                >
+                <p class="ct-img-caption">Social cohesion is measurable infrastructure — it determines how fast communities recover.</p>
+              </div>
+              <div>
+                <h3 class="ct-subsection" style="margin-top: 0;" id="mutual-aid">Mutual aid as urban infrastructure</h3>
+                <p class="ct-body" style="margin-top: var(--spacing-4);">
+                  The COVID-19 pandemic illustrated this phenomenon on a global level. Mutual help systems sprouted up quickly following lockdown orders in cities around the world where neighbors would provide grocery delivery services to the elderly, community groups set up WhatsApp groups to coordinate childcare, and restaurants provided meals to essential workers. All of this happened without any planning from municipal governments; it occurred because of the existing social capital within communities.
+                </p>
+                <p class="ct-body">
+                  When municipalities create community infrastructure in the form of public spaces, libraries, community centers, and neighborhood organizations, they are creating a resilient society regardless of whether or not they see it that way. Whenever a municipality decides to close down a library or community center, it weakens the fabric of the society.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5 -->
+          <section class="ct-section" id="economic-resilience" aria-labelledby="h2-economic">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">05</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-economic">Economic resilience</h2>
+
+            <p class="ct-body">
+              The economy of the city is just as susceptible to shocks as its infrastructure. The existence of a city that depends solely on an industry – whether it be a harbor, a mine, a manufacturing plant, or a military base – will be in jeopardy if there is any problem with that industry. The example that best illustrates economic vulnerability in cities would be Detroit’s decline once the American automobile industry went downhill, and the collapse of British, South Welsh, and German communities relying heavily on coal and steel.
+            </p>
+
+            <p class="ct-body">
+              Economic resilience cannot mean stopping change because both industrial decline and technological upheaval are inevitable. Instead, it involves making the economy of the community diverse enough to weather the decline in one area but thrive elsewhere. This includes educating the citizens in such a way that they can develop the skills needed for the new industry that might spring up, thus enabling them to cope with economic shock better.
+            </p>
+
+            <!-- Case study/Optional-->
+            <div class="ct-case-study">
+              <p class="ct-case-study-label">Case Study</p>
+              <h3 class="ct-case-study-title">Pittsburgh: From steel to skills</h3>
+              <p class="ct-case-study-body">
+                Pittsburgh experienced the loss of 150,000 manufacturing jobs within just ten years due to the collapse of the American steel industry in the 1980s. Instead of trying to resurrect an outdated model of development, Pittsburgh decided to invest heavily in its university institutions and medical facilities as engines of economic growth, develop the formerly industrialized lands as centers of technological research and innovation, and foster two of the city's institutions, Carnegie Mellon University and the University of Pittsburgh, as the focal points of robotics, artificial intelligence, and biomedical research. By the beginning of the 2010s, Pittsburgh had become a center of technological innovation and medicine. Pittsburgh spent four decades achieving success – and it came at a price. But it did come, and with economic diversification that the old steel-based model could never provide.
+              </p>
+            </div>
+
+            <h3 class="ct-subsection" id="informal-economy">The informal economy and resilience</h3>
+
+            <p class="ct-body">
+              Throughout the cities of the Global South, the informal economy in the form of street vendors, home-based workers, day laborers, and small traders makes up a significant proportion of the livelihood sources of their populations. In the face of the lockdowns brought about by the coronavirus pandemic, these people were vulnerable because there was no backup plan for them in the event of any economic disaster; they could not telework or rely on formal work. This vulnerability brings out the inadequacy of current policies concerning economic resilience, which ignore the needs of the majority of the population because they are centered on formal employment.
+            </p>
+
+          </section>
+
+          <!-- SECTION 6 -->
+          <section class="ct-section" id="what-you-can-do" aria-labelledby="h2-action">
+
+            <div class="ct-section-eyebrow">
+              <span class="ct-section-num">06</span>
+              <div class="ct-section-line"></div>
+            </div>
+            <h2 id="h2-action">What you can do</h2>
+
+            <p class="ct-body">
+              Resilience is not built only by governments and engineers. Every person who knows their
+              neighbours, every community that maintains shared spaces, every student who advocates for
+              better infrastructure are acts of resilience. Here are some ways to contribute.
+            </p>
+
+            <ul class="ct-action-list" aria-label="Actions you can take to build urban resilience">
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Know your neighbours.</strong> Social bonding is the most underrated form of
+                  urban resilience. Introduce yourself, join a neighbourhood group, participate in different
+                  community activities. These connections become a critical asset during a crisis.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Learn basic emergency preparation.</strong> Know where your building's
+                  emergency exits are and keep a small emergency kit. Preparedness at the household level
+                  reduces the burden on emergency services.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Support green infrastructure.</strong> Speak up for trees, parks, and
+                  other surfaces in your neighbourhood. Attend local government consultations.
+                  Plant trees or maintain a rooftop garden if you are able to. Every piece of greenery
+                  in a city reduces heat, absorbs water, and supports green life.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Engage with local planning.</strong> Resilience decisions are made at the
+                  ward and municipality level. Attend local planning meetings, respond to consultations
+                  on infrastructure and zoning, and hold your local representatives accountable for
+                  building code enforcement and disaster preparedness investment.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Support community organisations.</strong> Libraries, community centres, local
+                  sports clubs, and neighbourhood groups are key social
+                  resilience infrastructures. Use them, volunteer for them, and advocate
+                  against their closure.
+                </p>
+              </li>
+              <li>
+                <span class="ct-action-icon" aria-hidden="true">→</span>
+                <p class="ct-action-text">
+                  <strong>Explore the other pillars.</strong> Resilience isn't alone.
+                  Read about
+                  <a href="content_ST1.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">inclusive cities</a>,
+                  <a href="content_ST2.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">safe cities</a>, and
+                  <a href="content_ST4.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 0.25rem;">sustainable cities</a>
+                  to see how the four pillars of SDG 11 connect.
+                </p>
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+    <h3 class="visually-hidden">Footer Content</h3>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>Student Details: Arnav Shrestha (Student 3) - Web Design &amp; Development</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="pageEditor_ST3.html">Page Editor</a></li>
+            <li><a href="validation_ST3.html">Validation</a></li>
+            <li><a href="pageEditor_ST3.html#accessibility3">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

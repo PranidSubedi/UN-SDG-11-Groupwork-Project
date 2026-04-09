@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - Pranid Subedi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pageEditor_validator.css">
+    
+     <!-- External CSS link -->
+      <style>
+    
+   .stud {
+    text-align: center;
+    line-height: 0;
+    background-color: var(--on-primary);
+    color: var(--on-primary);
+    margin-top: 8px;
+    padding-top:4rem;
+}
+      aside h3 {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      aside ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+        flex-direction: column;/**Putting them vertically**/
+        gap: var(--spacing-2);
+      }
+
+      aside ul a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      aside ul a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+      section ul{
+        margin-left:1rem;
+      }
+</style>
+
+</head>
+<body>
+    
+    <!-- Update the header and the footer to be consistent with the rest of the pages you implemented -->
+    <header id="top" class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html" >Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+            
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="stud">
+        <h2>Pranid Subedi, sdg11 , Student 2</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section>
+                <h2 id="splash">Splash Screen</h2>
+                    <h3>Technical Description</h3>
+                        <h4>HTML</h4><p>
+                        <p>
+                        Given the minimal elements on this page, the HTML structure was straightforward. The <code>h1</code> tag was used for the website name, <code>h2</code> for the subtitle, and <code>p</code> tags for individual names, establishing a clear visual hierarchy.  
+                        A <code>div</code> was created for the animating element, and a <code>button</code> was used for the skip function, containing both an SVG and a <code>p</code> tag for the countdown.  
+                        The most critical HTML element is the <code>meta refresh</code> tag, which automatically redirects the page to the homepage. IDs were applied to the title elements to enable precise grid placement and styling.
+                        </p>
+
+                        <h4>CSS</h4>
+                        <p>
+                        This is where the page's design took shape. Key decisions made during this stage include:  
+                        The background image was added using the <code>background-image</code> property. The page layout was divided into 8 columns and 10 rows using <code>display: grid;</code>. Each word and element was placed into specific grid cells. The design was pre-planned in Figma, and elements were positioned according to that design. The <code>grid-template</code> properties were carefully defined for precise placement, with appropriate sizes and padding applied to each element. Grid layout was chosen specifically to achieve exact alignment.  
+
+                        The animated clock consists of three <code>div</code> elements: one for the clock face and two for the hands. The clock face was given <code>position: relative;</code> to act as the parent for the clock hands, which were positioned absolutely. The <code>transform-origin</code> of each hand was set to its bottom, mimicking a real clock hand's rotation. A simple animation, <code>tickMinuteHand</code>, was defined using <code>@keyframes</code> and applied to the clock hands. This animation rotates the hands 30° each second (20% of the animation, since the total duration is 5 seconds) using the <code>steps()</code> timing function to create a ticking effect.  
+
+                        The skip button includes a hover effect, displaying a black border to indicate interactivity. Color usage follows the website's approved palette, and typography is consistent with the Global CSS. Spacing and alignment were carefully adjusted to match the Figma design.
+                        </p>
+
+                        <h4>JS</h4>
+                        <p>
+                        Only two JavaScript functions were implemented. The first, <code>goToHome</code>, changes the window's location to the homepage. The second, <code>tickthetimer</code>, decreases the countdown number by 1 every second until it reaches 1. This function is executed at 1000ms intervals using <code>setInterval</code> to update the countdown element dynamically.
+                        </p>
+                    
+                    <h3 id="accesssplash">Accessibility</h3>
+                        <p>Due to the limited number of interactive elements, keyboard accessibility wasn’t a major issue. The skip button can be focused with Tab and activated using Enter or Space. 
+                            Text colors were chosen to contrast with the background, ensuring readability. Clock images include alt attributes, providing descriptions for screen readers. 
+                        </p>
+                    
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST2.html#splashVal" >Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121939.users.ecs.westminster.ac.uk/sdg11/splash.html" target="_blank">Include a link to the actual page you describe.</a></p>
+            </section>
+
+            <section>
+                <h2 id="ais">Action Impact Simulator Page</h2>
+                    <h3>Technical Description</h3>
+                       <h4>HTML</h4>
+                        <p>
+                        This page was structured using the template provided by Student 1. It includes a <code>header</code>, <code>main</code>, and <code>footer</code> tag.  
+                        Inside the header, the navigation bar is identical to the template, with the anchor "Action Impact Simulator" assigned the class <code>active</code>.  
+
+                        Within the <code>main</code> tag, the hero section comes first and is assigned the class <code>title</code>. The main heading uses an <code>h1</code> tag, with a <code>span</code> applied to style individual words differently. The description uses a <code>p</code> tag with inline styling, refined through trial and error for visual appeal. The hero section concludes with an anchor styled as a button according to the global CSS, with minor inline adjustments, linking to the AIS div of the page.  
+
+                        Next, the Action Impact Simulator (AIS) section contains two nested <code>div</code> elements: one with class <code>ais</code> and the other with class <code>ais cards</code>. Space-separated classes were used to increase specificity when styling.  
+                        The outer div contains the dynamically updated image, while the inner div contains the cards, separated for accessibility purposes.  
+
+                        Each card is a <code>button</code> (originally a <code>div</code>), chosen for keyboard accessibility. The text inside each card is wrapped in a <code>span</code> for individual styling, and an <code>img</code> tag displays the card’s image. Each button includes an <code>onclick</code> attribute that calls a function, passing the impact score and the card element itself.  
+
+                        For the results section, a separate <code>div</code> allows custom styling to make it visually prominent. Each line uses a <code>p</code> tag with unique IDs for individual styling. The reset button is a <code>button</code> with classes <code>btn btn-secondary</code>, styled according to the global CSS. Two filler headings (<code>h2</code> and <code>h3</code>) were included to satisfy validator requirements.  
+
+                        Finally, the <code>footer</code> remains as defined in the template.
+                        </p>
+
+                        <h4>CSS</h4>
+                        <p>
+                        The page colors follow the agreed group palette. While most styling comes from the global CSS, there are page-specific styles defined in the <code>style</code> tag.  
+
+                        Key styling occurs in the AIS section, while the hero section relies on global CSS. The AIS div is split into two rows using <code>display: grid;</code>: one for the cards and another for the results. The cards div itself uses a grid of three columns and two rows to ensure responsiveness and maintain order. Relative units such as <code>em</code>, <code>%</code>, and <code>rem</code> are used throughout.  
+
+                        Each card is also a grid for consistent layout. The heading uses the largest font size and weight for hierarchy, while descriptions are smaller and lighter to avoid overshadowing the title. The impact score is highlighted with distinct text and background colors. The card image occupies 40% width and the full height of the card. Layout decisions were finalized via trial and error in Figma, adjusting padding and margin accordingly.  
+
+                        Cards have hover states (defined in global CSS) that lighten the background and translate the card upward, giving visual feedback. When a card is clicked, the class <code>active</code> is toggled, changing the text and background color to white and light green, respectively. Focus mode boldens the border and darkens the color for keyboard accessibility.  
+
+                        The results div is a 4-row grid, with a dark green background and white text to make content stand out. Numerical scores are largest for hierarchy, while ratings are color-coded to complement the background. The reset button uses the secondary style from global CSS with a hover effect that changes background and text color. Filler headings are hidden.
+                        </p>
+
+                        <h4>JS</h4>
+                        <p>
+                        Three functions are implemented:  
+
+                        1. <code>onCardClick</code> handles card interactions. It updates the global <code>total</code> variable by adding or subtracting the card’s value. The function toggles the <code>active</code> class using DOM manipulation and then calls <code>updateResults</code>.  
+
+                        2. <code>updateResults</code> updates the numerical value in the results div, checks the total score according to the custom marking scheme, and updates elements such as the rating color, description, and background image through DOM manipulation.  
+
+                        3. <code>resetTotal</code> sets the total score to 0, calls <code>updateResults</code> with 0, and iteratively removes the <code>active</code> class from all cards.
+                        </p>
+                    <h3 id="accessais">Accessibility</h3>
+                        <p>All important buttons such as navigation links, "Try it now" button, the cards , reset button and the Footer links are keyboard accessible. All images have descriptive alt text. The colours are contrasting and the text is readable. The page follows semantic html structure.</p>
+
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST2.html#aisVal" >Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121939.users.ecs.westminster.ac.uk/sdg11/ais.html" target="_blank">Include a link to the actual page you describe.</a></p>
+            </section>
+
+            <section>
+                <h2 id="contentst2">Content Page</h2>
+                    <h3>Technical Description</h3>
+                        <h4>HTML</h4>
+                        <p>
+                        This page was structured using the template provided by Student 1. It includes a <code>header</code>, <code>main</code>, and <code>footer</code> tag.  
+                        Inside the <code>header</code>, the navigation bar mirrors the template, with the anchor "Home" assigned the class <code>active</code>.  
+
+                        Within the <code>main</code> tag, the hero section comes first. The main heading uses an <code>h1</code> tag, and a <code>span</code> is applied to style individual words differently. The hero section description uses a <code>p</code> tag with inline styling, refined through trial and error for visual appeal. An additional <code>p</code> tag displays the author or contributor name.  
+                        A "Go to Top" anchor is fixed to the bottom-left corner of the page for easy navigation.  
+
+                        A <code>div</code> called <code>main-content</code> contains the internal page layout. Within it, a side navigation bar uses the <code>nav</code> and <code>ul</code> tags.  
+                        Another <code>div</code> inside <code>main-content</code> called <code>paragraphs</code> holds the main content. This div contains five separate sections, each wrapped in a <code>section</code> tag. Section titles use <code>h2</code> tags, paragraphs use <code>p</code> tags, and images are included with <code>img</code> tags. Certain paragraphs use a special <code>quotes</code> class for distinct styling. A filler <code>h3</code> tag was included to satisfy the HTML validator.
+                        </p>
+
+                        <h4>CSS</h4>
+                        <p>
+                        Color choices follow the group's agreed palette. While the page is primarily styled by global CSS, additional page-specific styles are defined within the <code>style</code> tag.  
+
+                        Each section is given appropriate margins for spacing. The "Go to Top" anchor is styled using global CSS, with modifications: it uses <code>position: fixed;</code> with bottom and right coordinates to stay fixed in the bottom-left corner. A hover effect changes its background color.  
+                        The hero section inherits global styles with inline enhancements, such as a left border for visual accent.  
+
+                        The main content is arranged using a two-column grid (<code>display: grid;</code>), with the first column for the side navigation and the second for the page content. The side navigation is <code>position: sticky;</code> to remain visible while scrolling, except in the hero section where it is unnecessary.  
+
+                        The <code>ul</code> in the nav bar removes default list styles and is set to <code>display: flex;</code> in column direction. Anchors are aligned left using <code>align-items: flex-start;</code>. Anchor elements have an initial opacity of 0.8, which increases to 1 on hover along with a background color change.  
+
+                        The content column is set to 90% width to avoid overlap with the "Go to Top" button. The <code>quotes</code> class is styled with a different background color and a left border to differentiate it. Any filler content is hidden using CSS.
+                        </p>
+                        <h4>JS</h4>
+                        <p>No JS was needed for this page.</p>
+                     </p>
+
+
+                    <h3 id="accesscontent">Accessibility</h3>
+                        <p>All important buttons such as navigation links, "Go to top" button, the internal navigation buttons and the Footer links are keyboard accessible.This is because they are either <code>Button</code> or <code>a</code> tags. All images have descriptive alt text. This was done using alt attribute. The colours are contrasting and the text is readable. The page follows semantic html structure.</p>
+
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST2.html#contentst2Val">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="https://w2121939.users.ecs.westminster.ac.uk/sdg11/content_ST2.html" target="_blank">Include a link to the actual page you describe.</a></p>
+            </section>
+
+            <section>
+                <h2 id="challenge"> Challenges and Lessons Learned</h2>
+                    <p>The following are a few challenges I encountered and lessons I learned during this project:</p>
+                        <ul>
+                            <li>Creating the animation for the splash screen was a major challenge. My initial understanding of the <code>position</code> property was rudimentary, making it difficult to correctly place the clock hands inside the clock face. Revisiting and properly applying <code>absolute</code> positioning on the clock hands resolved this issue.</li>
+                            <li>Overusing CSS Grid in my first two pages led to unexpected behavior and layout headaches. This prompted me to learn Flexbox, which I applied to the internal navigation bar on the content page. Although I didn’t retroactively change the first two pages—since the Grid worked fine and felt natural—I gained a deeper understanding of Flexbox, particularly the proper use of <code>justify-content</code> and <code>align-items</code>.</li>
+                            <li>The clock animation also presented difficulties. Using <code>transform</code> and <code>rotate</code> on the clock hands didn’t initially produce the expected rotation. Learning about the <code>transform-origin</code> property allowed the animation to function correctly.</li>
+                            <li>On the AIS page, implementing the reset button required changing the active states of multiple cards. Initially, I encountered an issue when removing items from the list while iterating over it. The solution was to iterate over the list in reverse, which successfully prevented errors.</li>
+                            <li>Visualizing grids was essential due to my extensive use of CSS Grid. Initially, I was guessing placements, which consumed a lot of time. Learning to use the Layout tab in browser developer tools allowed me to visualize and debug the grids efficiently.</li>
+                        </ul>
+            </section>
+
+            <section>
+                <h2 id="compliance"> JANET Compliance</h2>
+                    <p>The following discusses how the web pages I have created comply with the principles outlined in the resource: <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html" target="_blank">See the lecture notes for more details on compliance.</a></p>
+                        <ul>
+                            <li>The website content is appropriate, legal, and aligns with educational purposes.</li>
+                            <li>No personal data is collected from users.</li>
+                            <li>All photo sources and fonts are properly referenced.</li>
+                            <li>The pages are accessible, featuring <code>alt</code> text for images, keyboard navigability, high-contrast colors, and semantic HTML structure.</li>
+                            <li>The design follows WCAG 2.1 AA guidelines for color usage and contrast.</li>
+                        </ul>
+                    
+            </section>
+
+            <section>
+                <h2 id="group"> Group Meetings and Individual Contribution Log</h2>
+                    <p>Include a Group Meetings and Contribution Log that documents your engagement with group work.</p> 
+                    Requirements:
+                        <ul> 
+                            <li>A minimum of six (6) group meetings must be recorded.</li>
+                            <li>Each student must provide their own account of the meetings.</li>
+                            <li>The log must focus on individual contribution, not just group activity.</li>
+                        </ul>
+                        <p>Feel free to follow the example table structure below:</p>
+
+                        <table >
+    
+                            <thead>
+                                <tr>
+                                    <th colspan="6">Group Meetings and Contribution Log</th>
+                                </tr>
+                                <tr>
+                                    <th>Meeting</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Format</th>
+                                    <th>Objective</th>
+                                    <th>Attended</th>
+                                    <th>Your Individual Contribution</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>23 March 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>Agree SDG and assign roles</td>
+                                    <td>Yes</td>
+                                    <td>I agreed to take responsibility for the Splash screen and AIS.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>2</td>
+                                    <td>25 March 2026</td>
+                                    <td>Online</td>
+                                    <td>Finalized overall website look and template.</td>
+                                    <td>Yes</td>
+                                    <td>I was presented with many choices for colour palettes, I chose the final colour scheme.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>3</td>
+                                    <td>26 March 2026</td>
+                                    <td>Face to Face</td>
+                                    <td>Progress review</td>
+                                    <td>Yes</td>
+                                    <td>I showed the completed splash screen and took notes given by the team.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>4</td>
+                                    <td>27 March 2026</td>
+                                    <td>Online</td>
+                                    <td>Contract Signing</td>
+                                    <td>Yes</td>
+                                    <td>I signed the contract in the presence of the whole team.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>5</td>
+                                    <td>28 March 2026</td>
+                                    <td>Face to Face</td>
+                                    <td>Progress review</td>
+                                    <td>Yes</td>
+                                    <td>I showed the completed AIS page and took notes given by the team. </td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>6</td>
+                                    <td>2 April 2026</td>
+                                    <td>Face to Face</td>
+                                    <td>Finalization</td>
+                                    <td>Yes</td>
+                                    <td>The overall design of every page was finalized. I presented mine and gave notes to my teammates.</td>
+                                </tr>
+                        
+                            </tbody>
+                        
+                        </table>
+                    
+            </section>
+
+            <section>
+                <h2 id="ref">References</h2>
+                <p>Provide links to resources you used following a consistent format (e.g., APA, MLA, or a simplified style). For example:<br><br>
+                    <ul class="ref">
+                       
+                            <li>Pexels (2025) <i>Skyline view with clock tower at sunset.</i> Available at: <a href="https://www.pexels.com/photo/skyline-view-with-clock-tower-at-sunset-32630844/">https://www.pexels.com/photo/skyline-view-with-clock-tower-at-sunset-32630844/</a> (Last accessed: 23  March 2026).</li>
+
+                            <li>Pexels (2020) <i>People walking on street near brown concrete building.</i> Available at: <a href="https://www.pexels.com/photo/people-walking-on-street-near-brown-concrete-building-5192885/">https://www.pexels.com/photo/people-walking-on-street-near-brown-concrete-building-5192885/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2022) <i>Cars parked at the side of the road.</i> Available at: <a href="https://www.pexels.com/photo/cars-parked-at-the-side-of-the-road-14307636/">https://www.pexels.com/photo/cars-parked-at-the-side-of-the-road-14307636/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2023) <i>Dancer in traditional clothing in festival.</i> Available at: <a href="https://www.pexels.com/photo/dancer-in-traditional-clothing-in-festival-18465379/">https://www.pexels.com/photo/dancer-in-traditional-clothing-in-festival-18465379/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2021) <i>People transferring a plant into a pot.</i> Available at: <a href="https://www.pexels.com/photo/people-transferring-a-plant-into-a-pot-9724482/">https://www.pexels.com/photo/people-transferring-a-plant-into-a-pot-9724482/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2021) <i>Tax documents on the table.</i> Available at: <a href="https://www.pexels.com/photo/tax-documents-on-the-table-6863182/">https://www.pexels.com/photo/tax-documents-on-the-table-6863182/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2021) <i>People doing hand gestures.</i> Available at: <a href="https://www.pexels.com/photo/people-doing-hand-gestures-10415664/">https://www.pexels.com/photo/people-doing-hand-gestures-10415664/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2021)<i> Protester holding a megaphone. </i>Available at: <a href="https://www.pexels.com/photo/protester-holding-a-megaphone-8898679/">https://www.pexels.com/photo/protester-holding-a-megaphone-8898679/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2020)<i> Two people holding hands. </i>Available at: <a href="https://www.pexels.com/photo/two-people-holding-hands-6146828/">https://www.pexels.com/photo/two-people-holding-hands-6146828/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2023) <i>Park Royal Collection in Singapore.</i> Available at: <a href="https://www.pexels.com/photo/park-royal-collection-in-singapur-15480402/">https://www.pexels.com/photo/park-royal-collection-in-singapur-15480402/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2020) <i>A person with handcuffs holding a sum of rolled cash.</i> Available at: <a href="https://www.pexels.com/photo/a-person-with-handcuffs-holding-a-sum-of-rolled-cash-6266301/">https://www.pexels.com/photo/a-person-with-handcuffs-holding-a-sum-of-rolled-cash-6266301/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2026) <i>Lonely man sitting amidst social gathering.</i> Available at: <a href="https://www.pexels.com/photo/lonely-man-sitting-amidst-social-gathering-36766099/">https://www.pexels.com/photo/lonely-man-sitting-amidst-social-gathering-36766099/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2021) <i>Men sitting at a table signing papers.</i> Available at: <a href="https://www.pexels.com/photo/men-sitting-a-table-signing-papers-6950018/">https://www.pexels.com/photo/men-sitting-a-table-signing-papers-6950018/</a> (Last accessed: 26 March 2026).</li>
+
+                            <li>Pexels (2026) <i>Accessible transport service with wheelchair ramp.</i> Available at: <a href="https://www.pexels.com/photo/accessible-transport-service-with-wheelchair-ramp-35831411/">https://www.pexels.com/photo/accessible-transport-service-with-wheelchair-ramp-35831411/</a> (Last accessed: 26 March 2026).</li>
+
+                             <li>
+                                Google Fonts (2026) <i>Epilogue and Work Sans font families</i>. Available at: <a href="https://fonts.google.com/specimen/Work+Sans?preview.script=Latn">
+                                https://fonts.google.com/specimen/Work+Sans?preview.script=Latn
+                                </a>(Last accessed: 23 March 2026).
+                            </li>
+                            <li>World Health Organization (2023) <em>Disability and health</em>. Available at: <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" target="_blank">https://www.who.int/news-room/fact-sheets/detail/disability-and-health</a> (Last accessed: 5 April 2026).</li>
+                    </ul>
+            </section>
+
+            <p class="top"><a href="#">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                
+                <li>Student 2</li>
+                <ul> 
+                    <li><a href="#splash">Splash Screen</a></li>
+                    <li><a href="#ais">Action Impact Simulator</a></li>
+                    <li><a href="#contentst2">Content</a></li>
+                </ul>
+                    
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Pranid Subedi (Student 2) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+           <li><a href="pageEditor_ST2.html">Page Editor</a></li>
+            <li><a href="validation_ST2.html">Validation</a></li>
+            <li><a href="pageEditor_ST2.html#compliance">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

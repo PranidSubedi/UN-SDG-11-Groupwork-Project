@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Towards Utopia | User Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* ── Profile Page Styles ─────────────────────────── */
+
+      /* ── Progress bar ── */
+      .progress-shell {
+        background: var(--outline-variant);
+        height: 10px;
+        overflow: hidden;
+        margin-bottom: 0.4rem;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--primary-container));
+        transition: width 0.5s ease;
+        width: 0%;
+      }
+      .progress-label {
+        font-size: 0.82rem;
+        color: var(--on-secondary-container);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      /* ── Step pills ── */
+      .step-pills {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin: 1.4rem 0 2rem;
+      }
+      .step-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 1rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      .step-pill.idle   { background: var(--surface-container-highest); color: var(--on-surface); border-color: var(--outline-variant); }
+      .step-pill.active { background: var(--surface-container-highest); color: var(--primary); border-color: var(--primary); }
+      .step-pill.done   { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+      .step-pill.skipped{ background: var(--surface-container-low); color: var(--on-secondary-container); border-color: var(--outline-variant); text-decoration: line-through; }
+      .step-pill .dot   { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+      /* ── Two-column layout ── */
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+      @media (max-width: 800px) {
+        .profile-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ── Prompt panel ── */
+      .prompt-panel {
+        background: var(--surface-container-highest);
+        border: 1.5px solid var(--outline-variant);
+        padding: 2rem;
+      }
+      .prompt-panel h2 {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--on-surface);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.25rem;
+      }
+      .step-subtitle {
+        font-size: 0.83rem;
+        color: var(--on-secondary-container);
+        margin-bottom: 1.5rem;
+      }
+
+      .question-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 0.5rem;
+      }
+      .question-list li {
+        font-size: 0.88rem;
+        color: var(--on-surface);
+        padding: 0.45rem 0 0.45rem 1.2rem;
+        border-bottom: 1px solid var(--outline-variant);
+        position: relative;
+        line-height: 1.4;
+      }
+      .question-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 6px;
+        background: var(--primary);
+      }
+      /* ── Profile card ── */
+      .profile-card {
+        background: var(--surface-container-highest);
+        border: 1.5px solid var(--outline-variant);
+        padding: 2rem;
+      }
+      .profile-avatar {
+        width: 72px;
+        height: 72px;
+        background: linear-gradient(135deg, var(--on-surface), var(--primary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--on-primary);
+        margin-bottom: 1rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+      .profile-name {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--on-surface);
+        margin: 0;
+        line-height: 1.2;
+      }
+      .profile-role {
+        font-size: 0.85rem;
+        color: var(--primary);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-top: 0.2rem;
+        margin-bottom: 1.2rem;
+      }
+      .profile-divider {
+        border: none;
+        border-top: 1.5px solid var(--outline-variant);
+        margin: 1rem 0;
+      }
+
+      .section-tag {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+        background: var(--surface-container);
+        color: var(--on-surface);
+        border: 1.5px solid var(--outline-variant);
+      }
+      .section-tag.green { background: var(--surface-container-low); color: var(--primary); border-color: var(--primary-container); }
+      .section-tag.amber { background: var(--surface-container-low); color: var(--on-secondary-container); border-color: var(--outline-variant); }
+
+      .profile-field {
+        margin-bottom: 0.9rem;
+      }
+      .field-key {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--on-secondary-container);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 0.15rem;
+      }
+      .field-val {
+        font-size: 0.93rem;
+        color: var(--on-surface);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      /* sections hidden until revealed */
+      .profile-section { display: none; }
+      .profile-section.visible { display: block; animation: fadeUp 0.4s ease; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* completion banner */
+      .complete-banner {
+        display: none;
+        align-items: center;
+        gap: 0.7rem;
+        background: var(--surface-container-low);
+        border: 1.5px solid var(--primary-container);
+        padding: 0.9rem 1.2rem;
+        margin-top: 1.5rem;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .complete-banner.visible { display: flex; animation: fadeUp 0.5s ease; }
+      .complete-icon { font-size: 1.4rem; }
+
+      /* ── Button row layout ── */
+      .btn-row {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.6rem;
+        flex-wrap: wrap;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="bg-background">
+
+    <!-- ================= HEADER & NAVIGATION (DO NOT EDIT STRUCTURE) ================= -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+                  <a href="home.html">Home</a>
+                  <a href="ais.html">Action Impact Simulator</a>
+                  <a href="gallery.html">Gallery</a>
+                  <a href="profile.html" class="active">User Profile</a>
+                  <a href="feedback.html">Feedback</a>
+                  <a href="team.html">Team Page</a>
+                  <a href="sitemap.html">Sitemap</a>
+               </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= MAIN CONTENT AREA ================= -->
+    <main style="padding-top:10rem;padding-bottom:6rem;min-height:80vh;max-width:1600px;margin:0 auto;padding-inline:2rem;">
+
+      <h1 class="text-huge" style="color:var(--on-surface)">
+        User <span class="text-primary" style="color:var(--primary);">PROFILE</span>
+      </h1>
+      <p style="margin-top:0.8rem;max-width:700px;color:var(--on-secondary-container);font-size:0.97rem;line-height:1.7;">
+        Build your profile in three steps - share your details, your
+        awareness, and your goals for a sustainable city. You can skip any question
+        and return later to fill it in.
+      </p>
+
+      <!-- Progress bar -->
+      <div style="max-width:540px;margin-top:1.8rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+          <span class="progress-label" id="progressText">0% complete — Step 1 of 3</span>
+        </div>
+        <div class="progress-shell"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+
+      <!-- Step pills -->
+      <div class="step-pills">
+        <div class="step-pill active" id="pill0" onclick="goToStep(0)">
+          <span class="dot"></span> Step 1 · Personal Details
+        </div>
+        <div class="step-pill idle" id="pill1" onclick="goToStep(1)">
+          <span class="dot"></span> Step 2 · SDG 11 Awareness
+        </div>
+        <div class="step-pill idle" id="pill2" onclick="goToStep(2)">
+          <span class="dot"></span> Step 3 · Goals &amp; Actions
+        </div>
+      </div>
+
+      <!-- Two-column: prompt panel + profile card -->
+      <div class="profile-grid">
+
+        <!-- LEFT: Prompt Panel -->
+        <div class="prompt-panel">
+
+          <!-- Step 1 -->
+          <div id="step0">
+            <h2>Step 1 — Personal Details</h2>
+            <p class="step-subtitle">Tell us a little about yourself. You will be asked 4 questions via pop-up prompts. You can leave any answer blank to skip it.</p>
+            <ul class="question-list">
+              <li>Full Name</li>
+              <li>Profession</li>
+              <li>Age</li>
+              <li>City</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runStep(0)">Start Step 1 →</button>
+              <button class="btn btn-secondary" onclick="skipStep(0)">Skip this step</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="step1" style="display:none;">
+            <h2>Step 2 — SDG 11 Awareness</h2>
+            <p class="step-subtitle">Tell us about your awareness of sustainable cities. You will be asked 3 questions via pop-up prompts. You can leave any answer blank to skip it.</p>
+            <ul class="question-list">
+              <li>How familiar are you with SDG 11?</li>
+              <li>Where did you hear about SDG 11?</li>
+              <li>Where do you get news about urban &amp; environmental issues?</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runStep(1)">Start Step 2 →</button>
+              <button class="btn btn-secondary" onclick="skipStep(1)">Skip this step</button>
+              <button class="btn btn-secondary" onclick="goToStep(0)">← Back</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="step2" style="display:none;">
+            <h2>Step 3 — Goals &amp; Actions</h2>
+            <p class="step-subtitle">Share what you've done and what you hope to achieve. You will be asked 3 questions via pop-up prompts. You can leave any answer blank to skip it.</p>
+            <ul class="question-list">
+              <li>Have you participated in any local community events/projects?</li>
+              <li>What problems would you like solved first in your community?</li>
+              <li>What is your expectation for your city in the next 5–10 years?</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runStep(2)">Start Step 3 →</button>
+              <button class="btn btn-secondary" onclick="skipStep(2)">Skip this step</button>
+              <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+            </div>
+          </div>
+
+          <!-- All done message -->
+          <div id="stepDone" style="display:none;text-align:center;padding:1rem 0;">
+            <div style="font-size:3rem;margin-bottom:0.5rem;">🌿</div>
+            <h2 style="color:var(--primary);margin-bottom:0.5rem;">Profile Complete!</h2>
+            <p style="color:var(--on-secondary-container);font-size:0.9rem;max-width:340px;margin:0 auto 1.2rem;">
+              Your SDG&nbsp;11 profile is fully built. You can revisit any step
+              using the pills above to update your information.
+            </p>
+            <button class="btn btn-secondary" onclick="goToStep(0)">Edit Step 1</button>
+            <button class="btn btn-secondary" onclick="goToStep(1)" style="margin-left:0.5rem;">Edit Step 2</button>
+            <button class="btn btn-secondary" onclick="goToStep(2)" style="margin-left:0.5rem;">Edit Step 3</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Profile Card -->
+        <div>
+          <div class="profile-card">
+            <div class="profile-avatar" id="avatarInitials">?</div>
+            <p class="profile-name" id="dispName">Your Name</p>
+            <p class="profile-role" id="dispRole">SDG 11 Citizen</p>
+
+            <!-- Step 1 profile section -->
+            <div class="profile-section" id="sec0">
+              <hr class="profile-divider">
+              <span class="section-tag">Personal Details</span>
+              <div class="profile-field" id="d_name" style="display:none">
+                <div class="field-key">Full Name</div>
+                <div class="field-val" id="dv_name"></div>
+              </div>
+              <div class="profile-field" id="d_profession" style="display:none">
+                <div class="field-key">Profession</div>
+                <div class="field-val" id="dv_profession"></div>
+              </div>
+              <div class="profile-field" id="d_age" style="display:none">
+                <div class="field-key">Age</div>
+                <div class="field-val" id="dv_age"></div>
+              </div>
+              <div class="profile-field" id="d_city" style="display:none">
+                <div class="field-key">City</div>
+                <div class="field-val" id="dv_city"></div>
+              </div>
+            </div>
+
+            <!-- Step 2 profile section -->
+            <div class="profile-section" id="sec1">
+              <hr class="profile-divider">
+              <span class="section-tag green">SDG 11 Awareness</span>
+              <div class="profile-field" id="d_familiar" style="display:none">
+                <div class="field-key">SDG 11 Familiarity</div>
+                <div class="field-val" id="dv_familiar"></div>
+              </div>
+              <div class="profile-field" id="d_heard" style="display:none">
+                <div class="field-key">First heard about SDG 11</div>
+                <div class="field-val" id="dv_heard"></div>
+              </div>
+              <div class="profile-field" id="d_news" style="display:none">
+                <div class="field-key">News Sources</div>
+                <div class="field-val" id="dv_news"></div>
+              </div>
+            </div>
+
+            <!-- Step 3 profile section -->
+            <div class="profile-section" id="sec2">
+              <hr class="profile-divider">
+              <span class="section-tag amber">Goals &amp; Actions</span>
+              <div class="profile-field" id="d_events" style="display:none">
+                <div class="field-key">Community Participation</div>
+                <div class="field-val" id="dv_events"></div>
+              </div>
+              <div class="profile-field" id="d_problems" style="display:none">
+                <div class="field-key">Priority Problems</div>
+                <div class="field-val" id="dv_problems"></div>
+              </div>
+              <div class="profile-field" id="d_expect" style="display:none">
+                <div class="field-key">5–10 Year Expectation</div>
+                <div class="field-val" id="dv_expect"></div>
+              </div>
+            </div>
+
+            <!-- Empty state hint -->
+            <div id="emptyHint" style="color:var(--on-secondary-container);font-size:0.85rem;margin-top:0.5rem;line-height:1.6;">
+              Complete the steps on the left to build your profile here.
+            </div>
+          </div>
+
+          <!-- Completion banner -->
+          <div class="complete-banner" id="completeBanner">
+            <span class="complete-icon">🎉</span>
+            <span>Profile complete — thanks for joining Towards Utopia!</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>Student Details: Amogh Bajracharya (Student 4) — Web Design &amp; Development</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3 class="visually-hidden">hidden</h3>
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+            <li><a href="validation_ST4.html">Validation</a></li>
+            <li><a href="pageEditor_ST4.html#compliance">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ── Profile data store ── */
+      var profile = {
+        name: '', profession: '', age: '', city: '',
+        familiar: '', heard: '', news: '',
+        events: '', problems: '', expect: ''
+      };
+
+      /* Track completion: null = untouched, true = done, false = skipped */
+      var stepStatus = [null, null, null];
+
+      /* ── Step definitions: each entry is { key, question } ── */
+      var stepQuestions = [
+        [
+          { key: 'name',       question: 'Step 1 of 3 — Personal Details\n\nWhat is your full name?\n(Leave blank to skip)' },
+          { key: 'profession', question: 'Step 1 of 3 — Personal Details\n\nWhat is your profession?\n(Leave blank to skip)' },
+          { key: 'age',        question: 'Step 1 of 3 — Personal Details\n\nHow old are you?\n(Leave blank to skip)' },
+          { key: 'city',       question: 'Step 1 of 3 — Personal Details\n\nWhich city do you live in?\n(Leave blank to skip)' }
+        ],
+        [
+          { key: 'familiar', question: 'Step 2 of 3 — SDG 11 Awareness\n\nHow familiar are you with SDG 11 (Sustainable Cities & Communities)?\n(Leave blank to skip)' },
+          { key: 'heard',    question: 'Step 2 of 3 — SDG 11 Awareness\n\nWhere did you first hear about SDG 11?\n(Leave blank to skip)' },
+          { key: 'news',     question: 'Step 2 of 3 — SDG 11 Awareness\n\nWhere do you get news about urban and environmental issues?\n(Leave blank to skip)' }
+        ],
+        [
+          { key: 'events',   question: 'Step 3 of 3 — Goals & Actions\n\nHave you participated in any local community events or projects?\n(Leave blank to skip)' },
+          { key: 'problems', question: 'Step 3 of 3 — Goals & Actions\n\nWhat problems would you like solved first in your community?\n(Leave blank to skip)' },
+          { key: 'expect',   question: 'Step 3 of 3 — Goals & Actions\n\nWhat is your expectation for your city in the next 5–10 years?\n(Leave blank to skip)' }
+        ]
+      ];
+
+      /* ── Run a step: fire prompt() for each question in sequence ── */
+      function runStep(stepIdx) {
+        var questions = stepQuestions[stepIdx];
+        var anyAnswered = false;
+
+        for (var i = 0; i < questions.length; i++) {
+          var q = questions[i];
+          /* prompt() returns null if user clicks Cancel, '' if blank */
+          var answer = prompt(q.question);
+
+          /* null = user hit Cancel — treat as skipping remaining prompts in this step */
+          if (answer === null) { break; }
+
+          var trimmed = answer.trim();
+          if (trimmed !== '') {
+            profile[q.key] = trimmed;
+            anyAnswered = true;
+          }
+        }
+
+        stepStatus[stepIdx] = true;
+        renderProfile();
+        advanceFromStep(stepIdx);
+      }
+
+      /* ── Skip a step entirely ── */
+      function skipStep(stepIdx) {
+        stepStatus[stepIdx] = false;
+        renderProfile();
+        advanceFromStep(stepIdx);
+      }
+
+      /* ── Move to the next untouched step, or show done screen ── */
+      function advanceFromStep(stepIdx) {
+        var next = -1;
+        for (var i = stepIdx + 1; i < 3; i++) {
+          if (stepStatus[i] === null) { next = i; break; }
+        }
+        if (next !== -1) {
+          showStep(next);
+        } else if (stepStatus.every(function(s){ return s !== null; })) {
+          showStep(3);
+        }
+      }
+
+      /* ── Helpers ── */
+      function initials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(function(w){ return w[0]; }).join('').toUpperCase().slice(0, 2);
+      }
+
+      /* ── Update progress bar & pills ── */
+      function updateProgress() {
+        var total = 0, filled = 0;
+        var allKeys = Object.keys(profile);
+        allKeys.forEach(function(k){ total++; if (profile[k]) filled++; });
+        var pct = Math.round((filled / total) * 100);
+
+        document.getElementById('progressBar').style.width = pct + '%';
+
+        var activeStep = stepStatus.indexOf(null);
+        if (activeStep === -1) activeStep = 2;
+
+        document.getElementById('progressText').textContent =
+          pct + '% complete — ' +
+          (stepStatus.every(function(s){ return s !== null; })
+            ? 'All steps done!'
+            : 'Step ' + (activeStep + 1) + ' of 3');
+
+        /* Pill states */
+        for (var i = 0; i < 3; i++) {
+          var pill = document.getElementById('pill' + i);
+          pill.className = 'step-pill';
+          if      (stepStatus[i] === true)  pill.classList.add('done');
+          else if (stepStatus[i] === false) pill.classList.add('skipped');
+          else                              pill.classList.add('idle');
+        }
+
+        /* Completion banner */
+        if (stepStatus.every(function(s){ return s !== null; })) {
+          document.getElementById('completeBanner').classList.add('visible');
+        }
+      }
+
+      /* ── Show/hide a single field in the profile card ── */
+      function renderField(fieldId, valId, value) {
+        var block = document.getElementById(fieldId);
+        var display = document.getElementById(valId);
+        if (value) {
+          block.style.display = 'block';
+          display.textContent = value;
+        } else {
+          block.style.display = 'none';
+        }
+      }
+
+      /* ── Re-render the full profile card ── */
+      function renderProfile() {
+        /* Avatar & header */
+        document.getElementById('avatarInitials').textContent = initials(profile.name) || '?';
+        document.getElementById('dispName').textContent = profile.name || 'Your Name';
+        document.getElementById('dispRole').textContent =
+          (profile.profession && profile.city)
+            ? profile.profession + ' · ' + profile.city
+            : profile.profession || profile.city || 'SDG 11 Citizen';
+
+        /* Step 1 fields */
+        renderField('d_name',       'dv_name',       profile.name);
+        renderField('d_profession', 'dv_profession', profile.profession);
+        renderField('d_age',        'dv_age',        profile.age ? profile.age + ' years old' : '');
+        renderField('d_city',       'dv_city',       profile.city);
+
+        /* Step 2 fields */
+        renderField('d_familiar', 'dv_familiar', profile.familiar);
+        renderField('d_heard',    'dv_heard',    profile.heard);
+        renderField('d_news',     'dv_news',     profile.news);
+
+        /* Step 3 fields */
+        renderField('d_events',   'dv_events',   profile.events);
+        renderField('d_problems', 'dv_problems', profile.problems);
+        renderField('d_expect',   'dv_expect',   profile.expect);
+
+        /* Reveal profile sections for completed/skipped steps */
+        for (var i = 0; i < 3; i++) {
+          var sec = document.getElementById('sec' + i);
+          if (stepStatus[i] !== null) {
+            sec.classList.add('visible');
+          } else {
+            sec.classList.remove('visible');
+          }
+        }
+
+        /* Hide empty-state hint once any step is touched */
+        var anyDone = stepStatus.some(function(s){ return s !== null; });
+        document.getElementById('emptyHint').style.display = anyDone ? 'none' : 'block';
+
+        updateProgress();
+      }
+
+      /* ── Step navigation ── */
+      var currentStep = 0;
+
+      function showStep(idx) {
+        for (var i = 0; i < 3; i++) {
+          document.getElementById('step' + i).style.display = 'none';
+        }
+        document.getElementById('stepDone').style.display = 'none';
+
+        if (idx < 3) {
+          document.getElementById('step' + idx).style.display = 'block';
+          currentStep = idx;
+          /* Mark active pill for untouched steps */
+          for (var j = 0; j < 3; j++) {
+            var p = document.getElementById('pill' + j);
+            if (j === idx && stepStatus[j] === null) {
+              p.className = 'step-pill active';
+            }
+          }
+        } else {
+          document.getElementById('stepDone').style.display = 'block';
+        }
+      }
+
+      function goToStep(idx) {
+        showStep(idx);
+      }
+
+      /* ── Init ── */
+      showStep(0);
+      renderProfile();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor - Student 1</title>
+    <style>
+      :root {
+        --bg-color: #f9f9fb;
+        --text-color: #333;
+        --heading-color: #1a1a2e;
+        --link-color: #2563eb;
+        --border-color: #cbd5e1;
+        --table-header: #e2e8f0;
+        --box-bg: #ffffff;
+        --font-main:
+          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      body {
+        font-family: var(--font-main);
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--heading-color);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      h1 {
+        border-bottom: 2px solid var(--heading-color);
+      }
+      h3 {
+        border-bottom: none;
+      }
+
+      a {
+        color: var(--link-color);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        background-color: var(--box-bg);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 1.5rem 2rem;
+        align-items: start;
+      }
+
+      header {
+        grid-column: 1 / -1;
+      }
+
+      /* Table of Contents */
+      .toc {
+        background-color: #f1f5f9;
+        padding: 1.5rem;
+        border-radius: 6px;
+        margin-bottom: 0;
+        position: sticky;
+        top: 1.5rem;
+        grid-column: 1;
+      }
+      .toc ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      .toc li {
+        margin-bottom: 0.5rem;
+      }
+
+      .content-area {
+        grid-column: 2;
+        min-width: 0;
+      }
+
+      @media (max-width: 980px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+          grid-column: 1;
+          margin-bottom: 1.5rem;
+        }
+
+        .content-area {
+          grid-column: 1;
+        }
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border-color);
+        padding: 0.75rem;
+        text-align: left;
+      }
+      th {
+        background-color: var(--table-header);
+        font-weight: 600;
+      }
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      /* Callout boxes */
+      .callout {
+        background-color: #f3f4f6;
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 8px;
+      }
+
+      code {
+        background-color: #f1f5f9;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Page Editor Report</h1>
+        <div class="callout">
+          <p><strong>Student Name:</strong> Anmol Basnet (Student 1)</p>
+          <p>
+            <strong>Role:</strong> Lead Developer for Core Infrastructure & Key
+            Pages (Template, Home Page, Gallery, Content ST1)
+          </p>
+        </div>
+
+        <p><strong>Completed Tasks:</strong></p>
+        <ul>
+          <li>
+            Set up the core <code>template.html</code> structure used across the
+            site.
+          </li>
+          <li>
+            Developed <code>style.css</code> to handle site-wide design
+            tokens and utilities.
+          </li>
+          <li>Built the dynamic <code>home.html</code> landing page.</li>
+          <li>
+            Designed and implemented the interactive
+            <code>gallery.html</code> page.
+          </li>
+          <li>
+            Authored and styled the educational
+            <code>content_ST1.html</code> page focusing on Sustainable Cities.
+          </li>
+        </ul>
+      </header>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <h2>Table of Contents</h2>
+        <ul>
+          <li>
+            <a href="#technical-descriptions">1. Technical Descriptions</a>
+          </li>
+          <li>
+            <a href="#reflective-compliance">2. Reflective and Compliance
+              Sections</a>
+          </li>
+          <li>
+            <a href="#contribution-log">3. Group Meetings and Contribution
+              Log</a>
+          </li>
+          <li><a href="#live-links">4. Live Pages & Validation Links</a></li>
+          <li><a href="#references">5. References</a></li>
+        </ul>
+      </nav>
+
+      <div class="content-area">
+
+        <section id="technical-descriptions">
+          <h2>1. Technical Descriptions</h2>
+
+          <h3>
+            Template & Global CSS (<code>template.html</code> &
+            <code>style.css</code>)
+          </h3>
+          <h4>HTML</h4>
+          <p>
+            I built the base structure once in <code>template.html</code> so all
+            team pages follow the same layout. The page uses semantic landmarks:
+            <code>header</code>, <code>nav</code>, <code>main</code>, and
+            <code>footer</code>. This made integration easier for everyone
+            because
+            each student only had to replace the content area.
+          </p>
+          <h4>CSS</h4>
+          <p>
+            In <code>style.css</code>, I created global tokens in
+            <code>:root</code> for colors, spacing, and typography. I used these
+            variables across all components to keep visual consistency. Shared
+            classes for navigation, buttons, cards, grids, and spacing helped us
+            avoid repeated styling in each file.
+          </p>
+          <h4>JS</h4>
+          <p>
+            No JavaScript was required for the base template. It was
+            intentionally
+            kept lightweight so each page can add script only when needed.
+          </p>
+          <h4>Accessibility</h4>
+          <p>
+            The template uses semantic layout and consistent heading order to
+            support keyboard and screen-reader navigation. Reusing one shared
+            structure also reduces accessibility inconsistencies between pages.
+          </p>
+          <h4>Link to the page</h4>
+          <p>
+            <a href="template.html" target="_blank"
+              rel="noopener noreferrer">Open
+              <code>template.html</code></a>
+          </p>
+
+          <h3>
+            Home Page (<code>home.html</code>)
+            <a
+              href="validation_ST1.html#val-home"
+              target="_blank"
+              style="font-size: 0.8em; margin-left: 10px">(View Validation
+              Evidence)</a>
+          </h3>
+          <h4>HTML</h4>
+          <p>
+            The page is divided into clear sections: hero, mission cards, and a
+            gallery of pillars. I used heading hierarchy carefully so the page
+            has
+            a readable structure. Each card and gallery block has descriptive
+            text
+            and image metadata.
+          </p>
+          <h4>CSS</h4>
+          <p>
+            Home uses both global classes and page-specific styles. The hero
+            uses
+            layered background + overlay for contrast. The card area and gallery
+            use responsive grid layouts so content adapts cleanly on different
+            screen sizes.
+          </p>
+          <h4>JS</h4>
+          <p>
+            This page does not depend on custom JavaScript for core behavior.
+            Interaction is mainly driven by hover/focus CSS states.
+          </p>
+          <h4>Accessibility</h4>
+          <p>
+            I ensured all images have meaningful <code>alt</code> text, contrast
+            is readable over photography, and navigation links are keyboard
+            reachable. The sectioning and heading flow were kept semantic.
+          </p>
+          <h4>Links</h4>
+          <p>
+            <a href="validation_ST1.html#val-home" target="_blank"
+              rel="noopener noreferrer">Validation:
+              <code>validation_ST1.html#val-home</code></a>
+          </p>
+          <p>
+            <a href="home.html" target="_blank" rel="noopener noreferrer">Page:
+              <code>home.html</code></a>
+          </p>
+
+          <h3>
+            Gallery Page (<code>gallery.html</code>)
+            <a
+              href="validation_ST1.html#val-gallery"
+              target="_blank"
+              style="font-size: 0.8em; margin-left: 10px">(View Validation
+              Evidence)</a>
+          </h3>
+          <h4>HTML</h4>
+          <p>
+            The gallery is built as repeatable content items with clear labels,
+            category text, and image descriptions. I also included modal markup
+            for expanded content so users can inspect each item in detail.
+          </p>
+          <h4>CSS</h4>
+          <p>
+            I used responsive CSS Grid for the layout and added hover/focus
+            states
+            to communicate interactivity. Modal styling includes overlay,
+            layering
+            control, and responsive fallback for smaller screens.
+          </p>
+          <h4>JS</h4>
+          <p>
+            JavaScript handles item hover class toggling and modal open/close
+            behavior. Keyboard-friendly closing behavior was also considered so
+            the interaction is not mouse-only.
+          </p>
+          <h4>Accessibility</h4>
+          <p>
+            Gallery items include descriptive text and image alternatives. Focus
+            states are visible, and modal interaction is structured to be usable
+            with keyboard navigation.
+          </p>
+          <h4>Links</h4>
+          <p>
+            <a href="validation_ST1.html#val-gallery" target="_blank"
+              rel="noopener noreferrer">Validation:
+              <code>validation_ST1.html#val-gallery</code></a>
+          </p>
+          <p>
+            <a href="gallery.html" target="_blank"
+              rel="noopener noreferrer">Page:
+              <code>gallery.html</code></a>
+          </p>
+
+          <h3>
+            Content Page ST1 (<code>content_ST1.html</code>)
+            <a
+              href="validation_ST1.html#val-content-st1"
+              target="_blank"
+              style="font-size: 0.8em; margin-left: 10px">(View Validation
+              Evidence)</a>
+          </h3>
+          <h4>HTML</h4>
+          <p>
+            This page is structured as long-form educational content with
+            clearly
+            separated sections, subsection anchors, and supporting media. I used
+            semantic tags and consistent heading levels to keep the document
+            easy
+            to scan.
+          </p>
+          <h4>CSS</h4>
+          <p>
+            Readability was the main focus. I set comfortable text width and
+            line
+            spacing, and used a sticky side navigation so users can jump between
+            sections while reading. Spacing and border accents are used to break
+            up dense content.
+          </p>
+          <h4>JS</h4>
+          <p>
+            No page-specific JavaScript was required here. The internal
+            navigation
+            behavior is handled through semantic anchor linking.
+          </p>
+          <h4>Accessibility</h4>
+          <p>
+            The page uses semantic layout, descriptive imagery, and
+            keyboard-safe
+            internal links. Scroll positioning was adjusted so section headings
+            are
+            not hidden behind fixed navigation.
+          </p>
+          <h4>Links</h4>
+          <p>
+            <a href="validation_ST1.html#val-content-st1" target="_blank"
+              rel="noopener noreferrer">Validation:
+              <code>validation_ST1.html#val-content-st1</code></a>
+          </p>
+          <p>
+            <a href="content_ST1.html" target="_blank"
+              rel="noopener noreferrer">Page:
+              <code>content_ST1.html</code></a>
+          </p>
+        </section>
+
+        <section id="reflective-compliance">
+          <h2>2. Reflective and Compliance Sections</h2>
+
+          <h3>Challenges and Lessons Learned</h3>
+          <p>
+            One key challenge was balancing visual quality and responsiveness
+            across different page types. For example, the Gallery needed smooth
+            interaction and stable image proportions at the same time. I solved
+            this by refining the grid rules and using <code>object-fit</code>
+            consistently. Another lesson was planning CSS scope early, because
+            page-specific styles can conflict with global styles if naming and
+            structure are not controlled.
+          </p>
+
+          <h3 id="accessibility">Accessibility</h3>
+          <p>
+            Accessibility was treated as a core requirement in all my pages. I
+            used descriptive <code>alt</code> text, semantic landmarks, readable
+            contrast, and visible focus states. Interactive controls were
+            checked
+            for keyboard access, and heading flow was kept logical so assistive
+            technology can parse page structure correctly.
+          </p>
+
+          <h3>JANET Regulations compliance</h3>
+          <p>
+            The pages remain compliant with JANET and academic use expectations.
+            Content is educational and non-commercial, and sources are
+            attributed
+            where relevant. No harmful or prohibited material is intentionally
+            included, and copyright-safe image usage was prioritized.
+          </p>
+        </section>
+
+        <section id="contribution-log">
+          <h2>3. Group Meetings and Contribution Log</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Meeting</th>
+                <th>Date &amp; Time</th>
+                <th>Format</th>
+                <th>Objective</th>
+                <th>Attended</th>
+                <th>Your Individual Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>23 March 2026</td>
+                <td>In-person</td>
+                <td>Initial Project Briefing & Work Allocation</td>
+                <td>Yes</td>
+                <td>
+                  Volunteered for core template setup, global styles, and ST1
+                  content responsibilities.
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>25 March 2026</td>
+                <td>Online (Teams)</td>
+                <td>Design System & Theme Agreement</td>
+                <td>Yes</td>
+                <td>
+                  Presented the first version of <code>style.css</code>
+                  including
+                  color palette and typography tokens for team approval.
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>26 March 2026</td>
+                <td>In-person</td>
+                <td>Template Delivery & Integration</td>
+                <td>Yes</td>
+                <td>
+                  Distributed <code>template.html</code> to the team. Guided
+                  peers
+                  on how to inject their content sections into the template
+                  structure.
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>27 March 2026</td>
+                <td>Online (Teams)</td>
+                <td>Contract Signing</td>
+                <td>Yes</td>
+                <td>
+                  I signed the group contract with all members present and
+                  confirmed my responsibilities for Template, Home, Gallery, and
+                  Content ST1 deliverables.
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>28 March 2026</td>
+                <td>In-person</td>
+                <td>Gallery Implementation & Accessibility Audit</td>
+                <td>Yes</td>
+                <td>
+                  Showcased the CSS grid in <code>gallery.html</code>. Led an
+                  accessibility audit checking for missing alt text across all
+                  pages.
+                </td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>2 April 2026</td>
+                <td>Online (Teams)</td>
+                <td>Final Validation & Pre-Submission Quality Check</td>
+                <td>Yes</td>
+                <td>
+                  Checked HTML/CSS through W3C validators for my active pages.
+                  Shared validation logs to compile into our individual reports.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="live-links">
+          <h2>4. Organization and Navigation (Live Pages)</h2>
+          <p>
+            Below are links to the live pages I developed. They will open in a
+            new
+            browser tab.
+          </p>
+          <ul>
+            <li>
+              <a href="home.html" target="_blank" rel="noopener noreferrer">Home
+                Page</a>
+            </li>
+            <li>
+              <a href="gallery.html" target="_blank"
+                rel="noopener noreferrer">Gallery Page</a>
+            </li>
+            <li>
+              <a href="content_ST1.html" target="_blank"
+                rel="noopener noreferrer">Content Page ST1 (Sustainable
+                Cities)</a>
+            </li>
+          </ul>
+          <p><strong>Validation Reports:</strong></p>
+          <ul>
+            <li>
+              <a
+                href="validation_ST1.html"
+                target="_blank"
+                rel="noopener noreferrer">Student 1 Validation Page</a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="references">
+          <h2>5. References</h2>
+          <ul>
+
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=600&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=600&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=1200&auto=format&fit=crop"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=1200&auto=format&fit=crop</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1200&auto=format&fit=crop"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1200&auto=format&fit=crop</a>
+            </li>
+            <li>
+              <a
+                href="https://unsplash.com/s/photos/electric-tram-city"
+                target="_blank"
+                rel="noopener noreferrer">https://unsplash.com/s/photos/electric-tram-city</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+            <li>
+              <a
+                href="https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=800&q=80"
+                target="_blank"
+                rel="noopener noreferrer">https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=800&q=80</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

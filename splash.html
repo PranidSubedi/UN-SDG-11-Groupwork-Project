@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- using meta refresh to redirect to home-->
+    <!-- <meta http-equiv="refresh" content="4; url=home.html"> -->
+    <title>Splash Screen</title>
+    <link rel="stylesheet" href="style.css" >
+    <style>
+        /** importing the font**/  
+        @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');     
+        html, body{
+            margin: 0px 0px 0px 0px; /**Removing the margins**/
+            height:100%;
+        }
+        body{
+             background-image: url("images/edit1.jpg");/**Setting Background Image**/
+             background-size: cover;/**setting image size to cover so that the whole image is visible**/
+        }
+        .main-div{
+           
+            width: 100%;
+            height: 100%;
+            margin: 0px 0px 0px 0px;
+            /** Making the grid**/
+            display: grid;
+            grid-template-columns: 13% 38% 2% 20% 3.7% 8.3% 5% 10%;
+            grid-template-rows: 5% 13% 14% 15% 10% 10% 10% 10% 6% 7% ;
+
+        }
+        /**Styling each word of webaite title**/
+        #towards{
+            /** Slotting in the grid boxes**/
+            grid-column: 2;
+            grid-row: 3;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 130px;
+            font-weight: 900;
+            padding: 0px;
+            margin: 0px;
+            color: var(--font-headline);
+        }
+        #Utop{            
+            grid-column: 3;
+            grid-row: 4;
+            font-family: 'Epilogue', sans-serif;
+            font-weight: 900;
+            font-size: 130px;
+            padding-right: 100px;
+            margin: 0px;
+            color: var(--font-headline);
+        }
+        #a{            
+            grid-column: 7;
+            grid-row: 4;
+            font-family: 'Epilogue', sans-serif;
+            font-weight: 900;
+            font-size: 130px;
+            padding: 0px;
+            margin: 0px;
+            color: var(--font-headline);
+        }
+        /**Styling the subtitle**/
+        .subtitle{
+            grid-column: 2 / span 6;
+            grid-row: 7 / span 2;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 50px;
+            font-weight: bolder;
+            padding: 0px;
+            margin: 0px;
+            color: var( --surface-container-lowest);
+            text-shadow:2px 2px grey ;}
+        .subtitle.second {
+            grid-column: 1 / span 8 ;
+            grid-row: 8;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 50px;
+            font-weight: bolder;
+            padding: 0px;
+            margin: 0px;
+            color: var( --surface-container-lowest);
+            text-shadow:2px 2px grey ;
+            text-align: center;
+        }/**Styling the names**/
+        .name{
+            grid-column: 1 / span 8;
+            grid-row: 10 ;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 20px;
+            padding: 0px;
+            margin: 0px;
+            color: var(--surface-container-highest);
+            text-align: center;
+            font-weight: 500;
+        
+        }
+        /**Creating the animation and putting it in the clocktower**/
+        /**Placing the clockhands in the place inside the clockface**/
+        .clock{
+            width: 96px;
+            height: 100px;
+            grid-column: 6;
+            grid-row: 3;
+            justify-content: center;
+            position: relative;
+        }
+        .clockface{
+            width: 100%;
+            height: 100%;
+        }
+        .clockhand1{
+            position: absolute;
+            height: 25%;
+            bottom: 50%;               
+            left: 48%;
+
+        }
+        .clockhand2{
+            position: absolute;
+            height: 30%;
+            bottom: 50%;               
+            left: 48%;
+            transform: rotate(30deg);
+            transform-origin: bottom;
+            animation: tickminutehand 5s steps(1) 1;/**Using the tickminutehand keyframes for 5 seconds with time function steps() once**/
+            
+        /**Rotating the clockhand by 30deg every second**/
+        }
+        @keyframes tickminutehand {
+            0%{transform: rotate(30deg);}
+            20%{transform: rotate(60deg);}
+            40%{transform: rotate(90deg);}
+            60%{transform: rotate(120deg);}
+            80%{transform: rotate(150deg);}
+            100%{transform: rotate(180deg);}
+        }
+        /**Styling the skip button**/
+        button{
+            background: none;
+            padding: 0;
+            box-shadow: none;
+            border:none;
+            width: 100px;
+            height: 60px;
+        }
+        #skip:hover{
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        /**Placing the entering site and skip button**/
+        #enteringsite{
+            grid-row: 1;
+            grid-column: 7 / span 2;
+            font-family: 'Epilogue', sans-serif;
+            text-align: center;
+            padding: 1rem;
+        }
+        #skip{
+            grid-row: 2;
+            grid-column: 8;
+        }
+    </style>
+    <script>
+        let count= 4;/**Settig the count global variable which is displayed in the entering site element**/
+        function gotohome() {
+            window.location.href = "home.html";/**Sets the location to home.html when called**/
+        }
+        function tickthetimer(){           
+            if (count > 1){
+            count--;
+            document.getElementById("enteringsite").textContent= "Entering Site in "+ count;}/**If the count is more than one it decrements it and puts it in the entering site element**/
+        }
+        setInterval(tickthetimer,1000);/**Calls the tickthetimer function every second**/
+    </script>
+</head>
+<body>
+    <!--Creating div for the text content of the page-->
+    <div class = "main-div">
+        <h1 id="towards"> TOWARDS </h1>
+        <h1 id="Utop"> utop</h1>
+        <h1 id="a"> a</h1>
+        <h2 class= "subtitle"> Taking steps towards a sustainable tomorrow. </h2>
+        <h2 class= "subtitle second">Together.</h2>
+        <p class = "name"> Pranid Subedi - Arnav Shrestha - Amogh Bajracharya - Anmol Basnet</p>
+        <!--Creating div for the animating content of the page-->
+        <div class="clock">
+            <img src="images/Document.png"  class="clockface" alt="Clockface">
+            <img src="images/Layer1.png"  class="clockhand1" alt="Hour hand">
+            <img src="images/Layer1.png"  class="clockhand2" alt="Minute Hand">
+        </div>
+        <!--Creating element for the skip button and entering site text-->
+        <button id="skip" onclick="gotohome()"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="transform: rotate(90deg)"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20V4m0 0l6 6m-6-6l-6 6"/></svg>  </button> 
+        <p id="enteringsite">Entering Site in 4</p>
+        </div>
+    
+</body>
+</html>

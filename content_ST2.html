@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    
+    <title>Towards Utopia | Inclusivity</title>
+
+    
+    <link rel="stylesheet" href="style.css" >
+    <style>
+      section{
+        margin: 1.5rem;
+      }
+      /**Altering The button from global CSS**/
+      .btn{
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 1rem;
+            position: fixed;/**Keeping the button fixed on the bottom right so that it is visible throughout the page**/
+            right:20px;
+            bottom:20px;
+            text-align: center;
+        }
+        .btn:hover{
+          background-color: var(--primary-container);
+        }
+        /***Creating 1x2 grid layout for the main-contents***/
+        .main-content{
+          display:grid;
+          grid-template-columns: auto auto;
+          margin-top: 2rem;
+        }
+        /***Styling the internal navigation bar and placing it in its grid**/
+        .main-content nav{
+          grid-column: 1;
+          position: sticky;/**Using sticky position so that thee nav bar is visible throughout the div**/
+          top: 5rem;
+          align-self: start;
+          margin-right:0.8rem;
+        }
+
+        /**Styling the text and anchors of internal navbar**/
+      .main-content nav p {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--on-secondary-container);
+        margin-bottom: var(--spacing-8);
+        padding-bottom: var(--spacing-4);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .main-content nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;/**Creating flexbox for the  ul tag for responsiveness**/
+        flex-direction: column;/**Putting them vertically**/
+        gap: var(--spacing-2);
+      }
+
+      .main-content nav ul a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        text-decoration: none;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+        padding: var(--spacing-2) var(--spacing-4);
+        line-height: 1.4;
+        opacity: 0.8;
+      }
+
+      .main-content nav ul a:hover {
+        color: var(--primary);
+        background-color: var(--surface-container);
+        opacity: 1;
+      }
+      /**Styling and placing the paragraphs of main contents**/
+        .main-content .paragraphs{
+          grid-column: 2;
+          max-width: 90%;
+        }
+        /***Styling Individual quotes**/
+        .quote{
+          width:90%;
+          background-color: var(--secondary-container);
+          font-size: 1rem;
+          color:var(--on-surface);
+          justify-self: left;
+          padding:1rem;
+          border-left: 3px solid var(--primary);
+        }
+        /**Styling the individual images**/
+        img{
+          border: 2px solid var(--deep-blue);
+          box-shadow: 0.5rem 0.5rem var(--on-secondary-container) ;
+        }
+        /**Creating a hidden element for rectifying the validator error**/
+        .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+        
+        
+    </style>
+  </head>
+  <body class="bg-background">
+    <!--Navbar-->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+            <a href="home.html" class="active">Home</a><!--Setting Home as active-->
+            <a href="ais.html">Action Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+            
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main
+      style="
+        padding-top: 8rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+      "
+    >
+    <!--Elements that explain the content of the page-->
+      <h1  class="text-huge" style="color: var(--deep-blue)">
+        INCLUSIVE <br><span style="color:var(--primary)"> CITIES.</span>
+      </h1>           
+      <!--Inline styling for one use styles-->
+      <p style="margin-top: 2rem; max-width: 800px; border-left: 2px solid var(--primary); padding-left:30px">
+        What use is a city which isn’t for everyone? If everyone isn’t given the same facilities, what pleasure can we derive from the facilities we get? What’s the point of transportation that doesn’t benefit the wheelchair bound?
+        What comes of a city that doesn't treat everyone as equals? What path are we on if basic respect isn't afforded to everyone? 
+        <br>This is an omen for DYSTOPIA.<br>
+        To avoid this, we must make our cities more inclusive and accessible. There are many, many ways to make inclusive cities. Here are a few of them:
+      </p>
+      <p style="margin:2rem 0rem ;font-size: smaller; color: var(--on-surface)"> Written By: Pranid Subedi    -     Student 2    -    SDG11: Sustainable Cities and Communities    -    <span style="color:var(--primary); font-weight: 600;"> Inclusive </span>. Safe . Resilient . Sustainable .</p>
+      <hr>
+      <!--Creating the Go to top button-->
+      <a href="#" class="btn">Go to <br>Top</a>
+      <div class="main-content">
+        <!--creating Internal nav bar-->
+      <nav>
+        <p>Contents</p>
+        <ul>
+        <li><a href="#service">No discrimination in service</a></li>
+        <li><a href="#bigotry">No tolerance for bigotry</a></li>
+        <li><a href="#wheelchair">Accessibility for people with disabilities</a></li>
+        <li><a href="#policy">Inclusive Policymaking</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+      </nav>
+      <!--creating each paragraph-->
+      <div class="paragraphs">
+      <section id="service">
+     <h2 >
+      No discrimination in service.
+     </h2>
+     
+     <img src="images/corruption.jpg" style="height:50%;max-height: 480px; width:50%; max-width: 90%; float:right; margin:1rem;" alt="Person being arrested for taking bribes">
+      
+
+     <p style="margin-top: 2rem; max-width: 800px; ">
+        All cities should aim to make its civic infrastructure in such a way that it doesn't discriminate against anyone.
+        Everyone should be provided with the same services no matter who they are, no matter how "different" they are, no matter how influential they are. 
+        Service should be uniform and of quality. A radical world would ban bias and make favoritism a felony, but that is just not possible. So, service providers must be vigilant 
+        of discrimination in themselves and others. They must not favour those with money, or those who give them money. Corruption is a big example of such discrimination. The image provided is the an example of how to make service non-discriminatory: a person who takes a bribe being arrested.
+     </p>
+    
+    </section>
+    <hr>
+     <section id="bigotry">
+      <h2 >
+      No tolerance for bigotry
+     </h2>
+     <p style="margin-top: 2rem; max-width: 800px; ">
+        A good and sustainable city is a harmonious one. Social harmony is a must for a better tomorrow. There should be mutual respect between everyone. One may not like everyone but 
+        bigotry is not aceptable. According to Miriam Webster, a bigot is a person who strongly and unfairly dislikes or feels hatred toward others based on their group membership.
+        It is the duty of every citizen to push back against bigots and make them face the consequences of their actions. Unanimous shunning of bigotry will minimize it. 
+        It may never really go away, but it will be supressed by bigots if it is socially frowned upon.
+     </p>
+     <p class="quote">Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that
+      <br> <span style="font-weight: 700;">-Martin Luther King Jr.</span>
+     </p>
+     
+     <img src="images/outcast.jpg" style="height:auto; width:auto; max-width: 90%; align-self: center; margin:1rem;" alt="A bigot being outcasted">
+     
+    </section>
+     <hr>
+     <section id="wheelchair">
+      <h2 >
+      Accessibility for people with disabilities
+     </h2>
+     <p style="margin-top: 2rem; max-width: 800px; ">
+        A more actionable way to make cities more inclusive. People with disabilities should be able to access public infrastructure. They are not different from us. They should not be 
+        deprived of basic necessities because of their disabilities. Policies should be made to make every
+        public infrastructure accessible by people with disabilities. For example, buses should have ramps so that people in wheelchairs can easily get in and out of them.
+     </p>
+     <p style="width:55%; justify-self: left;" class="quote">About 1 in 6 people in the world live with a significant disability 
+       <br><span style="font-weight: 700;">-WHO</span>
+     </p> 
+     <img src="images/wheelchair.jpg" style="height:auto; width:auto; max-width: 90%; align-self: center; margin:1rem;" alt="Wheelchair Accessible Vehicle">
+    </section>
+     <hr>
+     <section id="policy">
+      <h2 >
+      Inclusive Policymaking
+     </h2>
+     <p style="margin-top: 2rem; max-width: 800px; ">
+        People from every road of life must have a say on policy that will govern them. Every unique culture, gender or race will have a unique perspective on situations.
+        Each will have different problems and each must be addressed. A policymaker's committe must strive for diversity of voice. It must be a policy in itself that ensures 
+        inclusion of as many perspectives as reasonable. 
+        </p>
+        <img src="images/inclusivegoverment.jpg" style="height:auto; width:auto; max-width: 90%; align-self: center; margin:1rem;" alt="A diverse policy making committe">
+        
+        </section>
+        <hr>
+         <section id="conclusion">
+      <h2 >
+      Conclusion
+     </h2>
+     <p style="margin-top: 2rem; max-width: 800px; ">
+        Building inclusive cities is not a single action, but a continuous commitment to fairness, respect, and accessibility. 
+    From ensuring equal services and rejecting discrimination, to promoting social harmony and designing infrastructure for all, 
+    every step contributes to a more just and livable society. Inclusive policymaking further ensures that no voice is left unheard, 
+    allowing cities to grow in a way that reflects the needs of all their people. 
+    
+    A truly sustainable city is one where everyone belongs, participates, and thrives. By working together to remove barriers 
+    and challenge inequality, we move closer to a future that is not only developed, but equitable for all. 
+    <br>Utopia is not a distant ideal, but something we build through everyday actions and collective responsibility. By choosing inclusion over division and equity over convenience, we take meaningful steps towards a future where cities are not only sustainable, but truly made for everyone.    
+  </p>
+                
+        </section>
+        </div>
+        </div>
+    </main>
+     <!--Filler content to rectify the validator error-->
+    <h3 class="visually-hidden">Footer content</h3>
+    <!--Footer-->
+    <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Pranid Subedi (Student 2) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST2.html#contentst2">Page Editor</a></li>
+            <li><a href="validation_ST2.html#contentst2Val">Validation</a></li>
+            <li><a href="pageEditor_ST2.html#accesscontent">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

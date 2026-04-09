@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Evidence - Student 1</title>
+    <style>
+      :root {
+        --bg-color: #f9f9fb;
+        --text-color: #333;
+        --heading-color: #1a1a2e;
+        --link-color: #2563eb;
+        --border-color: #cbd5e1;
+        --box-bg: #ffffff;
+        --font-main:
+          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      body {
+        font-family: var(--font-main);
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--heading-color);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+      }
+
+      a {
+        color: var(--link-color);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        background-color: var(--box-bg);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      .validation-section {
+        margin-bottom: 3rem;
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+      }
+
+      .screenshot {
+        width: 100%;
+        max-width: 800px;
+        height: auto;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin: 1rem 0;
+        background: #f9f9f9;
+        display: block;
+      }
+
+      .reflection-section {
+        background: #f3f4f6;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-top: 3rem;
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Validation Evidence: W3C Checking</h1>
+        <p><strong>Name:</strong> Anmol Basnet (Student 1)</p>
+        <p>
+          This page provides official validation evidence for my assigned web
+          pages: Home, Gallery, and Content ST1. All pages have been vetted
+          using the W3C Markup Validation Service.
+        </p>
+      </header>
+
+      <main>
+        <section id="val-home" class="validation-section">
+          <h2>1. Home Page (home.html)</h2>
+          <p><strong>Validation Tool:</strong> W3C HTML Validator</p>
+          <p><strong>Result:</strong> Passed. No errors found.</p>
+          <img
+            src="images/home_validate.png"
+            alt="W3C Validation result screenshot for home.html"
+            class="screenshot">
+          <p>
+            <em>Note:</em> Live validator output confirms this page passes with
+            no errors and no warnings.
+          </p>
+        </section>
+
+        <section id="val-gallery" class="validation-section">
+          <h2>2. Gallery Page (gallery.html)</h2>
+          <p><strong>Validation Tool:</strong> W3C HTML Validator</p>
+          <p><strong>Result:</strong> Passed. No errors found.</p>
+          <img
+            src="images/gallery_validate.png"
+            alt="W3C Validation result screenshot for gallery.html"
+            class="screenshot">
+          <p>
+            <em>Note:</em> All image <code>alt</code> tags were successfully
+            verified for proper accessible descriptions.
+          </p>
+        </section>
+
+        <section id="val-content-st1" class="validation-section">
+          <h2>3. Content Page ST1 (content_ST1.html)</h2>
+          <p>
+            <strong>Validation Tool:</strong> W3C HTML Validator & W3C CSS
+            Validator (for inline styles)
+          </p>
+          <p><strong>Result:</strong> Passed. No errors found.</p>
+          <img
+            src="images/content_ST1_validate.png"
+            alt="W3C Validation result screenshot for content_ST1.html"
+            class="screenshot">
+          <p>
+            <em>Note:</em> The nested lists in the sidebar navigation and
+            article content passed structural requirements without issues.
+          </p>
+        </section>
+
+        <section class="reflection-section">
+          <h2>Validation Reflection</h2>
+          <p>
+            The standard validation process was vital for resolving invisible
+            structural issues. During initial checks, I discovered errors
+            regarding unclosed heading tags in the template and a missing
+            element wrapper in the gallery grid. Rectifying these issues taught
+            me how to strictly interpret the W3C error logs and understand the
+            DOM's hierarchy rules. Passing this validation ensures that our
+            semantic markup translates perfectly for assistive technologies,
+            highlighting how precision in web standards leads to better
+            usability and browser compatibility across the board.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-left">
+          <div class="footer-logo">Towards Utopia</div>
+          <div class="footer-text">
+            <p>
+              Student Details: Anmol Basnet (Student 1) - Web Design &amp;
+              Development
+            </p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>SUPPORT</h4>
+            <ul>
+              <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+              <li><a href="validation_ST1.html">Validation</a></li>
+              <li>
+                <a href="pageEditor_ST1.html#accessibility">Accessibility /
+                  Compliance</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

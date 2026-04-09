@@ -1,0 +1,2223 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!-- TEAM MEMBERS: Update your page title here -->
+      <title>Towards Utopia| Sitemap</title>
+
+      <!-- Global CSS linked for all team members -->
+      <link rel="stylesheet" href="style.css">
+      <style>
+         /* =====================================================
+            SITEMAP PAGE — Embedded CSS
+            Aligned with CityRise "Digital Curator" design system:
+              --primary: #496800  (olive green)
+              --surface: #f8fbed
+              --surface-container-highest: #e1e4d7
+              --outline-variant: #c4c9b4
+              --on-surface: #191d15
+              Fonts: Epilogue (headline) + Work Sans (body)
+              Rule: 0px border-radius throughout
+         ===================================================== */
+
+         /* ── Page-level layout: centre heading + SVG ── */
+         .sitemap-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+         }
+
+         /* ── Page heading ── */
+         /* Matches global h1: Epilogue 800, 4rem, letter-spacing -0.02em */
+         .sitemap-heading {
+            font-family: var(--font-headline);
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--on-surface);
+            margin-bottom: 0.5rem;
+            width: 100%;
+         }
+
+         /* ── Introductory subtitle ── */
+         /* Matches global .subtitle / .body-lg */
+         .sitemap-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--on-surface);
+            opacity: 0.65;
+            margin-bottom: 3rem;
+            width: 100%;
+         }
+
+         /* ── SVG wrapper ── */
+         /* Centred block; uses --surface-container-low tonal surface */
+         .sitemap-svg-wrapper {
+            background-color: var(--surface-container-low);
+            padding: 2.5rem;
+            margin: 0 auto 3rem auto;
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+         }
+
+         svg {
+            max-width: 900px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+         }
+
+         /* ── Typography base for all SVG text ── */
+         text {
+            font-family: "Epilogue", "Work Sans", sans-serif;
+            dominant-baseline: central;
+         }
+
+         /* =====================================================
+            SVG NODE COLOURS — matched to CityRise palette
+            
+            Homepage   → primary green  (#496800 fill, #84A93E stroke)
+                         The root node uses the brand's primary colour.
+            
+            Splash     → surface-container-high fill, primary stroke
+                         Entry point; light to contrast the root.
+            
+            Nav pages  → primary-container (#84A93E fill)
+                         Second tier; rich green matches btn-primary hover.
+            
+            Sub-pages  → surface-container-highest (#e1e4d7)
+                         Lightest tier; clearly subordinate, on-surface text.
+            
+            Shared tasks → surface-container (#ecefe2) + outline-variant stroke
+                           Neutral band; distinct from nav but not competing.
+         ===================================================== */
+
+         /* ── Homepage node ── */
+         .node-home-rect {
+            fill: #496800;
+            stroke: #84a93e;
+            stroke-width: 1;
+         }
+         .node-home-label {
+            fill: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            text-anchor: middle;
+         }
+         .node-home-file {
+            fill: rgba(255, 255, 255, 0.65);
+            font-size: 10px;
+            font-weight: 400;
+            text-anchor: middle;
+         }
+
+         /* ── Splash screen node ── */
+         .node-splash-rect {
+            fill: #e6eadc;
+            stroke: #496800;
+            stroke-width: 1;
+         }
+         .node-splash-label {
+            fill: #2d3a10;
+            font-size: 11px;
+            font-weight: 600;
+            text-anchor: middle;
+         }
+
+         /* ── Nav page nodes ── */
+         .node-nav-rect {
+            fill: #84a93e;
+            stroke: #496800;
+            stroke-width: 0.5;
+         }
+         .node-nav-label {
+            fill: #ffffff;
+            font-size: 11px;
+            font-weight: 500;
+            text-anchor: middle;
+         }
+         .node-nav-file {
+            fill: rgba(255, 255, 255, 0.6);
+            font-size: 9px;
+            font-weight: 400;
+            text-anchor: middle;
+         }
+
+         /* ── Sub-page nodes ── */
+         .node-sub-rect {
+            fill: #e1e4d7;
+            stroke: #c4c9b4;
+            stroke-width: 0.5;
+         }
+         .node-sub-label {
+            fill: #2d3a10;
+            font-size: 10px;
+            font-weight: 500;
+            text-anchor: middle;
+         }
+         .node-sub-file {
+            fill: rgba(45, 58, 16, 0.5);
+            font-size: 9px;
+            font-weight: 400;
+            text-anchor: middle;
+         }
+
+         /* ── All-student shared task nodes (Page Editor, Validation) ── */
+         .node-task-rect {
+            fill: #ecefe2;
+            stroke: #c4c9b4;
+            stroke-width: 0.5;
+         }
+         .node-task-label {
+            fill: #3b4a1a;
+            font-size: 10px;
+            font-weight: 500;
+            text-anchor: middle;
+         }
+         .node-task-file {
+            fill: rgba(59, 74, 26, 0.5);
+            font-size: 9px;
+            font-weight: 400;
+            text-anchor: middle;
+         }
+
+         /* ── Hover states ── */
+         #splash-screen rect,
+         #homepage rect,
+         #nav-gallery rect,
+         #nav-ais rect,
+         #nav-profile rect,
+         #nav-feedback rect,
+         #nav-team rect,
+         #nav-sitemap rect {
+            transition:
+               opacity 0.2s ease,
+               stroke-width 0.2s ease;
+            cursor: pointer;
+         }
+         #splash-screen:hover rect,
+         #homepage:hover rect,
+         #nav-gallery:hover rect,
+         #nav-ais:hover rect,
+         #nav-profile:hover rect,
+         #nav-feedback:hover rect,
+         #nav-team:hover rect,
+         #nav-sitemap:hover rect {
+            opacity: 0.8;
+            stroke-width: 1.5;
+         }
+
+         /* Sub-page and shared-task node hover */
+         #sub-gallery rect,
+         #sub-ais rect,
+         #sub-profile rect,
+         #sub-feedback rect,
+         #sub-team rect,
+         #content-st1 rect,
+         #content-st2 rect,
+         #content-st3 rect,
+         #content-st4 rect,
+         #editor-st1 rect,
+         #editor-st2 rect,
+         #editor-st3 rect,
+         #editor-st4 rect,
+         #validation-st1 rect,
+         #validation-st2 rect,
+         #validation-st3 rect,
+         #validation-st4 rect {
+            transition:
+               opacity 0.2s ease,
+               stroke-width 0.2s ease;
+            cursor: pointer;
+         }
+         #sub-gallery:hover rect,
+         #sub-ais:hover rect,
+         #sub-profile:hover rect,
+         #sub-feedback:hover rect,
+         #sub-team:hover rect,
+         #content-st1:hover rect,
+         #content-st2:hover rect,
+         #content-st3:hover rect,
+         #content-st4:hover rect,
+         #editor-st1:hover rect,
+         #editor-st2:hover rect,
+         #editor-st3:hover rect,
+         #editor-st4:hover rect,
+         #validation-st1:hover rect,
+         #validation-st2:hover rect,
+         #validation-st3:hover rect,
+         #validation-st4:hover rect {
+            opacity: 0.75;
+            stroke-width: 1;
+         }
+         /* ── Focus states (keyboard accessibility — §4.9 of coursework brief) ── */
+         /* Mirrors hover styles so keyboard users get the same visual feedback   */
+         /* as mouse users. tabindex="0" on each <g> makes them Tab-reachable.   */
+         #splash-screen:focus rect,
+         #homepage:focus rect,
+         #nav-gallery:focus rect,
+         #nav-ais:focus rect,
+         #nav-profile:focus rect,
+         #nav-feedback:focus rect,
+         #nav-team:focus rect,
+         #nav-sitemap:focus rect {
+            outline: 3px solid #496800;
+            outline-offset: 3px;
+            opacity: 0.8;
+            stroke: #496800;
+            stroke-width: 2;
+         }
+
+         /* Focus state for sub-page nodes and shared-task nodes */
+         #sub-gallery:focus rect,
+         #sub-ais:focus rect,
+         #sub-profile:focus rect,
+         #sub-feedback:focus rect,
+         #sub-team:focus rect,
+         #content-st1:focus rect,
+         #content-st2:focus rect,
+         #content-st3:focus rect,
+         #content-st4:focus rect,
+         #editor-st1:focus rect,
+         #editor-st2:focus rect,
+         #editor-st3:focus rect,
+         #editor-st4:focus rect,
+         #validation-st1:focus rect,
+         #validation-st2:focus rect,
+         #validation-st3:focus rect,
+         #validation-st4:focus rect {
+            outline: 3px solid #496800;
+            outline-offset: 3px;
+            opacity: 0.75;
+            stroke: #496800;
+            stroke-width: 1.5;
+         }
+
+         /* Remove default browser focus ring on the SVG container itself */
+         svg:focus {
+            outline: none;
+         }
+
+
+         /* =====================================================
+            SVG CONNECTOR STYLES
+            All use --outline-variant (#c4c9b4) — same as global
+            border token — so lines feel native to the palette.
+         ===================================================== */
+
+         /* Primary: homepage → nav tier */
+         .connector-primary {
+            fill: none;
+            stroke: #c4c9b4;
+            stroke-width: 1.5;
+         }
+
+         /* Secondary: nav → sub-page tier */
+         .connector-secondary {
+            fill: none;
+            stroke: rgba(196, 201, 180, 0.6);
+            stroke-width: 1;
+         }
+
+         /* Dashed: shared all-student task band */
+         .connector-task {
+            fill: none;
+            stroke: #84a93e;
+            stroke-width: 1;
+            stroke-dasharray: 3 4;
+            opacity: 0.5;
+         }
+
+         /* ── Section dividers ── */
+         .divider-neutral {
+            fill: none;
+            stroke: #c4c9b4;
+            stroke-width: 1.5;
+            stroke-dasharray: 3 6;
+            opacity: 0.4;
+         }
+         .divider-amber {
+            fill: none;
+            stroke: #84a93e;
+            stroke-width: 1.5;
+            stroke-dasharray: 3 6;
+            opacity: 0.35;
+         }
+
+         /* ── Section band labels ── */
+         .section-label-neutral {
+            fill: #888780;
+            font-size: 9px;
+            font-weight: 600;
+            text-anchor: middle;
+            letter-spacing: 0.06em;
+         }
+         .section-label-amber {
+            fill: #496800;
+            font-size: 9px;
+            font-weight: 600;
+            text-anchor: middle;
+            letter-spacing: 0.06em;
+            opacity: 0.7;
+         }
+
+         /* ── Student attribution labels ── */
+         .student-label {
+            fill: #496800;
+            font-size: 9px;
+            font-weight: 600;
+            text-anchor: middle;
+            letter-spacing: 0.03em;
+            opacity: 0.6;
+         }
+
+         /* ── Legend container ── */
+         .legend-border {
+            fill: #f2f5e7;
+            stroke: #c4c9b4;
+            stroke-width: 1;
+         }
+         .legend-text {
+            fill: #61665c;
+            font-size: 10px;
+            font-weight: 400;
+            text-anchor: start;
+         }
+
+         /* ── Legend connector line samples ── */
+         .legend-line-primary {
+            fill: none;
+            stroke: #c4c9b4;
+            stroke-width: 1.5;
+         }
+         .legend-line-secondary {
+            fill: none;
+            stroke: rgba(196, 201, 180, 0.6);
+            stroke-width: 1;
+         }
+         .legend-line-task {
+            fill: none;
+            stroke: #84a93e;
+            stroke-width: 1;
+            stroke-dasharray: 3 4;
+            opacity: 0.5;
+         }
+
+         /* ── Student assignment key ── */
+         .assignment-text {
+            fill: #496800;
+            font-size: 10px;
+            font-weight: 400;
+            text-anchor: start;
+            opacity: 0.75;
+         }
+
+         /* ── Active nav link ── */
+         .nav-links a[href="sitemap.html"] {
+            opacity: 1;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+         }
+
+         .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+         }
+      </style>
+   </head>
+   <body class="bg-background">
+      <!-- ================= HEADER & NAVIGATION (DO NOT EDIT STRUCTURE) ================= -->
+      <header class="header-main">
+         <nav class="nav-bar">
+            <div class="nav-container w-full">
+               <div class="nav-brand">
+                  <!-- Shared Logo with Accessibility Alt Text -->
+                  Towards Utopia
+               </div>
+               <div class="nav-links">
+                  <a href="home.html">Home</a>
+                  <a href="ais.html">Action Impact Simulator</a>
+                  <a href="gallery.html">Gallery</a>
+                  <a href="profile.html">User Profile</a>
+                  <a href="feedback.html">Feedback</a>
+                  <a href="team.html">Team Page</a>
+                  <a href="sitemap.html" class="active">Sitemap</a>
+               </div>
+            </div>
+         </nav>
+      </header>
+
+      <!-- ================= MAIN CONTENT AREA (YOUR WORK GOES HERE) ================= -->
+      <!-- Standardized padding to ensure content isn't hidden under the fixed header -->
+      <main
+         style="
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            min-height: 80vh;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding-inline: 2rem;
+         "
+      >
+         <!-- TEAM MEMBERS: Start your HTML below this line -->
+
+         <!-- Centred page wrapper — flex column, align-items: center -->
+         <div class="sitemap-page">
+            <!-- Page heading — uses sitemap-specific classes defined above -->
+            <h1 class="sitemap-heading">
+               Website <span style="color: var(--primary)">Sitemap.</span>
+            </h1>
+            <p class="sitemap-subtitle">
+               A visual map of every page and how they connect.
+            </p>
+
+            <!-- SVG wrapper — tonal card surface matching global .card layer -->
+            <div class="sitemap-svg-wrapper">
+               <svg viewBox="0 0 780 730" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                     <!-- ============================================================
+       ARROW MARKER
+  ============================================================ -->
+                     <marker
+                        id="arrow"
+                        viewBox="0 0 10 10"
+                        refX="8"
+                        refY="5"
+                        markerWidth="5"
+                        markerHeight="5"
+                        orient="auto-start-reverse"
+                     >
+                        <path
+                           d="M2 1L8 5L2 9"
+                           fill="none"
+                           stroke="context-stroke"
+                           stroke-width="1.5"
+                           stroke-linecap="round"
+                           stroke-linejoin="round"
+                        />
+                     </marker>
+
+                     <!-- ============================================================
+       TEXT-GAP MASK  (cuts connector lines behind labels)
+  ============================================================ -->
+                     <mask id="text-gaps" maskUnits="userSpaceOnUse">
+                        <rect
+                           x="0"
+                           y="0"
+                           width="780"
+                           height="730"
+                           fill="white"
+                        />
+                        <!-- Splash -->
+                        <rect
+                           x="301"
+                           y="30"
+                           width="78"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Home -->
+                        <rect
+                           x="297"
+                           y="80"
+                           width="87"
+                           height="19"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="313"
+                           y="98"
+                           width="55"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Tier-2 nav labels -->
+                        <rect
+                           x="25"
+                           y="173"
+                           width="43"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="19"
+                           y="189"
+                           width="53"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="118"
+                           y="173"
+                           width="77"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="136"
+                           y="189"
+                           width="39"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="233"
+                           y="173"
+                           width="65"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="240"
+                           y="189"
+                           width="52"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="348"
+                           y="173"
+                           width="57"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="343"
+                           y="189"
+                           width="65"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="472"
+                           y="173"
+                           width="36"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="465"
+                           y="189"
+                           width="49"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="570"
+                           y="173"
+                           width="49"
+                           height="16"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="564"
+                           y="189"
+                           width="59"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Sub-page labels -->
+                        <rect
+                           x="25"
+                           y="245"
+                           width="42"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="26"
+                           y="257"
+                           width="40"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="91"
+                           y="259"
+                           width="47"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="97"
+                           y="271"
+                           width="35"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="179"
+                           y="259"
+                           width="38"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="179"
+                           y="271"
+                           width="37"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="217"
+                           y="259"
+                           width="39"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="213"
+                           y="271"
+                           width="46"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="281"
+                           y="259"
+                           width="30"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="268"
+                           y="271"
+                           width="57"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="321"
+                           y="259"
+                           width="46"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="320"
+                           y="271"
+                           width="49"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="382"
+                           y="259"
+                           width="53"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="392"
+                           y="271"
+                           width="31"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="468"
+                           y="259"
+                           width="45"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="470"
+                           y="271"
+                           width="40"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Content section label -->
+                        <rect
+                           x="257"
+                           y="345"
+                           width="166"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Content cards -->
+                        <rect
+                           x="82"
+                           y="389"
+                           width="68"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="73"
+                           y="402"
+                           width="86"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="194"
+                           y="389"
+                           width="68"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="185"
+                           y="402"
+                           width="86"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="306"
+                           y="389"
+                           width="68"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="297"
+                           y="402"
+                           width="86"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="418"
+                           y="389"
+                           width="68"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="409"
+                           y="402"
+                           width="86"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="93"
+                           y="425"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="205"
+                           y="425"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="317"
+                           y="425"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="429"
+                           y="425"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Editor/Validation section label -->
+                        <rect
+                           x="228"
+                           y="458"
+                           width="225"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Editor cards -->
+                        <rect
+                           x="86"
+                           y="493"
+                           width="61"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="79"
+                           y="507"
+                           width="73"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="198"
+                           y="493"
+                           width="61"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="191"
+                           y="507"
+                           width="73"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="310"
+                           y="493"
+                           width="61"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="303"
+                           y="507"
+                           width="73"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="422"
+                           y="493"
+                           width="61"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="415"
+                           y="507"
+                           width="73"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Validation cards -->
+                        <rect
+                           x="89"
+                           y="559"
+                           width="53"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="81"
+                           y="573"
+                           width="69"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="201"
+                           y="559"
+                           width="53"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="193"
+                           y="573"
+                           width="69"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="313"
+                           y="559"
+                           width="53"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="305"
+                           y="573"
+                           width="69"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="425"
+                           y="559"
+                           width="53"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="417"
+                           y="573"
+                           width="69"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="93"
+                           y="597"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="205"
+                           y="597"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="317"
+                           y="597"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="429"
+                           y="597"
+                           width="47"
+                           height="14"
+                           fill="black"
+                           rx="2"
+                        />
+                        <!-- Legend labels -->
+                        <rect
+                           x="48"
+                           y="646"
+                           width="57"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="40"
+                           y="668"
+                           width="72"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="48"
+                           y="690"
+                           width="56"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="160"
+                           y="646"
+                           width="56"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="144"
+                           y="668"
+                           width="86"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="290"
+                           y="646"
+                           width="61"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="283"
+                           y="668"
+                           width="75"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="280"
+                           y="690"
+                           width="80"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="364"
+                           y="640"
+                           width="153"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="393"
+                           y="656"
+                           width="94"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="382"
+                           y="672"
+                           width="116"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                        <rect
+                           x="384"
+                           y="688"
+                           width="113"
+                           height="15"
+                           fill="black"
+                           rx="2"
+                        />
+                     </mask>
+                  </defs>
+
+                  <!-- ==============================================================
+     TIER 0 — SPLASH SCREEN
+============================================================== -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="splash-screen" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Splash Screen</title>
+                     <rect
+                        class="node-splash-rect"
+                        x="321"
+                        y="20"
+                        width="138"
+                        height="36"
+                        rx="18"
+                     />
+                     <a href="splash.html"><text class="node-splash-label" x="390" y="38">
+                        Splash screen
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- splash → home -->
+                  <line
+                     class="connector-primary"
+                     x1="390"
+                     y1="56"
+                     x2="390"
+                     y2="76"
+                     marker-end="url(#arrow)"
+                  />
+
+                  <!-- ==============================================================
+     TIER 1 — HOME PAGE
+============================================================== -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="homepage" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Home Page</title>
+                     <rect
+                        class="node-home-rect"
+                        x="298"
+                        y="76"
+                        width="184"
+                        height="44"
+                        rx="10"
+                     />
+                     <text class="node-home-label" x="390" y="90">
+                        Towards Utopia
+                     </text>
+                     <a href="home.html">
+                        <text class="node-home-file" x="390" y="106">
+                           home.html
+                        </text>
+                     </a>
+                  </g>
+
+                  <!-- ── Vertical stem: Home → horizontal bus ── -->
+                  <line
+                     class="connector-primary"
+                     x1="390"
+                     y1="120"
+                     x2="390"
+                     y2="148"
+                  />
+
+                  <!-- ── Horizontal bus spanning all 6 nav nodes (Gallery → Sitemap) ── -->
+                  <line
+                     class="connector-primary"
+                     x1="50"
+                     y1="148"
+                     x2="616"
+                     y2="148"
+                  />
+
+                  <!-- ── Drop connectors: one per nav node, numbered left to right ── -->
+
+                  <!-- Drop 1 → Gallery (centre x=50) -->
+                  <line
+                     class="connector-primary"
+                     x1="50"
+                     y1="148"
+                     x2="50"
+                     y2="165"
+                  />
+
+                  <!-- Drop 2 → Action Impact Simulator (centre x=163) -->
+                  <line
+                     class="connector-primary"
+                     x1="163"
+                     y1="148"
+                     x2="163"
+                     y2="165"
+                  />
+
+                  <!-- Drop 3 → User Profile (centre x=276) -->
+                  <line
+                     class="connector-primary"
+                     x1="276"
+                     y1="148"
+                     x2="276"
+                     y2="165"
+                  />
+
+                  <!-- Drop 4 → Feedback (centre x=390) -->
+                  <line
+                     class="connector-primary"
+                     x1="390"
+                     y1="148"
+                     x2="390"
+                     y2="165"
+                  />
+
+                  <!-- Drop 5 → Team Page (centre x=503) -->
+                  <line
+                     class="connector-primary"
+                     x1="503"
+                     y1="148"
+                     x2="503"
+                     y2="165"
+                  />
+
+                  <!-- Drop 6 → Sitemap (centre x=616) -->
+                  <line
+                     class="connector-primary"
+                     x1="616"
+                     y1="148"
+                     x2="616"
+                     y2="165"
+                  />
+
+                  <!-- ==============================================================
+     TIER 2 — MAIN NAV PAGES
+     6 nodes evenly distributed, centre-to-centre gap ≈ 113px
+     Node centres: 50 | 163 | 276 | 390 | 503 | 616
+============================================================== -->
+
+                  <!-- Nav node 1 — Gallery (gallery.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-gallery" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Gallery</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="7"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="50" y="181">Gallery</text>
+                     <a href="gallery.html"><text class="node-nav-file" x="50" y="196">
+                        gallery.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Nav node 2 — Action Impact Simulator (ais.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-ais" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Action Impact Simulator</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="120"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="163" y="181">
+                        Action Impact
+                     </text>
+                     <a href="ais.html"><text class="node-nav-file" x="163" y="196">ais.html</text></a>
+                  </g>
+
+                  <!-- Nav node 3 — User Profile (profile.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-profile" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>User Profile</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="233"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="276" y="181">
+                        User Profile
+                     </text>
+                     <a href="profile.html">
+                        <text class="node-nav-file" x="276" y="196">
+                           profile.html
+                        </text>
+                     </a>
+                  </g>
+
+                  <!-- Nav node 4 — Feedback (feedback.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-feedback" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Feedback</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="347"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="390" y="181">
+                        Feedback
+                     </text>
+                     <a href="feedback.html">
+                        <text class="node-nav-file" x="390" y="196">
+                           feedback.html
+                        </text>
+                     </a>
+                  </g>
+
+                  <!-- Nav node 5 — Team Page (team.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-team" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Team Page</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="460"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="503" y="181">Team</text>
+                     <a href="team.html">
+                     <text class="node-nav-file" x="503" y="196">
+                        team.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Nav node 6 — Sitemap (sitemap.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="nav-sitemap" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Sitemap</title>
+                     <rect
+                        class="node-nav-rect"
+                        x="573"
+                        y="165"
+                        width="86"
+                        height="40"
+                        rx="20"
+                     />
+                     <text class="node-nav-label" x="616" y="181">Sitemap</text>
+                     <a href="sitemap.html">
+                        <text class="node-nav-file" x="616" y="196">
+                           sitemap.html
+                        </text>
+                     </a>
+                  </g>
+
+                  <!-- ==============================================================
+     TIER 3 — SUB-PAGES
+     Each group contains its own connector lines + node rect + label text.
+     Sub-node centres are offset left/right from their parent nav centre.
+============================================================== -->
+
+                  <!-- ── Sub-pages of Gallery (nav centre x=50) ── -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="sub-gallery" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Gallery — Browse images</title>
+                     <!-- Vertical drop from Gallery node bottom to sub-node -->
+                     <line
+                        class="connector-secondary"
+                        x1="50"
+                        y1="205"
+                        x2="50"
+                        y2="240"
+                     />
+                     <!-- Browse images node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="12"
+                        y="240"
+                        width="76"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="50" y="253">Browse</text>
+                     <text class="node-sub-label" x="50" y="265">images</text>
+                  </g>
+
+                  <!-- ── Sub-pages of Action Impact Simulator (nav centre x=163) ── -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="sub-ais" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Action Impact Simulator sub-pages</title>
+                     <!-- Vertical drop from AIS node bottom to horizontal splitter -->
+                     <line
+                        class="connector-secondary"
+                        x1="163"
+                        y1="205"
+                        x2="163"
+                        y2="240"
+                     />
+                     <!-- Horizontal splitter branching to two sub-nodes -->
+                     <line
+                        class="connector-secondary"
+                        x1="136"
+                        y1="240"
+                        x2="190"
+                        y2="240"
+                     />
+                     <!-- Drop left → Simulate action node (centre x=136) -->
+                     <line
+                        class="connector-secondary"
+                        x1="136"
+                        y1="240"
+                        x2="136"
+                        y2="254"
+                     />
+                     <!-- Drop right → Impact results node (centre x=190) -->
+                     <line
+                        class="connector-secondary"
+                        x1="190"
+                        y1="240"
+                        x2="190"
+                        y2="254"
+                     />
+                     <!-- Simulate action node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="104"
+                        y="254"
+                        width="64"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="136" y="267">
+                        Simulate
+                     </text>
+                     <text class="node-sub-label" x="136" y="279">action</text>
+                     <!-- Impact results node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="158"
+                        y="254"
+                        width="64"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="190" y="267">Impact</text>
+                     <text class="node-sub-label" x="190" y="279">results</text>
+                  </g>
+
+                  <!-- ── Sub-pages of Feedback (nav centre x=390) ── -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="sub-feedback" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Feedback sub-pages</title>
+                     <!-- Vertical drop from Feedback node bottom to horizontal splitter -->
+                     <line
+                        class="connector-secondary"
+                        x1="390"
+                        y1="205"
+                        x2="390"
+                        y2="240"
+                     />
+                     <!-- Horizontal splitter branching to two sub-nodes -->
+                     <line
+                        class="connector-secondary"
+                        x1="358"
+                        y1="240"
+                        x2="422"
+                        y2="240"
+                     />
+                     <!-- Drop left → Program Directory node (centre x=358) -->
+                     <line
+                        class="connector-secondary"
+                        x1="358"
+                        y1="240"
+                        x2="358"
+                        y2="254"
+                     />
+                     <!-- Drop right → Feedback Form node (centre x=422) -->
+                     <line
+                        class="connector-secondary"
+                        x1="422"
+                        y1="240"
+                        x2="422"
+                        y2="254"
+                     />
+                     <!-- Program Directory node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="326"
+                        y="254"
+                        width="64"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="358" y="267">Program</text>
+                     <text class="node-sub-label" x="358" y="279">
+                        Directory
+                     </text>
+                     <!-- Feedback Form node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="390"
+                        y="254"
+                        width="64"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="422" y="267">
+                        Feedback
+                     </text>
+                     <text class="node-sub-label" x="422" y="279">Form</text>
+                  </g>
+
+                  <!-- ── Sub-pages of Team Page (nav centre x=503) ── -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="sub-team" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Team Page — Member profiles</title>
+                     <!-- Vertical drop from Team node bottom to sub-node -->
+                     <line
+                        class="connector-secondary"
+                        x1="503"
+                        y1="205"
+                        x2="503"
+                        y2="254"
+                     />
+                     <!-- Member profiles node -->
+                     <rect
+                        class="node-sub-rect"
+                        x="471"
+                        y="254"
+                        width="64"
+                        height="34"
+                        rx="6"
+                     />
+                     <text class="node-sub-label" x="503" y="267">Member</text>
+                     <text class="node-sub-label" x="503" y="279">
+                        profiles
+                     </text>
+                  </g>
+
+                  <!-- ==============================================================
+     SECTION DIVIDER — CONTENT PAGES
+     4 nodes (one per student), evenly centred in the 780px viewBox.
+     Node centres: 210 | 330 | 450 | 570
+============================================================== -->
+                  <!-- Section divider line -->
+                  <line
+                     class="divider-neutral"
+                     x1="40"
+                     y1="336"
+                     x2="740"
+                     y2="336"
+                  />
+                  <!-- Section label -->
+                  <text class="section-label-neutral" x="390" y="352">
+                     CONTENT PAGES (all students)
+                  </text>
+
+                  <!-- Vertical dotted stem: Home node → Content section (x=390, new home centre) -->
+                  <line
+                     class="connector-secondary"
+                     x1="390"
+                     y1="120"
+                     x2="390"
+                     y2="360"
+                     mask="url(#text-gaps)"
+                  />
+
+                  <!-- ── Content pages horizontal bus (Student 1 → Student 4) ── -->
+                  <!-- Bus spans from centre of ST1 node (210) to centre of ST4 node (570) -->
+                  <line
+                     class="connector-secondary"
+                     x1="210"
+                     y1="370"
+                     x2="570"
+                     y2="370"
+                  />
+
+                  <!-- Drop 1 → Content page Student 1 (centre x=210) -->
+                  <line
+                     class="connector-secondary"
+                     x1="210"
+                     y1="370"
+                     x2="210"
+                     y2="384"
+                  />
+
+                  <!-- Drop 2 → Content page Student 2 (centre x=330) -->
+                  <line
+                     class="connector-secondary"
+                     x1="330"
+                     y1="370"
+                     x2="330"
+                     y2="384"
+                  />
+
+                  <!-- Drop 3 → Content page Student 3 (centre x=450) — also receives the home stem -->
+                  <line
+                     class="connector-secondary"
+                     x1="450"
+                     y1="370"
+                     x2="450"
+                     y2="384"
+                  />
+
+                  <!-- Drop 4 → Content page Student 4 (centre x=570) -->
+                  <line
+                     class="connector-secondary"
+                     x1="570"
+                     y1="370"
+                     x2="570"
+                     y2="384"
+                  />
+
+                  <!-- ── Content page nodes ── -->
+
+                  <!-- Content page — Student 1 (content_ST1.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="content-st1" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Content Page — Student 1</title>
+                     <rect
+                        class="node-sub-rect"
+                        x="160"
+                        y="384"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-sub-label" x="210" y="397">
+                        Content page
+                     </text>
+                     <a href="content_ST1.html">
+                     <text class="node-sub-file" x="210" y="410">
+                        content_ST1.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Content page — Student 2 (content_ST2.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="content-st2" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Content Page — Student 2</title>
+                     <rect
+                        class="node-sub-rect"
+                        x="280"
+                        y="384"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-sub-label" x="330" y="397">
+                        Content page
+                     </text>
+                     <a href="content_ST2.html">
+                     <text class="node-sub-file" x="330" y="410">
+                        content_ST2.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Content page — Student 3 (content_ST3.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="content-st3" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Content Page — Student 3</title>
+                     <rect
+                        class="node-sub-rect"
+                        x="400"
+                        y="384"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-sub-label" x="450" y="397">
+                        Content page
+                     </text>
+                     <a href="content_ST3.html"><text class="node-sub-file" x="450" y="410">
+                        content_ST3.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Content page — Student 4 (content_ST4.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="content-st4" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Content Page — Student 4</title>
+                     <rect
+                        class="node-sub-rect"
+                        x="520"
+                        y="384"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-sub-label" x="570" y="397">
+                        Content page
+                     </text>
+                     <a href="content_ST4.html">
+                     <text class="node-sub-file" x="570" y="410">
+                        content_ST4.html
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Student attribution labels — row 1 -->
+                  <text class="student-label" x="210" y="432">Student 1</text>
+                  <text class="student-label" x="330" y="432">Student 2</text>
+                  <text class="student-label" x="450" y="432">Student 3</text>
+                  <text class="student-label" x="570" y="432">Student 4</text>
+
+                  <!-- ==============================================================
+     SECTION DIVIDER — PAGE EDITOR & VALIDATION
+     4 nodes each (one per student), same layout as Content section.
+     Node centres: 210 | 330 | 450 | 570
+============================================================== -->
+                  <!-- Section divider line -->
+                  <line
+                     class="divider-amber"
+                     x1="40"
+                     y1="450"
+                     x2="740"
+                     y2="450"
+                  />
+                  <!-- Section label -->
+                  <text class="section-label-amber" x="390" y="465">
+                     PAGE EDITOR &amp; VALIDATION (all students)
+                  </text>
+
+                  <!-- ── Page Editor horizontal bus (Student 1 → Student 4) ── -->
+                  <!-- Bus spans from centre of ST1 editor (210) to centre of ST4 editor (570) -->
+                  <line
+                     class="connector-task"
+                     x1="210"
+                     y1="475"
+                     x2="570"
+                     y2="475"
+                  />
+
+                  <!-- Drop 1 → Page Editor Student 1 (centre x=210) -->
+                  <line
+                     class="connector-task"
+                     x1="210"
+                     y1="475"
+                     x2="210"
+                     y2="488"
+                  />
+
+                  <!-- Drop 2 → Page Editor Student 2 (centre x=330) -->
+                  <line
+                     class="connector-task"
+                     x1="330"
+                     y1="475"
+                     x2="330"
+                     y2="488"
+                  />
+
+                  <!-- Drop 3 → Page Editor Student 3 (centre x=450) -->
+                  <line
+                     class="connector-task"
+                     x1="450"
+                     y1="475"
+                     x2="450"
+                     y2="488"
+                  />
+
+                  <!-- Drop 4 → Page Editor Student 4 (centre x=570) -->
+                  <line
+                     class="connector-task"
+                     x1="570"
+                     y1="475"
+                     x2="570"
+                     y2="488"
+                  />
+
+                  <!-- ── Page Editor nodes ── -->
+
+                  <!-- Page Editor — Student 1 (pageEditor_ST1.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="editor-st1" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Page Editor — Student 1</title>
+                     <rect
+                        class="node-task-rect"
+                        x="160"
+                        y="488"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="210" y="501">
+                        Page Editor
+                     </text>
+                     <a href="pageEditor_ST1.html">
+                     <text class="node-task-file" x="210" y="514">
+                        pageEditor_ST1
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Page Editor — Student 2 (pageEditor_ST2.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="editor-st2" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Page Editor — Student 2</title>
+                     <rect
+                        class="node-task-rect"
+                        x="280"
+                        y="488"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="330" y="501">
+                        Page Editor
+                     </text>
+                     <a href="pageEditor_ST2.html">
+                     <text class="node-task-file" x="330" y="514">
+                        pageEditor_ST2
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Page Editor — Student 3 (pageEditor_ST3.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="editor-st3" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Page Editor — Student 3</title>
+                     <rect
+                        class="node-task-rect"
+                        x="400"
+                        y="488"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="450" y="501">
+                        Page Editor
+                     </text>
+                     <a href="pageEditor_ST3.html">
+                     <text class="node-task-file" x="450" y="514">
+                        pageEditor_ST3
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Page Editor — Student 4 (pageEditor_ST4.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="editor-st4" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Page Editor — Student 4</title>
+                     <rect
+                        class="node-task-rect"
+                        x="520"
+                        y="488"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="570" y="501">
+                        Page Editor
+                     </text>
+                     <a href="pageEditor_ST4.html">
+                     <text class="node-task-file" x="570" y="514">
+                        pageEditor_ST4
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- ── Validation horizontal bus (Student 1 → Student 4) ── -->
+                  <!-- Bus spans from centre of ST1 validation (210) to centre of ST4 (570) -->
+                  <line
+                     class="connector-task"
+                     x1="210"
+                     y1="542"
+                     x2="570"
+                     y2="542"
+                  />
+
+                  <!-- Drop 1 → Validation Student 1 (centre x=210) -->
+                  <line
+                     class="connector-task"
+                     x1="210"
+                     y1="542"
+                     x2="210"
+                     y2="554"
+                  />
+
+                  <!-- Drop 2 → Validation Student 2 (centre x=330) -->
+                  <line
+                     class="connector-task"
+                     x1="330"
+                     y1="542"
+                     x2="330"
+                     y2="554"
+                  />
+
+                  <!-- Drop 3 → Validation Student 3 (centre x=450) -->
+                  <line
+                     class="connector-task"
+                     x1="450"
+                     y1="542"
+                     x2="450"
+                     y2="554"
+                  />
+
+                  <!-- Drop 4 → Validation Student 4 (centre x=570) -->
+                  <line
+                     class="connector-task"
+                     x1="570"
+                     y1="542"
+                     x2="570"
+                     y2="554"
+                  />
+
+                  <!-- ── Validation nodes ── -->
+
+                  <!-- Validation page — Student 1 (validation_ST1.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="validation-st1" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Validation Page — Student 1</title>
+                     <rect
+                        class="node-task-rect"
+                        x="160"
+                        y="554"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="210" y="567">
+                        Validation
+                     </text>
+                     <a href="validation_ST1.html">
+                     <text class="node-task-file" x="210" y="580">
+                        validation_ST1
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Validation page — Student 2 (validation_ST2.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="validation-st2" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Validation Page — Student 2</title>
+                     <rect
+                        class="node-task-rect"
+                        x="280"
+                        y="554"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="330" y="567">
+                        Validation
+                     </text>
+                     <a href="validation_ST2.html">
+                     <text class="node-task-file" x="330" y="580">
+                        validation_ST2
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Validation page — Student 3 (validation_ST3.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="validation-st3" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Validation Page — Student 3</title>
+                     <rect
+                        class="node-task-rect"
+                        x="400"
+                        y="554"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="450" y="567">
+                        Validation
+                     </text>
+                     <a href="validation_ST3.html">
+                     <text class="node-task-file" x="450" y="580">
+                        validation_ST3
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Validation page — Student 4 (validation_ST4.html) -->
+                  <!-- tabindex="0" makes this node reachable via keyboard Tab navigation -->
+                  <g id="validation-st4" tabindex="0">
+                     <!-- <title> provides the accessible name for screen readers -->
+                     <title>Validation Page — Student 4</title>
+                     <rect
+                        class="node-task-rect"
+                        x="520"
+                        y="554"
+                        width="100"
+                        height="38"
+                        rx="8"
+                     />
+                     <text class="node-task-label" x="570" y="567">
+                        Validation
+                     </text>
+                     <a href="validation_ST4.html">
+                     <text class="node-task-file" x="570" y="580">
+                        validation_ST4
+                     </text>
+                     </a>
+                  </g>
+
+                  <!-- Student attribution labels — row 2 -->
+                  <text class="student-label" x="210" y="604">Student 1</text>
+                  <text class="student-label" x="330" y="604">Student 2</text>
+                  <text class="student-label" x="450" y="604">Student 3</text>
+                  <text class="student-label" x="570" y="604">Student 4</text>
+
+                  <!-- ==============================================================
+     LEGEND
+============================================================== -->
+                  <rect
+                     class="legend-border"
+                     x="90"
+                     y="628"
+                     width="590"
+                     height="90"
+                     rx="8"
+                  />
+
+                  <!-- Legend: node type swatches -->
+                  <rect
+                     class="node-home-rect"
+                     x="98"
+                     y="648"
+                     width="12"
+                     height="12"
+                     rx="3"
+                  />
+                  <text class="legend-text" x="116" y="654">Homepage</text>
+
+                  <rect
+                     class="node-splash-rect"
+                     x="98"
+                     y="670"
+                     width="12"
+                     height="12"
+                     rx="6"
+                  />
+                  <text class="legend-text" x="116" y="676">Splash screen</text>
+
+                  <rect
+                     class="node-nav-rect"
+                     x="98"
+                     y="692"
+                     width="12"
+                     height="12"
+                     rx="6"
+                  />
+                  <text class="legend-text" x="116" y="698">Nav pages</text>
+
+                  <rect
+                     class="node-sub-rect"
+                     x="210"
+                     y="648"
+                     width="12"
+                     height="12"
+                     rx="3"
+                  />
+                  <text class="legend-text" x="228" y="654">Sub-pages</text>
+
+                  <rect
+                     class="node-task-rect"
+                     x="210"
+                     y="670"
+                     width="12"
+                     height="12"
+                     rx="3"
+                  />
+                  <text class="legend-text" x="228" y="676">
+                     All-student pages
+                  </text>
+
+                  <!-- Legend: connector samples -->
+                  <line
+                     class="legend-line-primary"
+                     x1="320"
+                     y1="650"
+                     x2="310"
+                     y2="650"
+                     mask="url(#text-gaps)"
+                  />
+                  <text class="legend-text" x="360" y="654">Primary link</text>
+
+                  <line
+                     class="legend-line-secondary"
+                     x1="320"
+                     y1="672"
+                     x2="310"
+                     y2="672"
+                     mask="url(#text-gaps)"
+                  />
+                  <text class="legend-text" x="360" y="676">
+                     Secondary link
+                  </text>
+
+                  <line
+                     class="legend-line-task"
+                     x1="320"
+                     y1="694"
+                     x2="310"
+                     y2="694"
+                     mask="url(#text-gaps)"
+                  />
+                  <text class="legend-text" x="360" y="698">
+                     Shared task link
+                  </text>
+
+                  <!-- Student assignment key -->
+                  <text class="assignment-text" x="520" y="648">
+                     ST1 — Template, Home, Gallery
+                  </text>
+                  <text class="assignment-text" x="520" y="664">
+                     ST2 — Splash, AIS
+                  </text>
+                  <text class="assignment-text" x="520" y="680">
+                     ST3 — Feedback, Team
+                  </text>
+                  <text class="assignment-text" x="520" y="696">
+                     ST4 — Profile, Sitemap
+                  </text>
+               </svg>
+            </div>
+            <!-- /.sitemap-svg-wrapper -->
+         </div>
+         <!-- /.sitemap-page -->
+      </main>
+
+      <!-- ================= FOOTER (UPDATE DETAILS) ================= -->
+      <footer>
+         <div class="footer-left">
+            <div class="footer-logo">Towards Utopia</div>
+            <div class="footer-text">
+               <!-- TEAM MEMBERS: Update Student Details with your personal info -->
+               <p>
+                  Student Details: Amogh Bajracharya (Student 4) - Web Design &amp;
+                  Development
+               </p>
+            </div>
+         </div>
+         <div class="footer-links">
+            <h2 class="visually-hidden">hidden</h2>
+            <h3 class="visually-hidden">hidden</h3>
+            <div>
+               <h4>SUPPORT</h4>
+               <ul>
+                  <li><a href="pageEditor_ST4.html">Page Editor</a></li>
+            <li><a href="validation_ST4.html">Validation</a></li>
+            <li><a href="pageEditor_ST4.html#compliance">Accessibility / Compliance</a></li>
+               </ul>
+            </div>
+         </div>
+      </footer>
+   </body>
+</html>

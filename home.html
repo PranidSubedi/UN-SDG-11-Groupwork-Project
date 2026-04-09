@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Towards Utopia | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* 
+       * =========================================
+       * HOME PAGE SPECIFIC EMBEDDED CSS
+      
+       * =========================================
+       */
+
+      /* Hero Section specific: full-screen visual intro block for Home only */
+      .home-hero-section {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0;
+        margin-top: 0;
+        margin-bottom: var(--spacing-24);
+        min-height: 100vh;
+        padding-top: 120px; /* Offset for navbar */
+        background-image: url("images/sustainable-city-skyline.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* Dark gradient overlay improves heading readability over photography */
+      .home-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(25, 29, 21, 0.4),
+          rgba(25, 29, 21, 0.8)
+        );
+        z-index: 1;
+      }
+
+      /* Content wrapper keeps text above overlay and limits line length */
+      .home-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        background-color: transparent;
+      }
+
+      /* Hero title contrast token for image backgrounds */
+      .home-hero-content h1 {
+        color: #ffffff;
+      }
+
+      /* Hero subtitle contrast token for image backgrounds */
+      .home-hero-content .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Adjust emphasis for dark background */
+      .home-hero-content .home-hero-emphasis {
+        color: #c8f17c; /* secondary light green */
+      }
+
+      /* 1. Page-specific typography emphasis */
+      .home-hero-emphasis {
+        color: var(--primary);
+        font-style: italic;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* 1a. Home-only mission card component styling (moved from global stylesheet) */
+      .card {
+        background-color: var(--surface-container-highest);
+        padding: var(--spacing-8) var(--spacing-8) var(--spacing-12)
+          var(--spacing-8);
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.4s ease,
+          box-shadow 0.4s ease;
+        will-change: transform, background-color, box-shadow;
+      }
+
+      .card:hover {
+        background-color: var(--surface-container-low);
+        box-shadow: 0 10px 40px rgba(45, 49, 40, 0.08);
+        transform: translateY(-8px);
+      }
+
+      /* 1b. Home-only chip badge styling for mission card labels */
+      .chip {
+        display: inline-block;
+        background-color: var(--surface-variant);
+        color: var(--on-surface);
+        padding: var(--spacing-2) var(--spacing-4);
+        font-size: 0.75rem;
+        font-family: var(--font-body);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-radius: 0;
+      }
+
+      /* 2. Specific styles for highlighting lists inside mission cards */
+      .home-action-list {
+        list-style: none;
+        padding-left: var(--spacing-4);
+        margin-top: var(--spacing-4);
+        /* Removed left border */
+        padding-left: 0;
+      }
+
+      /* 3. List item specifics for extra spacing */
+      .home-action-list li {
+        margin-bottom: var(--spacing-2);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface);
+        position: relative;
+        padding-left: var(--spacing-4);
+      }
+      .home-action-list li::before {
+        content: "→";
+        color: var(--primary);
+        font-family: var(--font-headline);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      /* 4. Interactive Gallery Grid Layout */
+      .home-interactive-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-12);
+      }
+
+      /* 5. Gallery Item - Base structural container */
+      .home-gallery-item {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--surface-container-highest);
+        height: 300px;
+        cursor: pointer;
+        text-decoration: none; /* remove link underlines */
+        display: block;
+      }
+
+      /* 6. Gallery Item - Image constraints */
+      .home-gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 7. Gallery Overlay - The hover effect styling */
+      .home-gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(25, 29, 21, 0.7); /* Deep charcoal overlay */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: var(--spacing-8);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      /* 8. Hover behaviours combined */
+      .home-gallery-item:hover img {
+        transform: scale(1.08); /* slight zoom */
+      }
+      .home-gallery-item:hover .home-gallery-overlay {
+        opacity: 1; /* reveal text */
+      }
+
+      /* 9. Gallery text styling */
+      .home-gallery-overlay h3 {
+        color: var(--surface); /* Cream text */
+        margin-bottom: var(--spacing-2);
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+      }
+      .home-gallery-overlay p {
+        color: var(--surface-variant);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        transform: translateY(20px);
+        transition: transform 0.4s ease 0.1s;
+      }
+
+      .home-gallery-item:hover .home-gallery-overlay h3,
+      .home-gallery-item:hover .home-gallery-overlay p {
+        transform: translateY(0);
+      }
+
+      /* 10. Header/Footer lock: Home page must not override shared header/footer styles. */
+    </style>
+  </head>
+  <body class="bg-background">
+    <!-- ================= HEADER & NAVIGATION (DO NOT MODIFY STYLES/STRUCTURE) ================= -->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">Towards Utopia</div>
+          <div class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a
+              href="ais.html">Action
+              Impact Simulator</a>
+            <a href="gallery.html">Gallery</a>
+            <a
+              href="profile.html">User
+              Profile</a>
+            <a
+              href="feedback.html">Feedback</a>
+            <a
+              href="team.html">Team
+              Page</a>
+            <a
+              href="sitemap.html">Sitemap</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= MAIN CONTENT AREA ================= -->
+    <main>
+      <!-- Hero Introduction -->
+      <section
+        class="home-hero-section"
+        style="background-image: url('images/sustainable-city-skyline.jpg')">
+        <div class="home-hero-overlay"></div>
+        <div class="home-hero-content">
+          <h1 class="display-lg">
+            Building the
+            <span class="home-hero-emphasis">Resilient</span> Cities of
+            Tomorrow.
+          </h1>
+          <p class="subtitle">
+            Towards Utopia empowers communities, students, and urban planners to
+            rethink our shared environments. Guided by Sustainable Development
+            Goal 11, we transform disjointed infrastructure into thriving,
+            sustainable habitats.
+          </p>
+        </div>
+      </section>
+
+      <div
+        style="max-width: 1440px; margin: 0 auto; padding: 0 var(--spacing-8)">
+        <!-- Mission and Goal Promotion (Card-Based Content) -->
+        <section style="margin-bottom: var(--spacing-24)">
+          <h2 class="display-md">Our Mission & Relevance</h2>
+          <p
+            class="body-md"
+            style="margin-bottom: var(--spacing-12); max-width: 600px">
+            Explore why redefining urban environments is crucial for our future
+            and exactly how you can be part of the transition.
+          </p>
+
+          <!-- Use global CSS card container logic -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+              gap: var(--spacing-8);
+            ">
+            <!-- Card 1: Why it matters -->
+            <div
+              class="card"
+              style="
+                padding: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+              ">
+              <!-- Royalty-free image -->
+              <img
+                src="images/green-urban-aerial-view.jpg"
+                alt="Birdseye view of a dense, green urban environment"
+                style="width: 100%; height: 200px; object-fit: cover">
+              <div
+                style="
+                  padding: var(--spacing-8);
+                  display: flex;
+                  flex-direction: column;
+                  flex-grow: 1;
+                ">
+                <span
+                  class="chip"
+                  style="
+                    align-self: flex-start;
+                    margin-bottom: var(--spacing-4);
+                    font-weight: 700;
+                  ">The Challenge</span>
+                <h3
+                  class="display-md"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: var(--spacing-4);
+                    line-height: 1.1;
+                  ">
+                  Why SDG 11 Matters Today
+                </h3>
+                <p
+                  class="body-md"
+                  style="
+                    opacity: 0.85;
+                    line-height: 1.6;
+                    margin-bottom: var(--spacing-8);
+                    font-size: 1rem;
+                  ">
+                  The rapid expansion of urban centers presents unprecedented
+                  environmental and infrastructural challenges. By reimagining
+                  our cities, we create resilient spaces that prioritize people
+                  and the planet, combating climate change at its source.
+                </p>
+                <div style="margin-top: auto">
+                  <h4
+                    class="label-md"
+                    style="
+                      color: var(--primary);
+                      margin-bottom: var(--spacing-4);
+                      padding-top: var(--spacing-4);
+                      border-top: 1px solid rgba(196, 201, 180, 0.3);
+                    ">
+                    3 Actions Individuals Can Take:
+                  </h4>
+                  <ul class="home-action-list">
+                    <li>
+                      Choose public or active transportation over personal
+                      vehicles.
+                    </li>
+                    <li>
+                      Advocate for green public spaces in local zoning laws.
+                    </li>
+                    <li>
+                      Support local, sustainable businesses to reduce transport
+                      emissions.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Relevance to students -->
+            <div
+              class="card"
+              style="
+                padding: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+              ">
+              <!-- Royalty-free image -->
+              <img
+                src="images/community-discussion-students.jpg"
+                alt="Students engaged in a vibrant community discussion"
+                style="width: 100%; height: 200px; object-fit: cover">
+              <div
+                style="
+                  padding: var(--spacing-8);
+                  display: flex;
+                  flex-direction: column;
+                  flex-grow: 1;
+                ">
+                <span
+                  class="chip"
+                  style="
+                    align-self: flex-start;
+                    margin-bottom: var(--spacing-4);
+                    font-weight: 700;
+                  ">The Community</span>
+                <h3
+                  class="display-md"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: var(--spacing-4);
+                    line-height: 1.1;
+                  ">
+                  Relevance to Students & Locals
+                </h3>
+                <p
+                  class="body-md"
+                  style="
+                    opacity: 0.85;
+                    line-height: 1.6;
+                    margin-bottom: var(--spacing-8);
+                    font-size: 1rem;
+                  ">
+                  Our neighborhoods are the foundational building blocks of our
+                  daily lives. When students and communities take an active role
+                  in urban planning, they transform disjointed concrete jungles
+                  into thriving ecosystems of opportunity.
+                </p>
+                <div style="margin-top: auto">
+                  <h4
+                    class="label-md"
+                    style="
+                      color: var(--primary);
+                      margin-bottom: var(--spacing-4);
+                      padding-top: var(--spacing-4);
+                      border-top: 1px solid rgba(196, 201, 180, 0.3);
+                    ">
+                    3 Outcomes If Widely Adopted:
+                  </h4>
+                  <ul class="home-action-list">
+                    <li>
+                      Noticeable reduction in urban carbon footprints and local
+                      pollution.
+                    </li>
+                    <li>
+                      Enhanced community health through walkable, breathable
+                      neighborhoods.
+                    </li>
+                    <li>
+                      Stronger local economies driven by localized, sustainable
+                      resourcing.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Who is it for -->
+            <div
+              class="card"
+              style="
+                padding: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+              ">
+              <!-- Royalty-free image -->
+              <img
+                src="images/eco-friendly-architecture.jpg"
+                alt="Modern eco-friendly architecture bridging industry and nature"
+                style="width: 100%; height: 200px; object-fit: cover">
+              <div
+                style="
+                  padding: var(--spacing-8);
+                  display: flex;
+                  flex-direction: column;
+                  flex-grow: 1;
+                ">
+                <span
+                  class="chip"
+                  style="
+                    align-self: flex-start;
+                    margin-bottom: var(--spacing-4);
+                    font-weight: 700;
+                  ">The Audience</span>
+                <h3
+                  class="display-md"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: var(--spacing-4);
+                    line-height: 1.1;
+                  ">
+                  Who Towards Utopia is Built For
+                </h3>
+                <p
+                  class="body-md"
+                  style="
+                    opacity: 0.85;
+                    line-height: 1.6;
+                    margin-bottom: var(--spacing-8);
+                    font-size: 1rem;
+                  ">
+                  Towards Utopia is designed for the proactive citizens of
+                  tomorrow: students, local leaders, and young professionals who
+                  refuse to accept 'business as usual'. This is a digital
+                  blueprint for those ready to lead the sustainable transition.
+                </p>
+                <div style="margin-top: auto">
+                  <h4
+                    class="label-md"
+                    style="
+                      color: var(--primary);
+                      margin-bottom: var(--spacing-4);
+                      padding-top: var(--spacing-4);
+                      border-top: 1px solid rgba(196, 201, 180, 0.3);
+                    ">
+                    Platform Highlights:
+                  </h4>
+                  <ul class="home-action-list">
+                    <li>
+                      Accessible data simulators for your everyday lifestyle
+                      choices.
+                    </li>
+                    <li>
+                      Curated galleries of successful global sustainability
+                      metrics.
+                    </li>
+                    <li>
+                      Direct pathways to digital community engagement and
+                      feedback.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Gallery Linking to Content Pages -->
+        <section style="margin-bottom: var(--spacing-24)">
+          <h2 class="display-md">Explore Our Pillars</h2>
+          <p class="body-md" style="max-width: 600px">
+            Dive deep into specific areas of urban sustainability researched and
+            presented by our student team.
+          </p>
+
+          <!-- Gallery applying Embedded CSS Rules -->
+          <div class="home-interactive-gallery">
+            <a href="content_ST1.html" class="home-gallery-item">
+              <img
+                src="images/sustainable-city-skyline.jpg"
+                alt="Corporate buildings symbolising urban fundamentals">
+              <div class="home-gallery-overlay">
+                <h3>Sustainable Cities</h3>
+                <p>Content Page – Student 1 (Anmol Basnet)</p>
+              </div>
+            </a>
+
+            <a
+              href="content_ST2.html"
+              class="home-gallery-item">
+              <img
+                src="images/compost-soil-closeup.jpg"
+                alt="A green wall acting as living infrastructure">
+              <div class="home-gallery-overlay">
+                <h3>Inclusive Cities</h3>
+                <p>Content Page – Student 2 (Pranid Subedi)</p>
+              </div>
+            </a>
+
+            <a
+              href="content_ST3.html"
+              class="home-gallery-item">
+              <img
+                src="images/community-discussion-students.jpg"
+                alt="People gathering in a diverse community layout">
+              <div class="home-gallery-overlay">
+                <h3>Resilient Cities</h3>
+                <p>Content Page – Student 3 (Arnav Shrestha)</p>
+              </div>
+            </a>
+
+            <a
+              href="content_ST4.html"
+              class="home-gallery-item">
+              <img
+                src="images/smart-city-night-view.jpg"
+                alt="Smart city night view with future planning themes">
+              <div class="home-gallery-overlay">
+                <h3>Safe Cities</h3>
+                <p>Content Page – Student 4 (Amogh Bajracharya)</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-logo">Towards Utopia</div>
+        <div class="footer-text">
+          <p>
+            Student Details: Anmol Basnet (Student 1) - Web Design &amp;
+            Development
+          </p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST1.html">Page Editor</a></li>
+            <li><a href="validation_ST1.html">Validation</a></li>
+            <li>
+              <a href="pageEditor_ST1.html#accessibility">Accessibility /
+                Compliance</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

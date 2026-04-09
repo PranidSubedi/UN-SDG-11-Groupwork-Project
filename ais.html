@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    <title>Towards Utopia | Action Impact Simulator</title>
+    <style>
+        /**Adjusting the global CSS version of the button to suit the page**/
+        .btn{
+            background-color: var(--primary);
+            color: var(--on-primary);
+            margin: 2rem 0rem 4rem 0rem;
+        }
+        .btn:hover{
+            background-color: var(--on-primary);
+            color: var(--primary);
+        }
+        .btn.btn-secondary:hover{
+            background-color: var( --primary-container);
+            color: var(--on-primary);
+        }
+        /**Creating the grid for the cards and results**/
+        .ais {
+            display: grid;
+            grid-template-columns: auto;
+            grid-template-rows: auto auto ;
+            height: auto;
+            width: 100%;
+            padding:10rem;
+            font-size: 0.7rem;/**Setting a responsive benchmark font size in the parent for the children's em units**/
+            justify-content: center;
+            
+        }
+        /**Styling the div for the cards**/
+        .ais.cards {
+            /**Creating 3x2 grid for the cards**/
+            display: grid;
+            grid-template-columns: 31% 31% 31%;
+            grid-template-rows: 47% 47%;
+            gap: 2%;
+            background-color: var(--surface-container-low);
+            padding:0;
+        }
+        /**Styling each cards**/
+        .ais.cards.card {
+            /**Creating 2x3 grid for the contents of the cards**/
+            display: grid;
+            grid-template-columns: 40% 58%;
+            grid-template-rows: 33% 49% 15%;
+            gap: 2%;
+            padding :0;
+            overflow: hidden;
+            margin-top: 1.5em;
+            border:0;
+            
+        }
+        .ais.cards.card:hover {
+            background-color: var(--surface-container-low);
+            box-shadow: 0 10px 40px rgba(45, 49, 40, 0.04);
+            transform: translateY(-4px);
+            }
+        /**Placing the card contents in their respective grid boxes and styling them**/
+        .ais.cards.card img {
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            width: 100%;
+            height: 102%;
+            object-fit:fill;
+            margin:0px;
+            padding:0px;
+        }
+        .ais.cards.card .action{
+            grid-column: 2;
+            grid-row: 1;
+            font-family: var(--font-headline);
+            font-size: 1.5em;
+            color: var(--on-surface);
+            font-weight: 800;
+            padding: 1.3em 0.5em 0em 0em;
+            text-align: center;
+            overflow:hidden;
+            margin:0;
+        }
+        .ais.cards.card .desc {
+            grid-column: 2;
+            grid-row: 2;
+            font-family: var(--font-body);
+            font-size: 1.08em;
+            font-weight: 400;
+            color: var(--on-surface);
+            text-align: center;
+            margin:0;
+            overflow:hidden;
+            padding-right: 0.09em;
+
+
+        }
+        .ais.cards.card .impactscore {
+            grid-column: 2;
+            grid-row: 3;
+            margin: 0 var(--spacing-8) var(--spacing-12);
+            align-self: flex-start;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: var(--spacing-2) var(--spacing-4);
+            font-family: var(--font-body);
+            font-size: 0.88em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding-bottom: 0.5em;
+            text-align: center;
+        }
+        /**Styling the active cards**/
+        .ais.cards.card.active{
+            background-color: var(--primary-container);
+            color:var(--on-primary);
+
+        }
+        .ais.cards.card.active .impactscore{
+        background-color: var(--primary-container);
+            color:var(--on-primary);
+       }
+       .ais.cards.card.active .desc, .ais.cards.card.active .action{
+        color:var(--on-primary);
+       }
+        /**Styling the cards in focus **/
+        .ais.cards.card:focus{
+            border:2px solid var(--on-surface);
+        } 
+        /**Styling the results section**/
+        .ais.result {
+            /**Creating a 1x4 grid for the results elements**/
+            display: grid;
+            grid-template-columns: 100%;
+            grid-template-rows: auto auto auto auto;
+            margin: 0rem 0rem 1.5em 0rem;
+            padding:0;
+            background-color: var(--primary);
+            color:var(--on-primary);
+            gap:1%;
+            height:auto;
+            
+        }
+        /**Placing the results contents in their respective grid boxes and styling them**/
+        .ais.result p {
+            margin: 0px;
+            padding:0px;
+            text-align: center;
+           
+        }
+        .ais.result #yourscore{
+            font-size: 1em;
+            margin:3px;
+        }
+        .ais.result #line1{
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        .ais.result #line2{
+            font-size: 1.6em;
+            font-weight: 400;
+        }
+        .ais.result #line3{
+            font-size: 1.1em;
+        }
+        /**Styling the reset button**/
+        .ais.result #reset{
+          width: 10%;
+          justify-self: center;
+          margin-bottom: 0.5em;
+          font-size: 1.1em;
+          padding: 0.3em;
+        }
+        /**Creating a hidden element for rectifying the validator error**/
+        .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+    <script>
+        let totalvalue=0;/**Set global value totalvalue for the result count**/
+         let activecards =[];/**Set global array activecards for tracking**/
+        function oncardclick(value, card,name){ /**Function that has impact score number and elemet as input, checks classlist of the passed element and either adds or removes the word active 
+            to it and adds or subtracts the passed number in the total and then calls the update results function**/
+            value=Number(value);// ensure numeric addition (avoid string concatenation)
+            if (card.classList.contains("active")){
+                card.classList.remove("active");
+                totalvalue-=value;
+                //finds the array of name and removes it from the array using splice
+                var index = activecards.indexOf(name);
+                if(index!= -1){//if no such name exists in array, it will skip the splice. this is to counteract error
+                activecards.splice(index,1);
+                }
+            }
+            else{
+                card.classList.add("active");
+                totalvalue+=value;
+                if (!activecards.includes(name)) {//avoiding repeat names
+                    activecards.push(name);//adding name to array
+                }
+            }
+            console.log(totalvalue);
+            console.log(activecards);
+            updateresults(totalvalue);
+        }
+        function updateresults(totalvalue){/**takes impact score number as input, conditionally 
+            checks if the number is in ranges specified and updates the elements accordingly through DOM manipulation**/
+            document.getElementById("line1").textContent=totalvalue;//Sets the Your score number element to total value
+            // The threshhold for impact score is as follows:
+            // 0: N/A
+            // 1-5: Low
+            // 6-10: Medium
+            // 11-15: High
+            if(totalvalue==0){
+                document.getElementById("line2").innerHTML="Rating: N/A";
+                document.getElementById("line3").textContent = "N/A";
+                document.getElementById("ais").style.backgroundImage = 'none';
+            }
+            else if(totalvalue>0 && totalvalue <=5){
+                document.getElementById("line2").innerHTML="Rating:<span id='rating'> Low </span>";
+                document.getElementById("line3").textContent = "Your intentions are good, but utopia is still a far away dream.";
+                document.getElementById("ais").style.backgroundImage = 'url("images/bad.jpg")';
+                document.getElementById("ais").style.backgroundSize = "cover";
+                document.getElementById("rating").style.color = "#E34234";
+                document.getElementById("rating").style.fontWeight = 700;
+            }
+            else if(totalvalue> 5 && totalvalue <= 10){
+                document.getElementById("line2").innerHTML="Rating:<span id='rating'> Medium </span>";
+                document.getElementById("line3").textContent = "You have got the ball rolling and utopia is plausible.";
+                document.getElementById("ais").style.backgroundImage = 'url("images/mid.jpg")';
+                document.getElementById("ais").style.backgroundSize = "cover";
+                document.getElementById("rating").style.color = "#E1B12C";
+                document.getElementById("rating").style.fontWeight = 700;
+            }
+            else if(totalvalue>10 && totalvalue <=15){
+                document.getElementById("line2").innerHTML="Rating:<span id='rating'>  High </span>";
+                document.getElementById("line3").textContent = "Wonderful, your actions are actively leading us towards a utopia.";
+                document.getElementById("ais").style.backgroundImage = 'url("images/good.jpg")';
+                document.getElementById("ais").style.backgroundSize = "cover";
+                document.getElementById("rating").style.color = "var(--primary-container)";
+                document.getElementById("rating").style.fontWeight = 700;
+            }
+        }
+        function resettotal(){/**Resets the global variables and calls updateresults by passing in 0 and iteratively removes active word from each card**/
+            totalvalue=0;
+            activecards=[];
+            updateresults(0);
+            const activeelements = document.getElementsByClassName("ais cards card active");
+            for(var i=activeelements.length-1; i >= 0; i--){
+              activeelements[i].classList.remove("active");
+            }
+            console.log(totalvalue);
+            console.log(activecards);
+        }
+    </script>
+  
+    <link rel="stylesheet" href="style.css"> 
+  </head>
+  <body class="bg-background">
+    <!--Navbar-->
+    <header class="header-main">
+      <nav class="nav-bar">
+        <div class="nav-container w-full">
+          <div class="nav-brand">
+            Towards Utopia
+          </div>
+          <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="ais.html" class="active">Action Impact Simulator</a><!--Setting AIS as active in nav bar-->
+            <a href="gallery.html">Gallery</a>
+            <a href="profile.html">User Profile</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="team.html">Team Page</a>
+            <a href="sitemap.html">Sitemap</a>
+            
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+    <div style="
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+        min-height: 80vh;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding-inline: 2rem;
+        background-color: var(--surface-container);
+      " class="title"> 
+
+        <!--Element that describe the page and its titles. Button thank takes rg user to the game-->
+      <h1 class="text-huge" style="color: var(--deep-blue)">
+        <span class="text-primary">ACTION IMPACT</span> <span style= "color:var(--primary)">SIMULATOR.</span>
+      </h1>
+
+      <p style="margin-top: 2rem; max-width: 800px">
+        In this Action Impact Simulator, you will be shown 6 actions. These actions have been chosen carefully such that they are feasible for any of us to do. Select the actions you want to/ or think you can do.<br>
+        There are no right answers. There will be a results tab, but do not be discouraged if the rating is low. <b style= "color:var(--primary)">Every step taken is a step forward.</b>
+      </p>
+      <a href="#ais" class="btn">Try it out</a>
+      <!--This is the div that contains the actual simulator-->
+    </div>
+         <div class="ais" id="ais">
+        <div class="ais cards">
+            <!--Each card has onclick function that passes its impact score ,this keyword and name for tracking-->
+            <!--creating buttons-->
+            <!--The gardening action: people can choose to do gardening-->
+            <button class="ais cards card" id="card1" onclick="oncardclick(2,this,'Gardening')">
+                <img src="images/gardening.jpg" alt="A person gardening">
+                <span class="action">Maintain a small garden</span>
+                <span class="desc">You can plant saplings and introduce greenery on a micro scale. Greenery is beneficial not just for the environment, but for the physical and mental health of its's inhabitants.</span>
+                <span class="impactscore">Impact score: 2</span>
+            </button>
+
+            <!--The displaying culture action: people can choose to display their culture-->
+            <button class="ais cards card" id="card2" onclick="oncardclick(3,this,'Culture')">
+                <img src="images/culture.jpg" alt=" A traditional dancer-in-traditional-clothing-in-festival">
+                <span class="action">Promote your unique culture.</span>
+                <span class="desc">You can display your culture and preserve it while doing it. You can integrate it into your day to day life. This way you don't push it too aggresively to others, but still show its charms.</span>
+                <span class="impactscore">Impact score: 3</span>
+            </button>
+
+            <!--The ridesharing action: people can choose to do ridesharing-->
+            <button class="ais cards card" id="card3" onclick="oncardclick(3,this,'Ridesharing')">
+                <img src="images/hitchhike.jpg" alt="Two people thumbing a ride">
+                <span class="action">Ride share whenever possible </span>
+                <span class="desc">You can rideshare whenever possible to minimize vehicular emissions. Vehicular emissions hamper the environment, but also people's health. A byproduct can also be the minimizing of traffic. </span>
+                <span class="impactscore">Impact score: 3</span>
+            </button>
+
+            <!--The voicing opinion action: people can choose to voice their opinions to authorities-->
+            <button class="ais cards card" id="card4" onclick="oncardclick(1,this,'Opinions')">
+                <img src="images/voice.jpg" alt="A person speaking up">
+                <span class="action">Voice your opinions to authorities</span>
+                <span class="desc">You shouldn't be silent about your misgivings. You should let authorities know your perspectives about various topics. This step is very necessary but may not yield results immediately.</span>
+                <span class="impactscore">Impact score: 1</span>
+            </button>
+
+            <!--The respect others action: people can choose to respect other people's cultures-->
+            <button class="ais cards card" id="card5" onclick="oncardclick(3,this,'Respecting')">
+                <img src="images/respect.jpg" alt="Two people with different skin colors shaking hands">
+                <span class="action">Respect people's differences</span>
+                <span class="desc">Show respect to people different from you and treat them as equals. Be sensitive about differences and do not belittle anyone for being different. You don't have to join in, but don't intrude.</span>
+                <span class="impactscore">Impact score: 3</span>
+            </button>
+
+            <!--The doing taxes action: people can choose to do their taxes-->
+            <button class="ais cards card" id="card6" onclick="oncardclick(3,this,'Tax')">
+                <img src="images/tax.jpg" alt="Doing Taxes">
+                <span class="action">Pay your taxes regularly</span>
+                <span class="desc">You should pay tax. It is what fuels development. Without taxes development is impossible. To make a better city, one must pay tax. The payments need to be regular too. </span>
+                <span class="impactscore">Impact score: 3</span>
+            </button>
+        </div>
+        <!--This div dsiplays the results and reset button resets everything-->
+        <div class="ais result">
+            <p id="yourscore">Your Score:</p>
+            <p id="line1"> 0</p>
+            <p id="line2">Rating:<span id="rating"> N/A </span></p>
+            <p id="line3">N/A</p>
+            <button onclick="resettotal()" id="reset" class="btn btn-secondary">Reset</button>
+        </div>
+        
+    </div>
+    </main>
+    <!--Filler content to rectify the validator error-->
+    <h2 class="visually-hidden">AIS</h2>
+    <h3 class="visually-hidden">Footer content</h3>
+    <!--Footer-->
+    <footer>
+      <div class="footer-left">
+      <div class="footer-logo">Towards Utopia</div>
+      <div class="footer-text">
+
+        <p>
+          Student Details: Pranid Subedi (Student 2) - Web Design &amp;
+          Development
+        </p>
+      </div>
+      </div>
+      <div
+        class="footer-links"
+      >
+      
+        <div>
+          <h4>SUPPORT</h4>
+          <ul>
+            <li><a href="pageEditor_ST2.html#ais">Page Editor</a></li>
+            <li><a href="validation_ST2.html#aisVal">Validation</a></li>
+            <li><a href="pageEditor_ST2.html#accessais">Accessibility / Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
